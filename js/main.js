@@ -54,3 +54,87 @@ if (form) {
     }
   });
 }
+
+// === Interactive Excel Sheet Tabs, Formula Bar & Live Simulators ===
+document.querySelectorAll('.excel-shell').forEach(shell => {
+  const tabs = shell.querySelectorAll('.excel-tab-btn');
+  const panels = shell.querySelectorAll('.excel-sheet-panel');
+  const refBox = shell.querySelector('.excel-cell-ref');
+  const fxBox = shell.querySelector('.excel-formula-text');
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      if (panels[idx]) panels[idx].classList.add('active');
+      if (refBox) refBox.textContent = 'A1';
+      if (fxBox) fxBox.textContent = 'Select any cell below to inspect its underlying Excel formula or value';
+    });
+  });
+
+  shell.querySelectorAll('.excel-grid td').forEach(cell => {
+    cell.addEventListener('click', () => {
+      shell.querySelectorAll('.excel-grid td').forEach(c => c.classList.remove('selected-cell'));
+      cell.classList.add('selected-cell');
+      if (refBox) refBox.textContent = cell.dataset.ref || 'B2';
+      if (fxBox) fxBox.textContent = cell.dataset.formula || cell.textContent.trim();
+    });
+  });
+});
+
+// Simulator 1: UPI 30% Cap Stress-Test
+const upiSlider = document.getElementById('sim-upi-cap');
+if (upiSlider) {
+  const updateUpi = () => {
+    const cap = parseFloat(upiSlider.value);
+    document.getElementById('val-upi-cap').textContent = cap + '%';
+    const totalTxns = 25.47;
+    const totalVal = 31.53;
+    const phonePeShed = Math.max(0, 45.6 - cap);
+    const gpayShed = Math.max(0, 32.2 - cap);
+    const totalShedPct = phonePeShed + gpayShed;
+    const shedTxns = (totalTxns * totalShedPct / 100).toFixed(2);
+    const shedVal = (totalVal * totalShedPct / 100).toFixed(2);
+    const newChallenger = (22.2 + totalShedPct).toFixed(1);
+    const hhiDrop = Math.round(totalShedPct * 46.5);
+    document.getElementById('out-upi-txns').textContent = shedTxns + ' Bn / mo';
+    document.getElementById('out-upi-val').textContent = '₹' + shedVal + ' Lakh Cr';
+    document.getElementById('out-upi-challenger').textContent = newChallenger + '% Share';
+    document.getElementById('out-upi-hhi').textContent = '-' + hhiDrop + ' pts HHI';
+  };
+  upiSlider.addEventListener('input', updateUpi);
+  updateUpi();
+}
+
+// Simulator 2: Quick-Commerce GMV Retention
+const qcomSlider = document.getElementById('sim-qcom-gmv');
+if (qcomSlider) {
+  const updateQcom = () => {
+    const red = parseFloat(qcomSlider.value);
+    document.getElementById('val-qcom-gmv').textContent = red + '%';
+    const complaintsCut = (50.7 * (red / 100)).toFixed(1);
+    const ratingLift = '+' + (0.018 * red).toFixed(2) + ' ★';
+    const gmvSaved = '₹' + Math.round(red * 14.5) + ' Cr / yr';
+    document.getElementById('out-qcom-cut').textContent = '-' + complaintsCut + '% Friction';
+    document.getElementById('out-qcom-rating').textContent = ratingLift;
+    document.getElementById('out-qcom-gmv').textContent = gmvSaved;
+  };
+  qcomSlider.addEventListener('input', updateQcom);
+  updateQcom();
+}
+
+// Simulator 3: E-Commerce RFM At-Risk Win-Back
+const rfmSlider = document.getElementById('sim-rfm-winback');
+if (rfmSlider) {
+  const updateRfm = () => {
+    const conv = parseFloat(rfmSlider.value);
+    document.getElementById('val-rfm-winback').textContent = conv + '%';
+    const accounts = Math.round(335 * (conv / 100));
+    const recovered = '£' + (650 * (conv / 100)).toFixed(1) + 'K';
+    document.getElementById('out-rfm-accts').textContent = accounts + ' Accounts';
+    document.getElementById('out-rfm-rev').textContent = recovered;
+  };
+  rfmSlider.addEventListener('input', updateRfm);
+  updateRfm();
+}

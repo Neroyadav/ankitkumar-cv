@@ -22,13 +22,83 @@
   </header>
 
   <main class="container">
-    <div class="case-content">
+    <div class="case-content" style="max-width: 900px;">
       <a href="../index.html#projects" class="back-link">← Back to Projects</a>
       <span class="badge">Consumer Tech &amp; Ops · 6-Tab Excel Model</span>
       <h1>Quick-Commerce Intelligence: Blinkit vs. Zepto vs. JioMart</h1>
       <p>Audited 4,620 customer reviews via NLP root-cause tagging, revealing post-order friction (50.7%) outweighs delivery delay (7.4%), paired with a What-If GMV Retention Simulator.</p>
       <div class="cta-row" style="margin: 24px 0;">
-        <a href="../index.html#contact" class="btn btn-primary">Request Excel Model &amp; Case Study Doc</a>
+        <a href="#workbookViewer" class="btn btn-primary">Explore Interactive Sheets Below ↓</a>
+        <a href="../index.html#contact" class="btn btn-secondary">Request Live Walkthrough</a>
+      </div>
+
+      <div class="excel-shell" id="workbookViewer" oncontextmenu="return false;">
+        <div class="excel-titlebar">
+          <span>📊 India_Quick_Commerce_Competitive_Intelligence_Blinkit_Zepto_JioMart.xlsx</span>
+          <span class="excel-badge">🔒 View-Only Interactive Preview · Download Disabled</span>
+        </div>
+        <div class="excel-fxbar">
+          <span class="excel-cell-ref">A1</span>
+          <span class="excel-fx-label">fx</span>
+          <span class="excel-formula-text">Click any cell to inspect its live Excel formula · Switch worksheet tabs below</span>
+        </div>
+    <div class="excel-sheet-panel active">
+
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr><th>Platform</th><th>Reviews Audited</th><th>Avg Rating (H2 Normalized)</th><th>CX Lead vs. Peers</th><th>Excel Formula</th></tr></thead>
+          <tbody>
+          <tr><td data-ref="A2" data-formula="Blinkit">Blinkit</td><td data-ref="B2" data-formula="1,540">1,540</td><td data-ref="C2" data-formula="2.55 ★">2.55 ★</td><td data-ref="D2" data-formula="+1.02 ★ Lead">+1.02 ★ Lead</td><td data-ref="E2" data-formula="=AVERAGEIFS(Rating, Platform, &quot;Blinkit&quot;, Window, &quot;H2-24&quot;)">ƒx Formula</td></tr>
+          <tr><td data-ref="A3" data-formula="Zepto">Zepto</td><td data-ref="B3" data-formula="1,540">1,540</td><td data-ref="C3" data-formula="1.53 ★">1.53 ★</td><td data-ref="D3" data-formula="Baseline Peer">Baseline Peer</td><td data-ref="E3" data-formula="=AVERAGEIFS(Rating, Platform, &quot;Zepto&quot;, Window, &quot;H2-24&quot;)">ƒx Formula</td></tr>
+          <tr><td data-ref="A4" data-formula="JioMart">JioMart</td><td data-ref="B4" data-formula="1,540">1,540</td><td data-ref="C4" data-formula="1.50 ★">1.50 ★</td><td data-ref="D4" data-formula="-1.05 ★ Lag">-1.05 ★ Lag</td><td data-ref="E4" data-formula="=AVERAGEIFS(Rating, Platform, &quot;JioMart&quot;, Window, &quot;H2-24&quot;)">ƒx Formula</td></tr>
+          <tr class="total-row"><td data-ref="A5" data-formula="Total Sample">Total Sample</td><td data-ref="B5" data-formula="4,620">4,620</td><td data-ref="C5" data-formula="1.86 ★">1.86 ★</td><td data-ref="D5" data-formula="Apples-to-Apples">Apples-to-Apples</td><td data-ref="E5" data-formula="=COUNT(Review_ID)">ƒx Formula</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="excel-sheet-panel">
+
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr><th>Friction Driver</th><th>Share of Complaints</th><th>Category</th><th>Excel Formula</th></tr></thead>
+          <tbody>
+          <tr><td data-ref="A2" data-formula="Refunds &amp; Cancellations">Refunds &amp; Cancellations</td><td data-ref="B2" data-formula="32.9%">32.9%</td><td data-ref="C2" data-formula="Post-Order Friction">Post-Order Friction</td><td data-ref="D2" data-formula="=COUNTIFS(Tag, &quot;Refunds&quot;) / Total_Neg">ƒx Formula</td></tr>
+          <tr><td data-ref="A3" data-formula="Customer Support Breakdown">Customer Support Breakdown</td><td data-ref="B3" data-formula="17.8%">17.8%</td><td data-ref="C3" data-formula="Post-Order Friction">Post-Order Friction</td><td data-ref="D3" data-formula="=COUNTIFS(Tag, &quot;Support&quot;) / Total_Neg">ƒx Formula</td></tr>
+          <tr><td data-ref="A4" data-formula="Combined Post-Order Friction">Combined Post-Order Friction</td><td data-ref="B4" data-formula="50.7%">50.7%</td><td data-ref="C4" data-formula="#1 Churn Driver">#1 Churn Driver</td><td data-ref="D4" data-formula="=SUM(B2:B3)">ƒx Formula</td></tr>
+          <tr><td data-ref="A5" data-formula="Delivery Delay (10-Min SLA)">Delivery Delay (10-Min SLA)</td><td data-ref="B5" data-formula="7.4%">7.4%</td><td data-ref="C5" data-formula="Last-Mile Ops">Last-Mile Ops</td><td data-ref="D5" data-formula="=COUNTIFS(Tag, &quot;Delay&quot;) / Total_Neg">ƒx Formula</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="excel-sheet-panel">
+      <div class="excel-sim-box">
+        <div class="excel-sim-header">
+          <span>What-If Simulator: Post-Order Friction Reduction (%)</span>
+          <span class="sim-val" id="val-qcom-gmv">20%</span>
+        </div>
+        <input type="range" id="sim-qcom-gmv" min="5" max="40" step="5" value="20" />
+        <div class="excel-sim-outputs">
+          <div class="excel-kpi"><div class="excel-kpi-label">Complaint Volume Cut</div><div class="excel-kpi-num" id="out-qcom-cut">-10.1% Friction</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">Projected CX Rating Lift</div><div class="excel-kpi-num" id="out-qcom-rating">+0.36 ★</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">Retained Annual GMV</div><div class="excel-kpi-num" id="out-qcom-gmv">₹290 Cr / yr</div></div>
+        </div>
+      </div>
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr><th>Competitive Signal</th><th>Observed Metric</th><th>Operational Action (90-Day Playbook)</th></tr></thead>
+          <tbody>
+          <tr><td data-ref="A2" data-formula="Explicit Competitor Switching">Explicit Competitor Switching</td><td data-ref="B2" data-formula="99 Zepto users cited Blinkit">99 Zepto users cited Blinkit</td><td data-ref="C2" data-formula="Auto-refund instant wallet credit under ₹250">Auto-refund instant wallet credit under ₹250</td></tr>
+          <tr><td data-ref="A3" data-formula="Platform Vulnerability Hotspot">Platform Vulnerability Hotspot</td><td data-ref="B3" data-formula="High churn on missing items">High churn on missing items</td><td data-ref="C3" data-formula="Dark-store photo verification at packing">Dark-store photo verification at packing</td></tr>
+          <tr><td data-ref="A4" data-formula="Support Escalation SLA">Support Escalation SLA</td><td data-ref="B4" data-formula="50.7% post-order dissatisfaction">50.7% post-order dissatisfaction</td><td data-ref="C4" data-formula="1-tap bot-to-human escalation for repeat buyers">1-tap bot-to-human escalation for repeat buyers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+        <div class="excel-tabs-bar">
+        <button type="button" class="excel-tab-btn active">1. CX Sentiment Audit</button>
+        <button type="button" class="excel-tab-btn">2. NLP Root-Cause Matrix</button>
+        <button type="button" class="excel-tab-btn">3. GMV Retention Simulator</button>
+        </div>
       </div>
       <h2>1. NLP Customer Sentiment Audit</h2>
       <p>Audited 4,620 real customer reviews using multi-label NLP root-cause classification and apples-to-apples H2 2024 date-window validation, confirming Blinkit&#x27;s ~1.0-star customer experience lead (2.55★ vs. 1.53★ for Zepto and 1.50★ for JioMart).</p>

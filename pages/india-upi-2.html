@@ -22,13 +22,99 @@
   </header>
 
   <main class="container">
-    <div class="case-content">
+    <div class="case-content" style="max-width: 900px;">
       <a href="../index.html#projects" class="back-link">← Back to Projects</a>
       <span class="badge">Fintech Strategy · 7-Tab Excel Model</span>
       <h1>India UPI 2.0: 30% Cap Stress-Test &amp; Zero-MDR Monetization</h1>
       <p>Benchmarked 3,800+ NPCI/RBI records (25.47 Bn monthly txns), modeled a 30% market-share cap cutting HHI by &gt;1,000 points, and sized ₹2,400+ Cr in ancillary fintech revenue.</p>
       <div class="cta-row" style="margin: 24px 0;">
-        <a href="../index.html#contact" class="btn btn-primary">Request Excel Model &amp; Case Study Doc</a>
+        <a href="#workbookViewer" class="btn btn-primary">Explore Interactive Sheets Below ↓</a>
+        <a href="../index.html#contact" class="btn btn-secondary">Request Live Walkthrough</a>
+      </div>
+
+      <div class="excel-shell" id="workbookViewer" oncontextmenu="return false;">
+        <div class="excel-titlebar">
+          <span>📊 India_UPI_2.0_Fintech_Strategy_&amp;_Monetization_Model.xlsx</span>
+          <span class="excel-badge">🔒 View-Only Interactive Preview · Download Disabled</span>
+        </div>
+        <div class="excel-fxbar">
+          <span class="excel-cell-ref">A1</span>
+          <span class="excel-fx-label">fx</span>
+          <span class="excel-formula-text">Click any cell to inspect its live Excel formula · Switch worksheet tabs below</span>
+        </div>
+    <div class="excel-sheet-panel active">
+
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr><th>Metric</th><th>Oct–Nov 2026 Actual</th><th>Historical Baseline</th><th>Excel Formula</th></tr></thead>
+          <tbody>
+          <tr><td data-ref="A2" data-formula="Monthly Transaction Volume">Monthly Transaction Volume</td><td data-ref="B2" data-formula="25.47 Bn">25.47 Bn</td><td data-ref="C2" data-formula="103-Month NPCI Series">103-Month NPCI Series</td><td data-ref="D2" data-formula="=INDEX(NPCI_Data, MATCH(&quot;Nov-26&quot;, Month, 0), 3)">ƒx Formula</td></tr>
+          <tr><td data-ref="A3" data-formula="Monthly Transaction Value">Monthly Transaction Value</td><td data-ref="B3" data-formula="₹31.53 Lakh Cr">₹31.53 Lakh Cr</td><td data-ref="C3" data-formula="RBI Payment Indicators">RBI Payment Indicators</td><td data-ref="D3" data-formula="=SUMIFS(Value_Cr, Year, 2026, Month, &quot;Nov&quot;)">ƒx Formula</td></tr>
+          <tr><td data-ref="A4" data-formula="Single-Day Peak (Diwali Eve)">Single-Day Peak (Diwali Eve)</td><td data-ref="B4" data-formula="975.8 Million">975.8 Million</td><td data-ref="C4" data-formula="758 Live Banks on UPI">758 Live Banks on UPI</td><td data-ref="D4" data-formula="=MAX(Daily_Txns_2026)">ƒx Formula</td></tr>
+          <tr><td data-ref="A5" data-formula="Top-2 Concentration (PhonePe + GPay)">Top-2 Concentration (PhonePe + GPay)</td><td data-ref="B5" data-formula="77.8% Share">77.8% Share</td><td data-ref="C5" data-formula="HHI &gt; 3,200 (High)">HHI &gt; 3,200 (High)</td><td data-ref="D5" data-formula="=SUMPRODUCT((Market_Share*100)^2)">ƒx Formula</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="excel-sheet-panel">
+      <div class="excel-sim-box">
+        <div class="excel-sim-header">
+          <span>Interactive Stress-Test: NPCI Market-Share Cap (%)</span>
+          <span class="sim-val" id="val-upi-cap">30%</span>
+        </div>
+        <input type="range" id="sim-upi-cap" min="25" max="45" step="1" value="30" />
+        <div class="excel-sim-outputs">
+          <div class="excel-kpi"><div class="excel-kpi-label">Redistributed Volume</div><div class="excel-kpi-num" id="out-upi-txns">4.53 Bn / mo</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">Redistributed Value</div><div class="excel-kpi-num" id="out-upi-val">₹5.61 Lakh Cr</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">Challenger App Share</div><div class="excel-kpi-num" id="out-upi-challenger">40.0% Share</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">HHI Concentration Drop</div><div class="excel-kpi-num" id="out-upi-hhi">-828 pts HHI</div></div>
+        </div>
+      </div>
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr><th>UPI App</th><th>Current Share</th><th>Monthly Txns (Bn)</th><th>Monthly Value (₹ Lakh Cr)</th><th>Cap Rule Logic</th></tr></thead>
+          <tbody>
+          <tr><td data-ref="A2" data-formula="PhonePe">PhonePe</td><td data-ref="B2" data-formula="45.6%">45.6%</td><td data-ref="C2" data-formula="11.61">11.61</td><td data-ref="D2" data-formula="14.38">14.38</td><td data-ref="E2" data-formula="=IF(B2&gt;Cap_Limit, &quot;Exceeds Cap — Sheds Volume&quot;, &quot;Compliant&quot;)">ƒx Formula</td></tr>
+          <tr><td data-ref="A3" data-formula="Google Pay">Google Pay</td><td data-ref="B3" data-formula="32.2%">32.2%</td><td data-ref="C3" data-formula="8.20">8.20</td><td data-ref="D3" data-formula="10.15">10.15</td><td data-ref="E3" data-formula="=IF(B3&gt;Cap_Limit, &quot;Exceeds Cap — Sheds Volume&quot;, &quot;Compliant&quot;)">ƒx Formula</td></tr>
+          <tr><td data-ref="A4" data-formula="Paytm &amp; Challengers">Paytm &amp; Challengers</td><td data-ref="B4" data-formula="22.2%">22.2%</td><td data-ref="C4" data-formula="5.66">5.66</td><td data-ref="D4" data-formula="7.00">7.00</td><td data-ref="E4" data-formula="=C4 + Shed_Volume_From_Top2">ƒx Formula</td></tr>
+          <tr class="total-row"><td data-ref="A5" data-formula="Total Ecosystem">Total Ecosystem</td><td data-ref="B5" data-formula="100.0%">100.0%</td><td data-ref="C5" data-formula="25.47">25.47</td><td data-ref="D5" data-formula="31.53">31.53</td><td data-ref="E5" data-formula="=SUM(C2:C4)">ƒx Formula</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="excel-sheet-panel">
+
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr><th>Revenue Stream</th><th>Target Segment</th><th>Annual Revenue Potential</th><th>Unit Economics Formula</th></tr></thead>
+          <tbody>
+          <tr><td data-ref="A2" data-formula="RuPay Credit-on-UPI MDR">RuPay Credit-on-UPI MDR</td><td data-ref="B2" data-formula="35M+ Active Credit Cards">35M+ Active Credit Cards</td><td data-ref="C2" data-formula="₹1,120 Cr">₹1,120 Cr</td><td data-ref="D2" data-formula="=Active_Cards * Avg_Spend * Interchange_Net">ƒx Formula</td></tr>
+          <tr><td data-ref="A3" data-formula="Soundbox &amp; Merchant SaaS">Soundbox &amp; Merchant SaaS</td><td data-ref="B3" data-formula="12M+ Tier-2/3 Merchants">12M+ Tier-2/3 Merchants</td><td data-ref="C3" data-formula="₹780 Cr">₹780 Cr</td><td data-ref="D3" data-formula="=Merchant_Base * Monthly_Sub * 12">ƒx Formula</td></tr>
+          <tr><td data-ref="A4" data-formula="Embedded Lending &amp; Insurance">Embedded Lending &amp; Insurance</td><td data-ref="B4" data-formula="Micro-Credit &amp; Sachet Cover">Micro-Credit &amp; Sachet Cover</td><td data-ref="C4" data-formula="₹540 Cr">₹540 Cr</td><td data-ref="D4" data-formula="=Disbursed_Vol * Take_Rate">ƒx Formula</td></tr>
+          <tr class="total-row"><td data-ref="A5" data-formula="Total Ancillary Revenue">Total Ancillary Revenue</td><td data-ref="B5" data-formula="Post-Zero-MDR Model">Post-Zero-MDR Model</td><td data-ref="C5" data-formula="₹2,440+ Cr / yr">₹2,440+ Cr / yr</td><td data-ref="D5" data-formula="=SUM(C2:C4)">ƒx Formula</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="excel-sheet-panel">
+
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr><th>Expansion Pillar</th><th>2027 Target / Scope</th><th>Key Growth Catalyst</th><th>Excel Formula</th></tr></thead>
+          <tbody>
+          <tr><td data-ref="A2" data-formula="Daily UPI Run-Rate">Daily UPI Run-Rate</td><td data-ref="B2" data-formula="1.0 Billion Txns / Day">1.0 Billion Txns / Day</td><td data-ref="C2" data-formula="UPI Lite + Credit Line on UPI">UPI Lite + Credit Line on UPI</td><td data-ref="D2" data-formula="=FORECAST.ETS(Target_2027, Vol_History, Dates)">ƒx Formula</td></tr>
+          <tr><td data-ref="A3" data-formula="Global UPI Corridors">Global UPI Corridors</td><td data-ref="B3" data-formula="11 Live Countries">11 Live Countries</td><td data-ref="C3" data-formula="SG, AE, FR, LK, MU, NP + 5">SG, AE, FR, LK, MU, NP + 5</td><td data-ref="D3" data-formula="=COUNTA(Live_Corridors_Range)">ƒx Formula</td></tr>
+          <tr><td data-ref="A4" data-formula="Cross-Border Remittance">Cross-Border Remittance</td><td data-ref="B4" data-formula="Lower FX Spread (1.2%)">Lower FX Spread (1.2%)</td><td data-ref="C4" data-formula="Instant QR Interoperability">Instant QR Interoperability</td><td data-ref="D4" data-formula="=Remittance_TAM * Capture_Share">ƒx Formula</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+        <div class="excel-tabs-bar">
+        <button type="button" class="excel-tab-btn active">1. Executive Benchmarks</button>
+        <button type="button" class="excel-tab-btn">2. 30% Cap Stress-Test</button>
+        <button type="button" class="excel-tab-btn">3. Zero-MDR Monetization</button>
+        <button type="button" class="excel-tab-btn">4. 2027 &amp; Global Matrix</button>
+        </div>
       </div>
       <h2>1. Historical Benchmarking</h2>
       <p>Benchmarked 103 months of NPCI and RBI historical payment data against Oct–Nov 2026 milestones: 25.47 Bn monthly transactions, ₹31.53 Lakh Cr in monthly value, and a 975.8M Diwali Eve single-day peak across 758 live banks.</p>

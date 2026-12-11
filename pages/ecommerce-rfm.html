@@ -22,13 +22,83 @@
   </header>
 
   <main class="container">
-    <div class="case-content">
+    <div class="case-content" style="max-width: 900px;">
       <a href="../index.html#projects" class="back-link">← Back to Projects</a>
       <span class="badge">Retail &amp; CRM Analytics · 5-Tab Excel Model</span>
       <h1>E-Commerce Revenue Intelligence &amp; RFM Retention Model</h1>
       <p>Reconciled 541,909 UK wholesale transactions (£9.75M), isolated 2 SKUs driving 52.1% (£246K) of return leakage, and flagged 335 At-Risk accounts (£650K spend) for win-back.</p>
       <div class="cta-row" style="margin: 24px 0;">
-        <a href="../index.html#contact" class="btn btn-primary">Request Excel Model &amp; Case Study Doc</a>
+        <a href="#workbookViewer" class="btn btn-primary">Explore Interactive Sheets Below ↓</a>
+        <a href="../index.html#contact" class="btn btn-secondary">Request Live Walkthrough</a>
+      </div>
+
+      <div class="excel-shell" id="workbookViewer" oncontextmenu="return false;">
+        <div class="excel-titlebar">
+          <span>📊 Online_Retail_RFM_&amp;_Revenue_Intelligence.xlsx</span>
+          <span class="excel-badge">🔒 View-Only Interactive Preview · Download Disabled</span>
+        </div>
+        <div class="excel-fxbar">
+          <span class="excel-cell-ref">A1</span>
+          <span class="excel-fx-label">fx</span>
+          <span class="excel-formula-text">Click any cell to inspect its live Excel formula · Switch worksheet tabs below</span>
+        </div>
+    <div class="excel-sheet-panel active">
+
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr><th>Audit Stage</th><th>Records</th><th>Revenue Impact</th><th>Excel Formula</th></tr></thead>
+          <tbody>
+          <tr><td data-ref="A2" data-formula="Raw UK Wholesale Dataset">Raw UK Wholesale Dataset</td><td data-ref="B2" data-formula="541,909">541,909</td><td data-ref="C2" data-formula="£9.75M">£9.75M</td><td data-ref="D2" data-formula="=COUNTA(Raw_InvoiceNo)">ƒx Formula</td></tr>
+          <tr><td data-ref="A3" data-formula="Less: Exact Duplicates Removed">Less: Exact Duplicates Removed</td><td data-ref="B3" data-formula="-5,268">-5,268</td><td data-ref="C3" data-formula="-£0.09M">-£0.09M</td><td data-ref="D3" data-formula="=COUNTROWS(Raw) - COUNTROWS(Unique)">ƒx Formula</td></tr>
+          <tr><td data-ref="A4" data-formula="Less: Unidentified CustomerIDs">Less: Unidentified CustomerIDs</td><td data-ref="B4" data-formula="-131,600">-131,600</td><td data-ref="C4" data-formula="-£1.45M">-£1.45M</td><td data-ref="D4" data-formula="=COUNTBLANK(CustomerID)">ƒx Formula</td></tr>
+          <tr><td data-ref="A5" data-formula="Cancellations &amp; Returns Tracked">Cancellations &amp; Returns Tracked</td><td data-ref="B5" data-formula="9,288">9,288</td><td data-ref="C5" data-formula="-£471.8K">-£471.8K</td><td data-ref="D5" data-formula="=SUMIFS(Net_Sales, Invoice_Prefix, &quot;C&quot;)">ƒx Formula</td></tr>
+          <tr class="total-row"><td data-ref="A6" data-formula="Clean Active Buyer Base">Clean Active Buyer Base</td><td data-ref="B6" data-formula="4,334 Buyers">4,334 Buyers</td><td data-ref="C6" data-formula="3,659 Active SKUs">3,659 Active SKUs</td><td data-ref="D6" data-formula="=COUNTUNIQUE(Clean_CustomerID)">ƒx Formula</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="excel-sheet-panel">
+      <div class="excel-sim-box">
+        <div class="excel-sim-header">
+          <span>What-If Win-Back Target: 335 At-Risk High-Value Accounts (£650K Base)</span>
+          <span class="sim-val" id="val-rfm-winback">15%</span>
+        </div>
+        <input type="range" id="sim-rfm-winback" min="5" max="35" step="5" value="15" />
+        <div class="excel-sim-outputs">
+          <div class="excel-kpi"><div class="excel-kpi-label">Reactivated VIP Buyers</div><div class="excel-kpi-num" id="out-rfm-accts">50 Accounts</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">Recovered Annual Revenue</div><div class="excel-kpi-num" id="out-rfm-rev">£97.5K</div></div>
+        </div>
+      </div>
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr><th>RFM Segment</th><th>Buyer Count</th><th>Historical Spend</th><th>PERCENTILE / INDEX Rule</th></tr></thead>
+          <tbody>
+          <tr><td data-ref="A2" data-formula="Champions (R5 · F5 · M5)">Champions (R5 · F5 · M5)</td><td data-ref="B2" data-formula="862">862</td><td data-ref="C2" data-formula="£4.12M">£4.12M</td><td data-ref="D2" data-formula="=PERCENTILE.INC(Monetary, 0.8)">ƒx Formula</td></tr>
+          <tr><td data-ref="A3" data-formula="Loyal &amp; Potential Loyalists">Loyal &amp; Potential Loyalists</td><td data-ref="B3" data-formula="1,740">1,740</td><td data-ref="C3" data-formula="£2.48M">£2.48M</td><td data-ref="D3" data-formula="=INDEX(Segment_Map, MATCH(RFM_Code, Codes, 0))">ƒx Formula</td></tr>
+          <tr><td data-ref="A4" data-formula="At-Risk High-Value Accounts">At-Risk High-Value Accounts</td><td data-ref="B4" data-formula="335">335</td><td data-ref="C4" data-formula="£650.0K">£650.0K</td><td data-ref="D4" data-formula="=COUNTIFS(R_Score, &quot;&lt;=2&quot;, M_Score, &quot;&gt;=4&quot;)">ƒx Formula</td></tr>
+          <tr><td data-ref="A5" data-formula="Hibernating / Low-Value">Hibernating / Low-Value</td><td data-ref="B5" data-formula="1,397">1,397</td><td data-ref="C5" data-formula="£490.0K">£490.0K</td><td data-ref="D5" data-formula="=COUNTIFS(R_Score, 1, F_Score, 1)">ƒx Formula</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="excel-sheet-panel">
+
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr><th>SKU / Anomaly Finding</th><th>Concentration</th><th>Financial Impact</th><th>Excel Formula</th></tr></thead>
+          <tbody>
+          <tr><td data-ref="A2" data-formula="Top 20% Core SKUs (80/20 Pareto)">Top 20% Core SKUs (80/20 Pareto)</td><td data-ref="B2" data-formula="732 SKUs">732 SKUs</td><td data-ref="C2" data-formula="80.4% of Net Revenue">80.4% of Net Revenue</td><td data-ref="D2" data-formula="=SUMIFS(Rev, Cum_Share, &quot;&lt;=0.80&quot;)">ƒx Formula</td></tr>
+          <tr><td data-ref="A3" data-formula="2 Mega-Cancellation SKUs">2 Mega-Cancellation SKUs</td><td data-ref="B3" data-formula="0.05% of SKUs">0.05% of SKUs</td><td data-ref="C3" data-formula="£246.0K (52.1% of Returns)">£246.0K (52.1% of Returns)</td><td data-ref="D3" data-formula="=LARGE(SKU_Returns, 1) + LARGE(SKU_Returns, 2)">ƒx Formula</td></tr>
+          <tr class="total-row"><td data-ref="A4" data-formula="Underlying Clean Return Rate">Underlying Clean Return Rate</td><td data-ref="B4" data-formula="Excl. 2 Outliers">Excl. 2 Outliers</td><td data-ref="C4" data-formula="2.6% True Return Rate">2.6% True Return Rate</td><td data-ref="D4" data-formula="=(Total_Returns - Top2_Returns) / Gross_Sales">ƒx Formula</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+        <div class="excel-tabs-bar">
+        <button type="button" class="excel-tab-btn active">1. Data Hygiene Waterfall</button>
+        <button type="button" class="excel-tab-btn">2. RFM &amp; Win-Back Segments</button>
+        <button type="button" class="excel-tab-btn">3. Pareto &amp; Return Leakage</button>
+        </div>
       </div>
       <h2>1. Data Hygiene Audit Waterfall</h2>
       <p>Audited and reconciled 541,909 raw wholesale transactions via a transparent Data Hygiene Waterfall—removing 5,268 duplicate records, isolating 131.6K unidentified orders, and tracking £471.8K in cancellations.</p>

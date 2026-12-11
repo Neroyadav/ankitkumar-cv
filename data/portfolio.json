@@ -23,8 +23,6 @@
         "HHI Stress-Test",
         "Excel Simulator"
       ],
-      "download_file": "assets/India_UPI_2.0_Fintech_Strategy_&_Monetization_Model.xlsx",
-      "download_label": "Download 7-Tab Excel Model",
       "sections": [
         {
           "heading": "1. Historical Benchmarking",
@@ -41,7 +39,152 @@
             "Developed a 2027 1-Billion-Daily Transaction Forecast alongside an 11-country Global UPI Export Matrix."
           ]
         }
-      ]
+      ],
+      "workbook": {
+        "filename": "India_UPI_2.0_Fintech_Strategy_&_Monetization_Model.xlsx",
+        "sheets": [
+          {
+            "name": "1. Executive Benchmarks",
+            "headers": [
+              "Metric",
+              "Oct–Nov 2026 Actual",
+              "Historical Baseline",
+              "Excel Formula"
+            ],
+            "rows": [
+              [
+                "Monthly Transaction Volume",
+                "25.47 Bn",
+                "103-Month NPCI Series",
+                "=INDEX(NPCI_Data, MATCH(\"Nov-26\", Month, 0), 3)"
+              ],
+              [
+                "Monthly Transaction Value",
+                "₹31.53 Lakh Cr",
+                "RBI Payment Indicators",
+                "=SUMIFS(Value_Cr, Year, 2026, Month, \"Nov\")"
+              ],
+              [
+                "Single-Day Peak (Diwali Eve)",
+                "975.8 Million",
+                "758 Live Banks on UPI",
+                "=MAX(Daily_Txns_2026)"
+              ],
+              [
+                "Top-2 Concentration (PhonePe + GPay)",
+                "77.8% Share",
+                "HHI > 3,200 (High)",
+                "=SUMPRODUCT((Market_Share*100)^2)"
+              ]
+            ]
+          },
+          {
+            "name": "2. 30% Cap Stress-Test",
+            "simulator_type": "upi",
+            "headers": [
+              "UPI App",
+              "Current Share",
+              "Monthly Txns (Bn)",
+              "Monthly Value (₹ Lakh Cr)",
+              "Cap Rule Logic"
+            ],
+            "rows": [
+              [
+                "PhonePe",
+                "45.6%",
+                "11.61",
+                "14.38",
+                "=IF(B2>Cap_Limit, \"Exceeds Cap — Sheds Volume\", \"Compliant\")"
+              ],
+              [
+                "Google Pay",
+                "32.2%",
+                "8.20",
+                "10.15",
+                "=IF(B3>Cap_Limit, \"Exceeds Cap — Sheds Volume\", \"Compliant\")"
+              ],
+              [
+                "Paytm & Challengers",
+                "22.2%",
+                "5.66",
+                "7.00",
+                "=C4 + Shed_Volume_From_Top2"
+              ],
+              [
+                "Total Ecosystem",
+                "100.0%",
+                "25.47",
+                "31.53",
+                "=SUM(C2:C4)"
+              ]
+            ]
+          },
+          {
+            "name": "3. Zero-MDR Monetization",
+            "headers": [
+              "Revenue Stream",
+              "Target Segment",
+              "Annual Revenue Potential",
+              "Unit Economics Formula"
+            ],
+            "rows": [
+              [
+                "RuPay Credit-on-UPI MDR",
+                "35M+ Active Credit Cards",
+                "₹1,120 Cr",
+                "=Active_Cards * Avg_Spend * Interchange_Net"
+              ],
+              [
+                "Soundbox & Merchant SaaS",
+                "12M+ Tier-2/3 Merchants",
+                "₹780 Cr",
+                "=Merchant_Base * Monthly_Sub * 12"
+              ],
+              [
+                "Embedded Lending & Insurance",
+                "Micro-Credit & Sachet Cover",
+                "₹540 Cr",
+                "=Disbursed_Vol * Take_Rate"
+              ],
+              [
+                "Total Ancillary Revenue",
+                "Post-Zero-MDR Model",
+                "₹2,440+ Cr / yr",
+                "=SUM(C2:C4)"
+              ]
+            ]
+          },
+          {
+            "name": "4. 2027 & Global Matrix",
+            "headers": [
+              "Expansion Pillar",
+              "2027 Target / Scope",
+              "Key Growth Catalyst",
+              "Excel Formula"
+            ],
+            "rows": [
+              [
+                "Daily UPI Run-Rate",
+                "1.0 Billion Txns / Day",
+                "UPI Lite + Credit Line on UPI",
+                "=FORECAST.ETS(Target_2027, Vol_History, Dates)"
+              ],
+              [
+                "Global UPI Corridors",
+                "11 Live Countries",
+                "SG, AE, FR, LK, MU, NP + 5",
+                "=COUNTA(Live_Corridors_Range)"
+              ],
+              [
+                "Cross-Border Remittance",
+                "Lower FX Spread (1.2%)",
+                "Instant QR Interoperability",
+                "=Remittance_TAM * Capture_Share"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "slug": "quick-commerce",
@@ -54,8 +197,6 @@
         "GMV Simulator",
         "Competitive Intel"
       ],
-      "download_file": "assets/India_Quick_Commerce_Competitive_Intelligence_Blinkit_Zepto_JioMart.xlsx",
-      "download_label": "Download 6-Tab Excel Model",
       "sections": [
         {
           "heading": "1. NLP Customer Sentiment Audit",
@@ -72,7 +213,113 @@
             "Engineered an interactive What-If GMV Retention Simulator paired with a 90-day operational turnaround playbook."
           ]
         }
-      ]
+      ],
+      "workbook": {
+        "filename": "India_Quick_Commerce_Competitive_Intelligence_Blinkit_Zepto_JioMart.xlsx",
+        "sheets": [
+          {
+            "name": "1. CX Sentiment Audit",
+            "headers": [
+              "Platform",
+              "Reviews Audited",
+              "Avg Rating (H2 Normalized)",
+              "CX Lead vs. Peers",
+              "Excel Formula"
+            ],
+            "rows": [
+              [
+                "Blinkit",
+                "1,540",
+                "2.55 ★",
+                "+1.02 ★ Lead",
+                "=AVERAGEIFS(Rating, Platform, \"Blinkit\", Window, \"H2-24\")"
+              ],
+              [
+                "Zepto",
+                "1,540",
+                "1.53 ★",
+                "Baseline Peer",
+                "=AVERAGEIFS(Rating, Platform, \"Zepto\", Window, \"H2-24\")"
+              ],
+              [
+                "JioMart",
+                "1,540",
+                "1.50 ★",
+                "-1.05 ★ Lag",
+                "=AVERAGEIFS(Rating, Platform, \"JioMart\", Window, \"H2-24\")"
+              ],
+              [
+                "Total Sample",
+                "4,620",
+                "1.86 ★",
+                "Apples-to-Apples",
+                "=COUNT(Review_ID)"
+              ]
+            ]
+          },
+          {
+            "name": "2. NLP Root-Cause Matrix",
+            "headers": [
+              "Friction Driver",
+              "Share of Complaints",
+              "Category",
+              "Excel Formula"
+            ],
+            "rows": [
+              [
+                "Refunds & Cancellations",
+                "32.9%",
+                "Post-Order Friction",
+                "=COUNTIFS(Tag, \"Refunds\") / Total_Neg"
+              ],
+              [
+                "Customer Support Breakdown",
+                "17.8%",
+                "Post-Order Friction",
+                "=COUNTIFS(Tag, \"Support\") / Total_Neg"
+              ],
+              [
+                "Combined Post-Order Friction",
+                "50.7%",
+                "#1 Churn Driver",
+                "=SUM(B2:B3)"
+              ],
+              [
+                "Delivery Delay (10-Min SLA)",
+                "7.4%",
+                "Last-Mile Ops",
+                "=COUNTIFS(Tag, \"Delay\") / Total_Neg"
+              ]
+            ]
+          },
+          {
+            "name": "3. GMV Retention Simulator",
+            "simulator_type": "qcom",
+            "headers": [
+              "Competitive Signal",
+              "Observed Metric",
+              "Operational Action (90-Day Playbook)"
+            ],
+            "rows": [
+              [
+                "Explicit Competitor Switching",
+                "99 Zepto users cited Blinkit",
+                "Auto-refund instant wallet credit under ₹250"
+              ],
+              [
+                "Platform Vulnerability Hotspot",
+                "High churn on missing items",
+                "Dark-store photo verification at packing"
+              ],
+              [
+                "Support Escalation SLA",
+                "50.7% post-order dissatisfaction",
+                "1-tap bot-to-human escalation for repeat buyers"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "slug": "ecommerce-rfm",
@@ -85,8 +332,6 @@
         "Data Hygiene Audit",
         "INDEX/MATCH"
       ],
-      "download_file": "assets/Online_Retail_RFM_&_Revenue_Intelligence.xlsx",
-      "download_label": "Download 5-Tab Excel Model",
       "sections": [
         {
           "heading": "1. Data Hygiene Audit Waterfall",
@@ -103,7 +348,118 @@
             "Identified 335 At-Risk high-value accounts representing £650K in historical spend for targeted CRM win-back campaigns."
           ]
         }
-      ]
+      ],
+      "workbook": {
+        "filename": "Online_Retail_RFM_&_Revenue_Intelligence.xlsx",
+        "sheets": [
+          {
+            "name": "1. Data Hygiene Waterfall",
+            "headers": [
+              "Audit Stage",
+              "Records",
+              "Revenue Impact",
+              "Excel Formula"
+            ],
+            "rows": [
+              [
+                "Raw UK Wholesale Dataset",
+                "541,909",
+                "£9.75M",
+                "=COUNTA(Raw_InvoiceNo)"
+              ],
+              [
+                "Less: Exact Duplicates Removed",
+                "-5,268",
+                "-£0.09M",
+                "=COUNTROWS(Raw) - COUNTROWS(Unique)"
+              ],
+              [
+                "Less: Unidentified CustomerIDs",
+                "-131,600",
+                "-£1.45M",
+                "=COUNTBLANK(CustomerID)"
+              ],
+              [
+                "Cancellations & Returns Tracked",
+                "9,288",
+                "-£471.8K",
+                "=SUMIFS(Net_Sales, Invoice_Prefix, \"C\")"
+              ],
+              [
+                "Clean Active Buyer Base",
+                "4,334 Buyers",
+                "3,659 Active SKUs",
+                "=COUNTUNIQUE(Clean_CustomerID)"
+              ]
+            ]
+          },
+          {
+            "name": "2. RFM & Win-Back Segments",
+            "simulator_type": "rfm",
+            "headers": [
+              "RFM Segment",
+              "Buyer Count",
+              "Historical Spend",
+              "PERCENTILE / INDEX Rule"
+            ],
+            "rows": [
+              [
+                "Champions (R5 · F5 · M5)",
+                "862",
+                "£4.12M",
+                "=PERCENTILE.INC(Monetary, 0.8)"
+              ],
+              [
+                "Loyal & Potential Loyalists",
+                "1,740",
+                "£2.48M",
+                "=INDEX(Segment_Map, MATCH(RFM_Code, Codes, 0))"
+              ],
+              [
+                "At-Risk High-Value Accounts",
+                "335",
+                "£650.0K",
+                "=COUNTIFS(R_Score, \"<=2\", M_Score, \">=4\")"
+              ],
+              [
+                "Hibernating / Low-Value",
+                "1,397",
+                "£490.0K",
+                "=COUNTIFS(R_Score, 1, F_Score, 1)"
+              ]
+            ]
+          },
+          {
+            "name": "3. Pareto & Return Leakage",
+            "headers": [
+              "SKU / Anomaly Finding",
+              "Concentration",
+              "Financial Impact",
+              "Excel Formula"
+            ],
+            "rows": [
+              [
+                "Top 20% Core SKUs (80/20 Pareto)",
+                "732 SKUs",
+                "80.4% of Net Revenue",
+                "=SUMIFS(Rev, Cum_Share, \"<=0.80\")"
+              ],
+              [
+                "2 Mega-Cancellation SKUs",
+                "0.05% of SKUs",
+                "£246.0K (52.1% of Returns)",
+                "=LARGE(SKU_Returns, 1) + LARGE(SKU_Returns, 2)"
+              ],
+              [
+                "Underlying Clean Return Rate",
+                "Excl. 2 Outliers",
+                "2.6% True Return Rate",
+                "=(Total_Returns - Top2_Returns) / Gross_Sales"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "slug": "indian-stocks",

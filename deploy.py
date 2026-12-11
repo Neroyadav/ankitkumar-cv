@@ -7,6 +7,116 @@ import sys
 def esc(text):
     return html.escape(str(text), quote=True)
 
+def render_simulator(sim_type):
+    if sim_type == "upi":
+        return """      <div class="excel-sim-box">
+        <div class="excel-sim-header">
+          <span>Interactive Stress-Test: NPCI Market-Share Cap (%)</span>
+          <span class="sim-val" id="val-upi-cap">30%</span>
+        </div>
+        <input type="range" id="sim-upi-cap" min="25" max="45" step="1" value="30" />
+        <div class="excel-sim-outputs">
+          <div class="excel-kpi"><div class="excel-kpi-label">Redistributed Volume</div><div class="excel-kpi-num" id="out-upi-txns">4.53 Bn / mo</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">Redistributed Value</div><div class="excel-kpi-num" id="out-upi-val">₹5.61 Lakh Cr</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">Challenger App Share</div><div class="excel-kpi-num" id="out-upi-challenger">40.0% Share</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">HHI Concentration Drop</div><div class="excel-kpi-num" id="out-upi-hhi">-828 pts HHI</div></div>
+        </div>
+      </div>"""
+    if sim_type == "qcom":
+        return """      <div class="excel-sim-box">
+        <div class="excel-sim-header">
+          <span>What-If Simulator: Post-Order Friction Reduction (%)</span>
+          <span class="sim-val" id="val-qcom-gmv">20%</span>
+        </div>
+        <input type="range" id="sim-qcom-gmv" min="5" max="40" step="5" value="20" />
+        <div class="excel-sim-outputs">
+          <div class="excel-kpi"><div class="excel-kpi-label">Complaint Volume Cut</div><div class="excel-kpi-num" id="out-qcom-cut">-10.1% Friction</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">Projected CX Rating Lift</div><div class="excel-kpi-num" id="out-qcom-rating">+0.36 ★</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">Retained Annual GMV</div><div class="excel-kpi-num" id="out-qcom-gmv">₹290 Cr / yr</div></div>
+        </div>
+      </div>"""
+    if sim_type == "rfm":
+        return """      <div class="excel-sim-box">
+        <div class="excel-sim-header">
+          <span>What-If Win-Back Target: 335 At-Risk High-Value Accounts (£650K Base)</span>
+          <span class="sim-val" id="val-rfm-winback">15%</span>
+        </div>
+        <input type="range" id="sim-rfm-winback" min="5" max="35" step="5" value="15" />
+        <div class="excel-sim-outputs">
+          <div class="excel-kpi"><div class="excel-kpi-label">Reactivated VIP Buyers</div><div class="excel-kpi-num" id="out-rfm-accts">50 Accounts</div></div>
+          <div class="excel-kpi"><div class="excel-kpi-label">Recovered Annual Revenue</div><div class="excel-kpi-num" id="out-rfm-rev">£97.5K</div></div>
+        </div>
+      </div>"""
+    return ""
+
+def render_workbook(wb):
+    if not wb:
+        return ""
+    filename = esc(wb.get("filename", "Model.xlsx"))
+    sheets = wb.get("sheets", [])
+    if not sheets:
+        return ""
+
+    panels_html = []
+    tabs_html = []
+    cols = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+    for s_idx, sheet in enumerate(sheets):
+        active_cls = " active" if s_idx == 0 else ""
+        tabs_html.append(f'        <button type="button" class="excel-tab-btn{active_cls}">{esc(sheet["name"])}</button>')
+
+        sim_html = render_simulator(sheet.get("simulator_type", ""))
+        headers = sheet.get("headers", [])
+        rows = sheet.get("rows", [])
+
+        th_cells = "".join(f"<th>{esc(h)}</th>" for h in headers)
+        body_rows = []
+        for r_idx, row in enumerate(rows):
+            is_total = (r_idx == len(rows) - 1 and any(k in str(row[0]).lower() for k in ["total", "clean active", "underlying"]))
+            tr_cls = ' class="total-row"' if is_total else ""
+            tds = []
+            for c_idx, val in enumerate(row):
+                col_letter = cols[c_idx] if c_idx < len(cols) else "Z"
+                cell_ref = f"{col_letter}{r_idx + 2}"
+                val_str = str(val)
+                if val_str.startswith("="):
+                    display_text = "ƒx Formula"
+                    formula_attr = esc(val_str)
+                else:
+                    display_text = esc(val_str)
+                    formula_attr = esc(val_str)
+                tds.append(f'<td data-ref="{cell_ref}" data-formula="{formula_attr}">{display_text}</td>')
+            body_rows.append(f"          <tr{tr_cls}>{''.join(tds)}</tr>")
+
+        panels_html.append(f"""    <div class="excel-sheet-panel{active_cls}">
+{sim_html}
+      <div class="excel-table-wrap">
+        <table class="excel-grid">
+          <thead><tr>{th_cells}</tr></thead>
+          <tbody>
+{chr(10).join(body_rows)}
+          </tbody>
+        </table>
+      </div>
+    </div>""")
+
+    return f"""
+      <div class="excel-shell" id="workbookViewer" oncontextmenu="return false;">
+        <div class="excel-titlebar">
+          <span>📊 {filename}</span>
+          <span class="excel-badge">🔒 View-Only Interactive Preview · Download Disabled</span>
+        </div>
+        <div class="excel-fxbar">
+          <span class="excel-cell-ref">A1</span>
+          <span class="excel-fx-label">fx</span>
+          <span class="excel-formula-text">Click any cell to inspect its live Excel formula · Switch worksheet tabs below</span>
+        </div>
+{chr(10).join(panels_html)}
+        <div class="excel-tabs-bar">
+{chr(10).join(tabs_html)}
+        </div>
+      </div>"""
+
 def build_site():
     with open("data/portfolio.json", "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -19,13 +129,11 @@ def build_site():
 
     os.makedirs("pages", exist_ok=True)
     os.makedirs("assets", exist_ok=True)
-    missing_assets = []
 
     resume_path = p.get("resume_file", "assets/Ankit_Kumar_Resume.pdf")
     if os.path.exists(resume_path):
         resume_btn = f'<a href="{esc(resume_path)}" class="btn btn-primary" download>Download Resume (PDF)</a>'
     else:
-        missing_assets.append(resume_path)
         resume_btn = '<a href="#contact" class="btn btn-primary">Request Resume (PDF)</a>'
 
     cards_html = []
@@ -37,26 +145,23 @@ def build_site():
             link_html = f'<a href="{esc(proj["external_url"])}" target="_blank" rel="noopener" class="card-link">{esc(proj.get("external_label", "View Project →"))}</a>'
         else:
             page_rel = f'pages/{proj["slug"]}.html'
-            link_html = f'<a href="{esc(page_rel)}" class="card-link">Read Case Study →</a>'
+            link_html = f'<a href="{esc(page_rel)}" class="card-link">Explore Interactive Model →</a>'
             sitemap_urls.append(f"  <url>\n    <loc>{esc(domain)}/{esc(page_rel)}</loc>\n    <priority>0.9</priority>\n  </url>")
 
-            dl_html = ""
-            dl_file = proj.get("download_file")
-            if dl_file:
-                if os.path.exists(dl_file):
-                    dl_html = (
-                        '      <div class="cta-row" style="margin: 24px 0;">\n'
-                        f'        <a href="../{esc(dl_file)}" class="btn btn-primary" download>{esc(proj.get("download_label", "Download Model"))}</a>\n'
-                        '        <a href="../index.html#contact" class="btn btn-secondary">Request Full Case Study Doc</a>\n'
-                        '      </div>'
-                    )
-                else:
-                    missing_assets.append(dl_file)
-                    dl_html = (
-                        '      <div class="cta-row" style="margin: 24px 0;">\n'
-                        '        <a href="../index.html#contact" class="btn btn-primary">Request Excel Model &amp; Case Study Doc</a>\n'
-                        '      </div>'
-                    )
+            wb_html = render_workbook(proj.get("workbook"))
+            if wb_html:
+                cta_html = (
+                    '      <div class="cta-row" style="margin: 24px 0;">\n'
+                    '        <a href="#workbookViewer" class="btn btn-primary">Explore Interactive Sheets Below ↓</a>\n'
+                    '        <a href="../index.html#contact" class="btn btn-secondary">Request Live Walkthrough</a>\n'
+                    '      </div>'
+                )
+            else:
+                cta_html = (
+                    '      <div class="cta-row" style="margin: 24px 0;">\n'
+                    '        <a href="../index.html#contact" class="btn btn-primary">Request Project Walkthrough</a>\n'
+                    '      </div>'
+                )
 
             sec_blocks = []
             for sec in proj.get("sections", []):
@@ -92,12 +197,13 @@ def build_site():
   </header>
 
   <main class="container">
-    <div class="case-content">
+    <div class="case-content" style="max-width: 900px;">
       <a href="../index.html#projects" class="back-link">← Back to Projects</a>
       <span class="badge">{esc(proj["meta"])}</span>
       <h1>{esc(proj["title"])}</h1>
       <p>{esc(proj["summary"])}</p>
-{dl_html}
+{cta_html}
+{wb_html}
 {chr(10).join(sec_blocks)}
     </div>
   </main>
@@ -278,17 +384,13 @@ def build_site():
     with open("robots.txt", "w", encoding="utf-8") as f:
         f.write(robots_txt)
 
-    print("Rebuilt index.html, all pages/*.html, sitemap.xml, and robots.txt!")
-    if missing_assets:
-        print("\nMissing files in assets/ (buttons set to 'Request' instead of broken 404):")
-        for m in missing_assets:
-            print(f" - {m}")
+    print("Rebuilt index.html, interactive Excel pages/*.html, sitemap.xml, and robots.txt!")
 
 def git_push():
     print("\nSyncing with GitHub...")
-    subprocess.run(["git", "pull", "origin", "main", "--rebase"], check=False)
     subprocess.run(["git", "add", "."], check=True)
-    res = subprocess.run(["git", "commit", "-m", "Auto-build and deploy portfolio"], capture_output=True, text=True)
+    res = subprocess.run(["git", "commit", "-m", "Add view-only interactive Excel workbook previews"], capture_output=True, text=True)
+    subprocess.run(["git", "pull", "origin", "main", "--rebase"], check=False)
     if "nothing to commit" in res.stdout.lower():
         print("No new changes to commit.")
     else:

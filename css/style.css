@@ -154,3 +154,188 @@ footer { padding: 48px 0; border-top: 1px solid var(--border); text-align: cente
   .hero { padding: 56px 0 40px; }
   .form-row { grid-template-columns: 1fr; }
 }
+
+/* === Interactive Excel Workbook Viewer (View-Only) === */
+.excel-shell {
+  margin: 32px 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.excel-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #107c41;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.excel-titlebar .excel-badge {
+  background: rgba(255, 255, 255, 0.18);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+.excel-fxbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+}
+.excel-cell-ref {
+  min-width: 54px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-align: center;
+  font-weight: 600;
+}
+.excel-fx-label {
+  color: #10b981;
+  font-weight: 700;
+  font-style: italic;
+}
+.excel-formula-text {
+  color: var(--muted);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.excel-sheet-panel {
+  display: none;
+  padding: 18px;
+}
+.excel-sheet-panel.active {
+  display: block;
+}
+.excel-sim-box {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #10b981 8%, var(--bg));
+  border: 1px solid color-mix(in srgb, #10b981 35%, var(--border));
+}
+.excel-sim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.excel-sim-header span.sim-val {
+  color: #10b981;
+  font-family: monospace;
+  font-size: 0.95rem;
+}
+.excel-sim-box input[type="range"] {
+  width: 100%;
+  accent-color: #10b981;
+  cursor: pointer;
+}
+.excel-sim-outputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.excel-kpi {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.excel-kpi-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.excel-kpi-num {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.excel-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.excel-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.excel-grid th, .excel-grid td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+.excel-grid th {
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.excel-grid td {
+  cursor: cell;
+  transition: background 0.12s;
+}
+.excel-grid td:hover, .excel-grid td.selected-cell {
+  background: color-mix(in srgb, #10b981 14%, transparent);
+  outline: 2px solid #10b981;
+  outline-offset: -2px;
+}
+.excel-grid tr.total-row td {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.excel-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.excel-tab-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.excel-tab-btn:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+.excel-tab-btn.active {
+  background: var(--surface);
+  color: #10b981;
+  border-color: var(--border);
+  border-bottom: 2px solid #10b981;
+}

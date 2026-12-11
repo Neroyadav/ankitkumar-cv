@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import html
 import time
@@ -13,6 +14,39 @@ def esc(text):
 GOOGLE_FONTS = """  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />"""
+
+COPY_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>'
+
+
+def sanitize_assets():
+    # Ensure js/main.js uses clean text without emojis
+    if os.path.exists("js/main.js"):
+        js = open("js/main.js", "r", encoding="utf-8").read()
+        js = js.replace("'☀️ Light'", "'Light'").replace("'🌙 Dark'", "'Dark'")
+        js = js.replace("'✓ Copied '", "'Copied '").replace("'✓ Copied'", "'Copied'")
+        with open("js/main.js", "w", encoding="utf-8") as f:
+            f.write(js)
+
+    # Ensure css/style.css has clean alignment for icon + badge inside contact cards
+    if os.path.exists("css/style.css"):
+        css = open("css/style.css", "r", encoding="utf-8").read()
+        marker = "/* === Executive Contact Card Polish === */"
+        polish_css = f"""{marker}
+.contact-card-badge {{
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}}
+.resume-contact-sep {{
+  color: var(--border);
+  user-select: none;
+}}
+"""
+        if marker not in css:
+            with open("css/style.css", "w", encoding="utf-8") as f:
+                f.write(css.rstrip() + "\n\n" + polish_css)
 
 
 def render_simulator(sim_type):
@@ -112,8 +146,8 @@ def render_workbook(wb):
     return f"""
       <div class="excel-shell" id="workbookViewer" oncontextmenu="return false;">
         <div class="excel-titlebar">
-          <span>📊 {filename}</span>
-          <span class="excel-badge">🔒 View-Only Interactive Preview · Download Disabled</span>
+          <span>WORKBOOK · {filename}</span>
+          <span class="excel-badge">View-Only Interactive Preview · Download Disabled</span>
         </div>
         <div class="excel-fxbar">
           <span class="excel-cell-ref">A1</span>
@@ -214,7 +248,7 @@ def build_resume_page(p, domain, ver):
           <a href="../index.html#experience">Leadership</a>
           <a href="resume.html" style="color:var(--accent);font-weight:700;">Resume</a>
           <a href="../index.html#contact">Contact</a>
-          <button class="theme-btn" id="themeToggle">🌙 Dark</button>
+          <button class="theme-btn" id="themeToggle">Dark</button>
         </div>
       </nav>
     </div>
@@ -235,11 +269,12 @@ def build_resume_page(p, domain, ver):
           <h1>{esc(hdr.get("name", p["name"]))}</h1>
           <div class="resume-headline">{esc(hdr.get("headline", ""))}</div>
           <div class="resume-contact-bar">
-            <span>📍 {esc(hdr.get("location", ""))}</span>
-            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(phone_val)}" data-copy-label="Phone">📞 {esc(phone_val)} <span class="copy-status">Copy</span></span>
-            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(email_val)}" data-copy-label="Gmail">✉️ {esc(email_val)} <span class="copy-status">Copy</span></span>
-            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(linkedin_val)}" data-copy-label="LinkedIn">💼 LinkedIn <span class="copy-status">Copy</span> <a href="{esc(linkedin_val)}" target="_blank" rel="noopener" class="copy-open-link">↗</a></span>
-            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(github_val)}" data-copy-label="GitHub">💻 GitHub <span class="copy-status">Copy</span> <a href="{esc(github_val)}" target="_blank" rel="noopener" class="copy-open-link">↗</a></span>
+            <span>{esc(hdr.get("location", ""))}</span>
+            <span class="resume-contact-sep">·</span>
+            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(phone_val)}" data-copy-label="Phone">{esc(phone_val)} <span class="copy-status">Copy</span></span>
+            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(email_val)}" data-copy-label="Email">{esc(email_val)} <span class="copy-status">Copy</span></span>
+            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(linkedin_val)}" data-copy-label="LinkedIn">LinkedIn <span class="copy-status">Copy</span> <a href="{esc(linkedin_val)}" target="_blank" rel="noopener" class="copy-open-link" title="Open LinkedIn">↗</a></span>
+            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(github_val)}" data-copy-label="GitHub">GitHub <span class="copy-status">Copy</span> <a href="{esc(github_val)}" target="_blank" rel="noopener" class="copy-open-link" title="Open GitHub">↗</a></span>
           </div>
         </div>
 
@@ -310,6 +345,8 @@ def build_resume_page(p, domain, ver):
 
 
 def build_site():
+    sanitize_assets()
+
     with open("data/portfolio.json", "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -397,7 +434,7 @@ def build_site():
           <a href="../index.html#projects">Case Studies</a>
           <a href="resume.html">Resume</a>
           <a href="../index.html#contact">Contact</a>
-          <button class="theme-btn" id="themeToggle">🌙 Dark</button>
+          <button class="theme-btn" id="themeToggle">Dark</button>
         </div>
       </nav>
     </div>
@@ -517,7 +554,7 @@ def build_site():
           <a href="#credentials">Credentials</a>
           <a href="#skills">Toolkit</a>
           <a href="#contact">Contact</a>
-          <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
+          <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">Dark</button>
         </div>
       </nav>
     </div>
@@ -540,31 +577,6 @@ def build_site():
         {resume_btn}
         <a href="#projects" class="btn btn-secondary">Explore Case Studies</a>
         <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-      </div>
-
-      <div class="quick-copy-strip" aria-label="Tap to copy contact details">
-        <button type="button" class="copy-pill" data-copy="{esc(phone)}" data-copy-label="Phone">
-          <span class="copy-icon">📞</span>
-          <span class="copy-val">{esc(phone)}</span>
-          <span class="copy-status">Copy</span>
-        </button>
-        <button type="button" class="copy-pill" data-copy="{esc(p["email"])}" data-copy-label="Gmail">
-          <span class="copy-icon">✉️</span>
-          <span class="copy-val">{esc(p["email"])}</span>
-          <span class="copy-status">Copy</span>
-        </button>
-        <div class="copy-pill" role="button" tabindex="0" data-copy="{esc(p["linkedin"])}" data-copy-label="LinkedIn">
-          <span class="copy-icon">💼</span>
-          <span>LinkedIn</span>
-          <span class="copy-status">Copy</span>
-          <a href="{esc(p["linkedin"])}" target="_blank" rel="noopener" class="copy-open-link" title="Open LinkedIn">↗</a>
-        </div>
-        <div class="copy-pill" role="button" tabindex="0" data-copy="{esc(p["github"])}" data-copy-label="GitHub">
-          <span class="copy-icon">💻</span>
-          <span>GitHub</span>
-          <span class="copy-status">Copy</span>
-          <a href="{esc(p["github"])}" target="_blank" rel="noopener" class="copy-open-link" title="Open GitHub">↗</a>
-        </div>
       </div>
 
       <div class="impact-strip">
@@ -605,27 +617,27 @@ def build_site():
 
     <section id="contact">
       <h2 class="section-title">Get in Touch</h2>
-      <p class="section-sub">Tap any card below to copy my contact details instantly, or send a direct message.</p>
+      <p class="section-sub">Click any card below to copy direct contact details, or send a message.</p>
 
       <div class="contact-copy-grid">
         <div class="contact-copy-card" role="button" tabindex="0" data-copy="{esc(phone)}" data-copy-label="Phone">
           <div class="contact-card-top">
-            <span class="contact-card-label">📞 Phone</span>
-            <span class="contact-card-badge">Tap to Copy</span>
+            <span class="contact-card-label">Phone</span>
+            <span class="contact-card-badge">{COPY_SVG} Copy</span>
           </div>
           <div class="contact-card-value">{esc(phone)}</div>
         </div>
-        <div class="contact-copy-card" role="button" tabindex="0" data-copy="{esc(p["email"])}" data-copy-label="Gmail">
+        <div class="contact-copy-card" role="button" tabindex="0" data-copy="{esc(p["email"])}" data-copy-label="Email">
           <div class="contact-card-top">
-            <span class="contact-card-label">✉️ Gmail</span>
-            <span class="contact-card-badge">Tap to Copy</span>
+            <span class="contact-card-label">Email</span>
+            <span class="contact-card-badge">{COPY_SVG} Copy</span>
           </div>
           <div class="contact-card-value">{esc(p["email"])}</div>
         </div>
         <div class="contact-copy-card" role="button" tabindex="0" data-copy="{esc(p["linkedin"])}" data-copy-label="LinkedIn">
           <div class="contact-card-top">
-            <span class="contact-card-label">💼 LinkedIn</span>
-            <span class="contact-card-badge">Tap to Copy</span>
+            <span class="contact-card-label">LinkedIn</span>
+            <span class="contact-card-badge">{COPY_SVG} Copy</span>
           </div>
           <div class="contact-card-actions">
             <span class="contact-card-value">ankit-kumar-51733b2b2</span>
@@ -634,8 +646,8 @@ def build_site():
         </div>
         <div class="contact-copy-card" role="button" tabindex="0" data-copy="{esc(p["github"])}" data-copy-label="GitHub">
           <div class="contact-card-top">
-            <span class="contact-card-label">💻 GitHub</span>
-            <span class="contact-card-badge">Tap to Copy</span>
+            <span class="contact-card-label">GitHub</span>
+            <span class="contact-card-badge">{COPY_SVG} Copy</span>
           </div>
           <div class="contact-card-actions">
             <span class="contact-card-value">github.com/Neroyadav</span>
@@ -692,13 +704,13 @@ def build_site():
     with open("robots.txt", "w", encoding="utf-8") as f:
         f.write(robots_txt)
 
-    print("Rebuilt MBB Executive Brief portfolio, Resume viewer, interactive Excel pages, and sitemap!")
+    print("Rebuilt clean executive portfolio, Resume page, interactive Excel pages, and sitemap!")
 
 
 def git_push():
     print("\nSyncing with GitHub...")
     subprocess.run(["git", "add", "."], check=True)
-    subprocess.run(["git", "commit", "-m", "Update portfolio with tap-to-copy contact pills & resume viewer"], capture_output=True, text=True)
+    subprocess.run(["git", "commit", "-m", "Refine contact section layout and remove emojis"], capture_output=True, text=True)
     pull_res = subprocess.run(["git", "pull", "origin", "main", "--rebase"], capture_output=True, text=True)
     if pull_res.returncode != 0:
         subprocess.run(["git", "rebase", "--abort"], check=False)
@@ -708,6 +720,7 @@ def git_push():
         subprocess.run(["git", "commit", "--amend", "--no-edit"], check=False)
     subprocess.run(["git", "push", "origin", "main"], check=True)
     print("Pushed live to GitHub! Refresh https://ankitkumar.cv in ~60 seconds.")
+
 
 if __name__ == "__main__":
     build_site()

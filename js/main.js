@@ -3,13 +3,13 @@ const themeToggle = document.getElementById('themeToggle');
 const savedTheme = localStorage.getItem('theme') || 'light';
 document.documentElement.setAttribute('data-theme', savedTheme);
 if (themeToggle) {
-  themeToggle.textContent = savedTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+  themeToggle.textContent = savedTheme === 'dark' ? 'Light' : 'Dark';
   themeToggle.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
-    themeToggle.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+    themeToggle.textContent = next === 'dark' ? 'Light' : 'Dark';
   });
 }
 
@@ -198,7 +198,7 @@ document.querySelectorAll('[data-copy]').forEach(el => {
 
   let toastTimer = null;
   function showToast(label, value) {
-    toastEl.textContent = '✓ Copied ' + label + ': ' + value;
+    toastEl.textContent = 'Copied ' + label + ': ' + value;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
@@ -240,7 +240,7 @@ document.querySelectorAll('[data-copy]').forEach(el => {
       el.classList.add('copied');
       const badge = el.querySelector('.copy-status, .contact-card-badge');
       const origText = badge ? badge.textContent : '';
-      if (badge) badge.textContent = '✓ Copied';
+      if (badge) badge.textContent = 'Copied';
       showToast(label, val);
 
       clearTimeout(el._copyTimer);

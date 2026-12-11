@@ -1410,3 +1410,15 @@ footer {
   transform: translateX(-50%) translateY(0);
 }
 
+/* === Executive Contact Card Polish === */
+.contact-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.resume-contact-sep {
+  color: var(--border);
+  user-select: none;
+}

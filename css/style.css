@@ -152,7 +152,7 @@ nav {
   width: 116px;
   height: 116px;
   border-radius: 16px;
-  object-fit: cover;
+  object-fit: cover; object-position: center top;
   border: 2px solid var(--border);
   box-shadow: var(--shadow-md);
   flex-shrink: 0;

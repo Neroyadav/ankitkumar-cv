@@ -139,3 +139,47 @@ if (rfmSlider) {
   rfmSlider.addEventListener('input', updateRfm);
   updateRfm();
 }
+
+// === Tap-to-Copy Contact Cards & Pills ===
+function showCopyToast(msg) {
+  let toast = document.getElementById('copyToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'copyToast';
+    toast.className = 'copy-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(window._copyToastTimer);
+  window._copyToastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+async function copyTextValue(val, el, label) {
+  try {
+    await navigator.clipboard.writeText(val);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = val;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+  el.classList.add('copied');
+  const badge = el.querySelector('.copy-badge');
+  const origBadge = badge ? badge.textContent : '';
+  if (badge) badge.textContent = '✓ Copied!';
+  showCopyToast('Copied ' + label + ': ' + val);
+  setTimeout(() => {
+    el.classList.remove('copied');
+    if (badge && origBadge) badge.textContent = origBadge;
+  }, 2000);
+}
+
+document.querySelectorAll('[data-copy]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    copyTextValue(el.dataset.copy, el, el.dataset.label || 'Contact');
+  });
+});

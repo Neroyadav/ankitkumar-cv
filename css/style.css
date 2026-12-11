@@ -908,13 +908,105 @@ footer {
   }
 }
 
-/* === Full-Page Executive Resume Viewer & Print Styles === */
+/* === Tap-to-Copy Contact Cards & Full Resume Viewer === */
+.copy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.copy-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.copy-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.copy-card.copied {
+  border-color: var(--excel);
+  background: color-mix(in srgb, var(--excel) 7%, var(--surface));
+}
+.copy-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.copy-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.copy-card.copied .copy-badge {
+  background: var(--excel);
+  color: #ffffff;
+  border-color: var(--excel);
+}
+.copy-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-all;
+}
+.copy-open-link {
+  font-size: 0.76rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.copy-open-link:hover {
+  text-decoration: underline;
+}
+.copy-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #141413;
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 999;
+  border-left: 4px solid #10B981;
+}
+.copy-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .resume-wrapper {
   max-width: 860px;
   margin: 0 auto;
   padding: 36px 0 64px;
 }
-
 .resume-topbar {
   display: flex;
   align-items: center;
@@ -923,7 +1015,6 @@ footer {
   gap: 12px;
   margin-bottom: 20px;
 }
-
 .resume-sheet {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -932,19 +1023,16 @@ footer {
   padding: 44px 48px;
   box-shadow: var(--shadow-md);
 }
-
 @media (max-width: 680px) {
   .resume-sheet {
     padding: 26px 20px;
   }
 }
-
 .resume-header {
   border-bottom: 2px solid var(--border);
   padding-bottom: 18px;
   margin-bottom: 22px;
 }
-
 .resume-header h1 {
   font-family: 'Newsreader', Georgia, serif;
   font-size: 2.5rem;
@@ -953,41 +1041,49 @@ footer {
   color: var(--text);
   margin-bottom: 6px;
 }
-
 .resume-headline {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--accent);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
-
 .resume-contact-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  font-size: 0.84rem;
+  gap: 8px 10px;
+  font-size: 0.82rem;
   color: var(--muted);
 }
-
-.resume-contact-bar a {
+.resume-copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
   color: var(--text);
-  text-decoration: none;
-  font-weight: 500;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
 }
-
-.resume-contact-bar a:hover {
+.resume-copy-pill:hover {
+  border-color: var(--accent);
   color: var(--accent);
-  text-decoration: underline;
 }
-
+.resume-copy-pill.copied {
+  background: var(--excel);
+  color: #ffffff;
+  border-color: var(--excel);
+}
 .resume-section {
   margin-bottom: 22px;
 }
-
 .resume-section:last-child {
   margin-bottom: 0;
 }
-
 .resume-sec-title {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8rem;
@@ -999,21 +1095,17 @@ footer {
   padding-bottom: 5px;
   margin-bottom: 12px;
 }
-
 .resume-summary {
   font-size: 0.94rem;
   color: var(--text);
   line-height: 1.6;
 }
-
 .resume-entry {
   margin-bottom: 14px;
 }
-
 .resume-entry:last-child {
   margin-bottom: 0;
 }
-
 .resume-entry-head {
   display: flex;
   justify-content: space-between;
@@ -1021,59 +1113,49 @@ footer {
   flex-wrap: wrap;
   gap: 8px;
 }
-
 .resume-entry-title {
   font-weight: 700;
   font-size: 0.98rem;
   color: var(--text);
 }
-
 .resume-entry-title a {
   color: var(--text);
   text-decoration: none;
 }
-
 .resume-entry-title a:hover {
   color: var(--accent);
   text-decoration: underline;
 }
-
 .resume-entry-meta {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--gold);
 }
-
 .resume-entry-sub {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--muted);
   margin-bottom: 4px;
 }
-
 .resume-list {
   padding-left: 18px;
   margin-top: 5px;
   color: var(--text);
   font-size: 0.91rem;
 }
-
 .resume-list li {
   margin-bottom: 5px;
   line-height: 1.55;
 }
-
 .resume-skill-row {
   font-size: 0.91rem;
   margin-bottom: 6px;
   line-height: 1.55;
 }
-
 .resume-skill-row strong {
   color: var(--text);
 }
-
 .resume-bottom-bar {
   margin-top: 28px;
   padding: 20px 24px;
@@ -1087,20 +1169,17 @@ footer {
   gap: 14px;
   box-shadow: var(--shadow-sm);
 }
-
 .resume-bottom-text {
   font-size: 0.92rem;
   color: var(--muted);
 }
-
 .resume-bottom-text strong {
   color: var(--text);
   display: block;
   font-size: 1rem;
 }
-
 @media print {
-  header, footer, .resume-topbar, .resume-bottom-bar, .no-print {
+  header, footer, .resume-topbar, .resume-bottom-bar, .no-print, .copy-toast {
     display: none !important;
   }
   body, html {

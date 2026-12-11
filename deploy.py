@@ -200,7 +200,7 @@ def build_site():
   <title>{esc(proj["title"])} — {esc(p["name"])}</title>
   <meta name="description" content="{esc(proj["summary"])}" />
 {GOOGLE_FONTS}
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.css?v=1796986094" />
 </head>
 <body>
   <header>
@@ -315,7 +315,7 @@ def build_site():
   </script>
 
 {GOOGLE_FONTS}
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=1796986094" />
 </head>
 <body>
 

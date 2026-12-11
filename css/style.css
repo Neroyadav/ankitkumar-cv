@@ -855,3 +855,34 @@ footer {
   border-color: var(--border);
   border-bottom: 2px solid var(--excel);
 }
+
+/* === Left-Aligned Large Executive Portrait Override === */
+.hero-top {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 38px !important;
+}
+.hero-avatar {
+  width: 220px !important;
+  height: 265px !important;
+  border-radius: 18px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border: 2px solid var(--border) !important;
+  box-shadow: var(--shadow-md) !important;
+  flex-shrink: 0 !important;
+  background: #ffffff !important;
+}
+@media (max-width: 680px) {
+  .hero-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+  }
+  .hero-avatar {
+    width: 170px !important;
+    height: 205px !important;
+  }
+}

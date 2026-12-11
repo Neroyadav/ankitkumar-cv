@@ -19,7 +19,6 @@ COPY_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="
 
 
 def sanitize_assets():
-    # Ensure js/main.js uses clean text without emojis
     if os.path.exists("js/main.js"):
         js = open("js/main.js", "r", encoding="utf-8").read()
         js = js.replace("'☀️ Light'", "'Light'").replace("'🌙 Dark'", "'Dark'")
@@ -27,7 +26,6 @@ def sanitize_assets():
         with open("js/main.js", "w", encoding="utf-8") as f:
             f.write(js)
 
-    # Ensure css/style.css has clean alignment for icon + badge inside contact cards
     if os.path.exists("css/style.css"):
         css = open("css/style.css", "r", encoding="utf-8").read()
         marker = "/* === Executive Contact Card Polish === */"
@@ -47,6 +45,211 @@ def sanitize_assets():
         if marker not in css:
             with open("css/style.css", "w", encoding="utf-8") as f:
                 f.write(css.rstrip() + "\n\n" + polish_css)
+
+
+def render_executive_brief(brief):
+    if not brief:
+        return ""
+    return f"""
+      <div class="exec-brief-box">
+        <div class="exec-brief-header">
+          <span class="exec-brief-title">Executive Brief · Consulting Synthesis</span>
+          <span class="exec-brief-tag">SCQA / Pyramid Summary</span>
+        </div>
+        <div class="exec-brief-grid">
+          <div class="exec-brief-cell">
+            <div class="exec-brief-label">01 · Business Problem</div>
+            <p class="exec-brief-text">{esc(brief.get("problem", ""))}</p>
+          </div>
+          <div class="exec-brief-cell">
+            <div class="exec-brief-label">02 · Dataset &amp; Methodology</div>
+            <p class="exec-brief-text">{esc(brief.get("dataset", ""))}</p>
+          </div>
+          <div class="exec-brief-cell highlight-cell">
+            <div class="exec-brief-label">03 · Core Analytical Finding</div>
+            <p class="exec-brief-text">{esc(brief.get("finding", ""))}</p>
+          </div>
+          <div class="exec-brief-cell highlight-cell">
+            <div class="exec-brief-label">04 · Strategic Recommendation</div>
+            <p class="exec-brief-text">{esc(brief.get("recommendation", ""))}</p>
+          </div>
+        </div>
+      </div>"""
+
+
+def render_action_chart(chart_type):
+    if chart_type == "upi-cap":
+        return """
+      <figure class="action-chart-card">
+        <div class="action-chart-kicker">Exhibit 1 · Market Concentration &amp; Regulatory Stress-Test</div>
+        <h3 class="action-chart-headline">Enforcing a 30% Market-Share Cap Shifts 4.53 Bn Monthly Txns to Challengers and Cuts HHI by &gt;1,000 Points</h3>
+        <p class="action-chart-sub">UPI Ecosystem Volume Share (% of 25.47 Bn Monthly Transactions) — Pre-Cap Baseline vs. Post-30% Cap Redistribution</p>
+        <div class="action-chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--accent);"></span>Pre-Cap Actual Share</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--gold);"></span>Post-30% Cap Projected Share</span>
+        </div>
+        <div class="action-svg-wrap">
+          <svg viewBox="0 0 760 235" role="img" aria-label="Grouped horizontal bar chart showing UPI market share pre-cap versus post-30% cap">
+            <!-- Vertical Gridlines (0% to 50%, scale: x = 190 + pct * 9.6) -->
+            <line x1="190" y1="16" x2="190" y2="195" stroke="var(--border)" stroke-width="1" />
+            <line x1="286" y1="16" x2="286" y2="195" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="382" y1="16" x2="382" y2="195" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="478" y1="16" x2="478" y2="195" stroke="var(--excel)" stroke-dasharray="5,4" stroke-width="1.5" />
+            <line x1="574" y1="16" x2="574" y2="195" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="670" y1="16" x2="670" y2="195" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+
+            <!-- 30% Regulatory Cap Callout -->
+            <text x="478" y="11" text-anchor="middle" fill="var(--excel)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">30% NPCI CAP</text>
+
+            <!-- Row 1: PhonePe (45.6% -> 30.0%) -->
+            <text x="178" y="44" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">PhonePe</text>
+            <text x="178" y="60" text-anchor="end" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11">11.61 Bn → 7.64 Bn</text>
+            <rect x="190" y="28" width="437.8" height="17" rx="3" fill="var(--accent)" />
+            <text x="635" y="41" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">45.6%</text>
+            <rect x="190" y="48" width="288.0" height="17" rx="3" fill="var(--gold)" />
+            <text x="486" y="61" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">30.0% (-15.6 pp)</text>
+
+            <!-- Row 2: Google Pay (32.2% -> 30.0%) -->
+            <text x="178" y="104" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Google Pay</text>
+            <text x="178" y="120" text-anchor="end" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11">8.20 Bn → 7.64 Bn</text>
+            <rect x="190" y="88" width="309.1" height="17" rx="3" fill="var(--accent)" />
+            <text x="507" y="101" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">32.2%</text>
+            <rect x="190" y="108" width="288.0" height="17" rx="3" fill="var(--gold)" />
+            <text x="486" y="121" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">30.0% (-2.2 pp)</text>
+
+            <!-- Row 3: Paytm & Challengers (22.2% -> 40.0%) -->
+            <text x="178" y="164" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Paytm &amp; Challengers</text>
+            <text x="178" y="180" text-anchor="end" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11">5.66 Bn → 10.19 Bn</text>
+            <rect x="190" y="148" width="213.1" height="17" rx="3" fill="var(--accent)" />
+            <text x="411" y="161" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">22.2%</text>
+            <rect x="190" y="168" width="384.0" height="17" rx="3" fill="var(--excel)" />
+            <text x="582" y="181" fill="var(--excel)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">40.0% (+17.8 pp)</text>
+
+            <!-- X-Axis Labels -->
+            <text x="190" y="214" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">0%</text>
+            <text x="286" y="214" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">10%</text>
+            <text x="382" y="214" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">20%</text>
+            <text x="478" y="214" text-anchor="middle" fill="var(--excel)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">30%</text>
+            <text x="574" y="214" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">40%</text>
+            <text x="670" y="214" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">50%</text>
+          </svg>
+        </div>
+        <div class="action-chart-footnote">
+          <span>Source: NPCI &amp; RBI 103-Month Payment Series (Oct–Nov 2026 Run-Rate)</span>
+          <span>HHI Impact: ~3,450 → ~2,420 (-1,030 pts) · ₹5.61 Lakh Cr/mo Redistributed</span>
+        </div>
+      </figure>"""
+
+    if chart_type == "qcom-friction":
+        return """
+      <figure class="action-chart-card">
+        <div class="action-chart-kicker">Exhibit 1 · NLP Root-Cause Decomposition (n = 4,620 Reviews)</div>
+        <h3 class="action-chart-headline">Post-Order Friction (50.7%) Outweighs 10-Minute Delivery Delays (7.4%) by ~7x as the Primary Churn Driver</h3>
+        <p class="action-chart-sub">Share of Negative Customer Complaints Across Blinkit, Zepto &amp; JioMart (H2 Date-Window Normalized)</p>
+        <div class="action-chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--gold);"></span>Post-Order Friction (50.7% Combined)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--accent);"></span>Order &amp; App Experience</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--muted);"></span>Last-Mile Delivery SLA</span>
+        </div>
+        <div class="action-svg-wrap">
+          <svg viewBox="0 0 760 245" role="img" aria-label="Horizontal bar chart showing NLP complaint drivers in quick-commerce">
+            <!-- Gridlines (0% to 40%, scale: x = 225 + pct * 11.5) -->
+            <line x1="225" y1="12" x2="225" y2="205" stroke="var(--border)" stroke-width="1" />
+            <line x1="340" y1="12" x2="340" y2="205" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="455" y1="12" x2="455" y2="205" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="570" y1="12" x2="570" y2="205" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="685" y1="12" x2="685" y2="205" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+
+            <!-- Bar 1: Refunds & Cancellations (32.9%) -->
+            <text x="213" y="36" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Refunds &amp; Cancellations</text>
+            <rect x="225" y="20" width="378.4" height="22" rx="4" fill="var(--gold)" />
+            <text x="612" y="35" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">32.9% (#1 Driver)</text>
+
+            <!-- Bar 2: Product Quality & Missing Items (24.1%) -->
+            <text x="213" y="74" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Product Quality &amp; Missing SKUs</text>
+            <rect x="225" y="58" width="277.2" height="22" rx="4" fill="var(--accent)" />
+            <text x="510" y="73" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">24.1%</text>
+
+            <!-- Bar 3: Customer Support Breakdown (17.8%) -->
+            <text x="213" y="112" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Customer Support Breakdown</text>
+            <rect x="225" y="96" width="204.7" height="22" rx="4" fill="var(--gold)" />
+            <text x="438" y="111" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">17.8% (Post-Order)</text>
+
+            <!-- Bar 4: Pricing, Fees & App UX (17.8%) -->
+            <text x="213" y="150" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Pricing, Fees &amp; App UX</text>
+            <rect x="225" y="134" width="204.7" height="22" rx="4" fill="var(--accent)" />
+            <text x="438" y="149" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">17.8%</text>
+
+            <!-- Bar 5: Delivery Delay (7.4%) -->
+            <text x="213" y="188" text-anchor="end" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Delivery Delay (10-Min SLA)</text>
+            <rect x="225" y="172" width="85.1" height="22" rx="4" fill="var(--muted)" />
+            <text x="318" y="187" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">7.4% (Lowest)</text>
+
+            <!-- X-Axis -->
+            <text x="225" y="224" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">0%</text>
+            <text x="340" y="224" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">10%</text>
+            <text x="455" y="224" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">20%</text>
+            <text x="570" y="224" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">30%</text>
+            <text x="685" y="224" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">40%</text>
+          </svg>
+        </div>
+        <div class="action-chart-footnote">
+          <span>Source: Multi-Label NLP Audit of 4,620 App Reviews (1,540 per Platform)</span>
+          <span>CX Benchmark: Blinkit 2.55★ vs. Zepto 1.53★ &amp; JioMart 1.50★</span>
+        </div>
+      </figure>"""
+
+    if chart_type == "rfm-pareto":
+        return """
+      <figure class="action-chart-card">
+        <div class="action-chart-kicker">Exhibit 1 · RFM Value Concentration &amp; Return Leakage Audit</div>
+        <h3 class="action-chart-headline">335 At-Risk VIPs Hold £650K in Prior Spend, While 2 Outlier SKUs Drive 52.1% (£246K) of Return Leakage</h3>
+        <p class="action-chart-sub">Reconciled Revenue Across 4,334 Active Wholesale Buyers (£7.74M Net) and £471.8K Total Returns Across 3,659 SKUs</p>
+        <div class="action-svg-wrap">
+          <svg viewBox="0 0 760 245" role="img" aria-label="Chart showing RFM segment revenue and 2-SKU return leakage concentration">
+            <!-- Section A Header -->
+            <text x="195" y="18" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">A. NET REVENUE BY RFM SEGMENT (4,334 BUYERS)</text>
+
+            <!-- RFM Bars (scale: £4.12M -> 360px, ~87.4px per £1M) -->
+            <text x="183" y="48" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Champions (862)</text>
+            <rect x="195" y="34" width="360.0" height="19" rx="3" fill="var(--accent)" />
+            <text x="563" y="48" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">£4.12M (53.2%)</text>
+
+            <text x="183" y="76" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Loyalists (1,740)</text>
+            <rect x="195" y="62" width="216.7" height="19" rx="3" fill="var(--accent)" opacity="0.78" />
+            <text x="420" y="76" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">£2.48M (32.0%)</text>
+
+            <text x="183" y="104" text-anchor="end" fill="var(--gold)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">At-Risk VIPs (335)</text>
+            <rect x="195" y="90" width="56.8" height="19" rx="3" fill="var(--gold)" />
+            <text x="260" y="104" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">£650.0K (8.4% — Win-Back Target)</text>
+
+            <text x="183" y="132" text-anchor="end" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Hibernating (1,397)</text>
+            <rect x="195" y="118" width="42.8" height="19" rx="3" fill="var(--muted)" />
+            <text x="246" y="132" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">£490.0K (6.3%)</text>
+
+            <!-- Divider -->
+            <line x1="20" y1="154" x2="740" y2="154" stroke="var(--border)" stroke-width="1" />
+
+            <!-- Section B Header -->
+            <text x="195" y="176" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">B. RETURN LEAKAGE CONCENTRATION (£471.8K TOTAL RETURNS)</text>
+
+            <!-- Stacked 100% Bar (x=195, total width=510px) -->
+            <rect x="195" y="188" width="265.7" height="26" rx="4" fill="var(--gold)" />
+            <text x="328" y="205" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">2 Outlier SKUs: £246.0K (52.1%)</text>
+
+            <rect x="464" y="188" width="241.0" height="26" rx="4" fill="var(--excel)" />
+            <text x="584" y="205" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Other 3,657 SKUs: £225.8K (47.9%)</text>
+
+            <text x="195" y="232" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">0.05% of SKUs drive &gt;50% of return losses · Excluding 2 anomalies reveals a 2.6% clean return rate</text>
+          </svg>
+        </div>
+        <div class="action-chart-footnote">
+          <span>Source: 541,909 UK Wholesale Records Reconciled via Data Hygiene Waterfall</span>
+          <span>80/20 Pareto: Top 732 SKUs (20%) Generate 80.4% of Net Revenue</span>
+        </div>
+      </figure>"""
+
+    return ""
 
 
 def render_simulator(sim_type):
@@ -390,7 +593,10 @@ def build_site():
             link_html = f'<a href="{esc(page_rel)}" class="card-link">Explore Interactive Brief →</a>'
             sitemap_urls.append(f"  <url>\n    <loc>{esc(domain)}/{esc(page_rel)}</loc>\n    <priority>0.9</priority>\n  </url>")
 
+            brief_html = render_executive_brief(proj.get("executive_brief"))
+            chart_html = render_action_chart(proj.get("chart_type", ""))
             wb_html = render_workbook(proj.get("workbook"))
+
             if wb_html:
                 cta_html = (
                     '      <div class="cta-row" style="margin: 24px 0;">\n'
@@ -447,6 +653,8 @@ def build_site():
       <h1>{esc(proj["title"])}</h1>
       <p>{esc(proj["summary"])}</p>
 {cta_html}
+{brief_html}
+{chart_html}
 {wb_html}
 {chr(10).join(sec_blocks)}
     </div>
@@ -704,13 +912,13 @@ def build_site():
     with open("robots.txt", "w", encoding="utf-8") as f:
         f.write(robots_txt)
 
-    print("Rebuilt clean executive portfolio, Resume page, interactive Excel pages, and sitemap!")
+    print("Rebuilt portfolio with Executive Brief boxes, Action Charts, Resume viewer, and Excel sheets!")
 
 
 def git_push():
     print("\nSyncing with GitHub...")
     subprocess.run(["git", "add", "."], check=True)
-    subprocess.run(["git", "commit", "-m", "Refine contact section layout and remove emojis"], capture_output=True, text=True)
+    subprocess.run(["git", "commit", "-m", "Add Executive Brief callouts and consulting action charts to case pages"], capture_output=True, text=True)
     pull_res = subprocess.run(["git", "pull", "origin", "main", "--rebase"], capture_output=True, text=True)
     if pull_res.returncode != 0:
         subprocess.run(["git", "rebase", "--abort"], check=False)

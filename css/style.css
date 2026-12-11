@@ -1422,3 +1422,168 @@ footer {
   color: var(--border);
   user-select: none;
 }
+
+/* === Executive Brief Callout & Consulting Action Charts === */
+.exec-brief-box {
+  margin: 28px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.exec-brief-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.exec-brief-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.exec-brief-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.exec-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+}
+
+@media (max-width: 680px) {
+  .exec-brief-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.exec-brief-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.exec-brief-cell.highlight-cell {
+  border-left: 3px solid var(--gold);
+}
+
+.exec-brief-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.exec-brief-cell.highlight-cell .exec-brief-label {
+  color: var(--gold);
+}
+
+.exec-brief-text {
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0 !important;
+}
+
+/* Consulting Action Chart Figure */
+.action-chart-card {
+  margin: 30px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.action-chart-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.action-chart-headline {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--text);
+  margin: 0 0 6px 0 !important;
+}
+
+.action-chart-sub {
+  font-size: 0.85rem !important;
+  color: var(--muted) !important;
+  margin: 0 0 18px 0 !important;
+}
+
+.action-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.action-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.action-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.action-chart-footnote {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+

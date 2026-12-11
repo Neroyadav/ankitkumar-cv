@@ -211,7 +211,14 @@
             "Developed a 2027 1-Billion-Daily Transaction Forecast alongside an 11-country Global UPI Export Matrix."
           ]
         }
-      ]
+      ],
+      "chart_type": "upi-cap",
+      "executive_brief": {
+        "problem": "PhonePe (45.6%) and Google Pay (32.2%) control 77.8% of UPI volume (HHI > 3,200), creating systemic concentration risk alongside zero-MDR margin pressure.",
+        "dataset": "103-month NPCI & RBI payment series (3,800+ records) covering 25.47 Bn monthly transactions (₹31.53 Lakh Cr) and 758 live banks.",
+        "finding": "Enforcing NPCI's 30% market-share cap redistributes ~4.53 Bn monthly transactions (₹5.61 Lakh Cr/mo) to challenger apps and cuts HHI by >1,000 points.",
+        "recommendation": "Offset zero-MDR drag by scaling ₹2,440+ Cr/yr in ancillary fintech revenue across RuPay Credit-on-UPI (₹1,120 Cr), Soundbox SaaS (₹780 Cr), and lending (₹540 Cr)."
+      }
     },
     {
       "slug": "quick-commerce",
@@ -347,7 +354,14 @@
             "Engineered an interactive What-If GMV Retention Simulator paired with a 90-day operational turnaround playbook."
           ]
         }
-      ]
+      ],
+      "chart_type": "qcom-friction",
+      "executive_brief": {
+        "problem": "Quick-commerce platforms compete aggressively on 10-minute delivery SLAs while experiencing sharp CX rating divergence (2.55★ Blinkit vs. 1.53★ Zepto and 1.50★ JioMart).",
+        "dataset": "4,620 customer reviews (1,540 per platform) audited via multi-label NLP root-cause classification and H2 2024 date-window normalization.",
+        "finding": "Post-order friction—Refunds & Cancellations (32.9%) and Customer Support (17.8%), totaling 50.7%—outweighs Delivery Delay (7.4%) by nearly 7x as the #1 churn driver.",
+        "recommendation": "Deploy instant sub-₹250 auto-wallet refunds, dark-store packing photo verification, and 1-tap human escalation to cut post-order churn and retain ₹290+ Cr in annual GMV."
+      }
     },
     {
       "slug": "ecommerce-rfm",
@@ -488,7 +502,14 @@
             "Identified 335 At-Risk high-value accounts representing £650K in historical spend for targeted CRM win-back campaigns."
           ]
         }
-      ]
+      ],
+      "chart_type": "rfm-pareto",
+      "executive_brief": {
+        "problem": "Unreconciled duplicate invoices, unattributed guest orders, and concentrated SKU cancellations obscured true net revenue and churn risk across £9.75M in gross sales.",
+        "dataset": "541,909 UK wholesale transactions reconciled to 4,334 active buyers and 3,659 active SKUs using PERCENTILE RFM scoring and 80/20 Pareto analysis.",
+        "finding": "Just 2 mega-cancellation SKUs (0.05% of catalog) drove 52.1% (£246.0K) of all return leakage, masking a healthy 2.6% clean return rate and 335 At-Risk VIPs (£650K).",
+        "recommendation": "Quarantine the 2 outlier SKUs for QA/supplier renegotiation and launch targeted CRM win-back offers to the 335 At-Risk VIPs (15%–25% conversion recovers £97.5K–£162.5K)."
+      }
     },
     {
       "slug": "indian-stocks",
@@ -514,7 +535,14 @@
             "Designed interactive filters so users can slice performance by sector and theme."
           ]
         }
-      ]
+      ],
+      "chart_type": "",
+      "executive_brief": {
+        "problem": "Evaluating 100 Indian equities across disparate sector multiples makes cross-sector relative valuation and growth screening slow without standardized benchmarks.",
+        "dataset": "100 Indian listed equities segmented by sector, valuation multiples (P/E, P/B), and historical earnings growth metrics.",
+        "finding": "Filtering simultaneously on sector-relative valuation discounts and multi-year growth momentum isolates high-conviction GARP (Growth at a Reasonable Price) candidates.",
+        "recommendation": "Use dynamic sector-normalized screening thresholds rather than flat market-wide P/E cutoffs to avoid underweighting high-ROE structural compounders."
+      }
     },
     {
       "slug": "unstop-tracker",

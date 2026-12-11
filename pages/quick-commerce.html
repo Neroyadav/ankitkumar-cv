@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=1796992612" />
+  <link rel="stylesheet" href="../css/style.css?v=1796993277" />
 </head>
 <body>
   <header>
@@ -35,6 +35,88 @@
         <a href="#workbookViewer" class="btn btn-primary">Explore Interactive Sheets Below ↓</a>
         <a href="../index.html#contact" class="btn btn-secondary">Request Live Walkthrough</a>
       </div>
+
+      <div class="exec-brief-box">
+        <div class="exec-brief-header">
+          <span class="exec-brief-title">Executive Brief · Consulting Synthesis</span>
+          <span class="exec-brief-tag">SCQA / Pyramid Summary</span>
+        </div>
+        <div class="exec-brief-grid">
+          <div class="exec-brief-cell">
+            <div class="exec-brief-label">01 · Business Problem</div>
+            <p class="exec-brief-text">Quick-commerce platforms compete aggressively on 10-minute delivery SLAs while experiencing sharp CX rating divergence (2.55★ Blinkit vs. 1.53★ Zepto and 1.50★ JioMart).</p>
+          </div>
+          <div class="exec-brief-cell">
+            <div class="exec-brief-label">02 · Dataset &amp; Methodology</div>
+            <p class="exec-brief-text">4,620 customer reviews (1,540 per platform) audited via multi-label NLP root-cause classification and H2 2024 date-window normalization.</p>
+          </div>
+          <div class="exec-brief-cell highlight-cell">
+            <div class="exec-brief-label">03 · Core Analytical Finding</div>
+            <p class="exec-brief-text">Post-order friction—Refunds &amp; Cancellations (32.9%) and Customer Support (17.8%), totaling 50.7%—outweighs Delivery Delay (7.4%) by nearly 7x as the #1 churn driver.</p>
+          </div>
+          <div class="exec-brief-cell highlight-cell">
+            <div class="exec-brief-label">04 · Strategic Recommendation</div>
+            <p class="exec-brief-text">Deploy instant sub-₹250 auto-wallet refunds, dark-store packing photo verification, and 1-tap human escalation to cut post-order churn and retain ₹290+ Cr in annual GMV.</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="action-chart-card">
+        <div class="action-chart-kicker">Exhibit 1 · NLP Root-Cause Decomposition (n = 4,620 Reviews)</div>
+        <h3 class="action-chart-headline">Post-Order Friction (50.7%) Outweighs 10-Minute Delivery Delays (7.4%) by ~7x as the Primary Churn Driver</h3>
+        <p class="action-chart-sub">Share of Negative Customer Complaints Across Blinkit, Zepto &amp; JioMart (H2 Date-Window Normalized)</p>
+        <div class="action-chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--gold);"></span>Post-Order Friction (50.7% Combined)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--accent);"></span>Order &amp; App Experience</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--muted);"></span>Last-Mile Delivery SLA</span>
+        </div>
+        <div class="action-svg-wrap">
+          <svg viewBox="0 0 760 245" role="img" aria-label="Horizontal bar chart showing NLP complaint drivers in quick-commerce">
+            <!-- Gridlines (0% to 40%, scale: x = 225 + pct * 11.5) -->
+            <line x1="225" y1="12" x2="225" y2="205" stroke="var(--border)" stroke-width="1" />
+            <line x1="340" y1="12" x2="340" y2="205" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="455" y1="12" x2="455" y2="205" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="570" y1="12" x2="570" y2="205" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="685" y1="12" x2="685" y2="205" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+
+            <!-- Bar 1: Refunds & Cancellations (32.9%) -->
+            <text x="213" y="36" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Refunds &amp; Cancellations</text>
+            <rect x="225" y="20" width="378.4" height="22" rx="4" fill="var(--gold)" />
+            <text x="612" y="35" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">32.9% (#1 Driver)</text>
+
+            <!-- Bar 2: Product Quality & Missing Items (24.1%) -->
+            <text x="213" y="74" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Product Quality &amp; Missing SKUs</text>
+            <rect x="225" y="58" width="277.2" height="22" rx="4" fill="var(--accent)" />
+            <text x="510" y="73" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">24.1%</text>
+
+            <!-- Bar 3: Customer Support Breakdown (17.8%) -->
+            <text x="213" y="112" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Customer Support Breakdown</text>
+            <rect x="225" y="96" width="204.7" height="22" rx="4" fill="var(--gold)" />
+            <text x="438" y="111" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">17.8% (Post-Order)</text>
+
+            <!-- Bar 4: Pricing, Fees & App UX (17.8%) -->
+            <text x="213" y="150" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Pricing, Fees &amp; App UX</text>
+            <rect x="225" y="134" width="204.7" height="22" rx="4" fill="var(--accent)" />
+            <text x="438" y="149" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">17.8%</text>
+
+            <!-- Bar 5: Delivery Delay (7.4%) -->
+            <text x="213" y="188" text-anchor="end" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Delivery Delay (10-Min SLA)</text>
+            <rect x="225" y="172" width="85.1" height="22" rx="4" fill="var(--muted)" />
+            <text x="318" y="187" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">7.4% (Lowest)</text>
+
+            <!-- X-Axis -->
+            <text x="225" y="224" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">0%</text>
+            <text x="340" y="224" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">10%</text>
+            <text x="455" y="224" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">20%</text>
+            <text x="570" y="224" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">30%</text>
+            <text x="685" y="224" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">40%</text>
+          </svg>
+        </div>
+        <div class="action-chart-footnote">
+          <span>Source: Multi-Label NLP Audit of 4,620 App Reviews (1,540 per Platform)</span>
+          <span>CX Benchmark: Blinkit 2.55★ vs. Zepto 1.53★ &amp; JioMart 1.50★</span>
+        </div>
+      </figure>
 
       <div class="excel-shell" id="workbookViewer" oncontextmenu="return false;">
         <div class="excel-titlebar">
@@ -116,6 +198,6 @@
     </div>
   </main>
 
-  <script src="../js/main.js?v=1796992612"></script>
+  <script src="../js/main.js?v=1796993277"></script>
 </body>
 </html>

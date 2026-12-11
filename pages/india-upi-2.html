@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=1796992612" />
+  <link rel="stylesheet" href="../css/style.css?v=1796993277" />
 </head>
 <body>
   <header>
@@ -35,6 +35,91 @@
         <a href="#workbookViewer" class="btn btn-primary">Explore Interactive Sheets Below ↓</a>
         <a href="../index.html#contact" class="btn btn-secondary">Request Live Walkthrough</a>
       </div>
+
+      <div class="exec-brief-box">
+        <div class="exec-brief-header">
+          <span class="exec-brief-title">Executive Brief · Consulting Synthesis</span>
+          <span class="exec-brief-tag">SCQA / Pyramid Summary</span>
+        </div>
+        <div class="exec-brief-grid">
+          <div class="exec-brief-cell">
+            <div class="exec-brief-label">01 · Business Problem</div>
+            <p class="exec-brief-text">PhonePe (45.6%) and Google Pay (32.2%) control 77.8% of UPI volume (HHI &gt; 3,200), creating systemic concentration risk alongside zero-MDR margin pressure.</p>
+          </div>
+          <div class="exec-brief-cell">
+            <div class="exec-brief-label">02 · Dataset &amp; Methodology</div>
+            <p class="exec-brief-text">103-month NPCI &amp; RBI payment series (3,800+ records) covering 25.47 Bn monthly transactions (₹31.53 Lakh Cr) and 758 live banks.</p>
+          </div>
+          <div class="exec-brief-cell highlight-cell">
+            <div class="exec-brief-label">03 · Core Analytical Finding</div>
+            <p class="exec-brief-text">Enforcing NPCI&#x27;s 30% market-share cap redistributes ~4.53 Bn monthly transactions (₹5.61 Lakh Cr/mo) to challenger apps and cuts HHI by &gt;1,000 points.</p>
+          </div>
+          <div class="exec-brief-cell highlight-cell">
+            <div class="exec-brief-label">04 · Strategic Recommendation</div>
+            <p class="exec-brief-text">Offset zero-MDR drag by scaling ₹2,440+ Cr/yr in ancillary fintech revenue across RuPay Credit-on-UPI (₹1,120 Cr), Soundbox SaaS (₹780 Cr), and lending (₹540 Cr).</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="action-chart-card">
+        <div class="action-chart-kicker">Exhibit 1 · Market Concentration &amp; Regulatory Stress-Test</div>
+        <h3 class="action-chart-headline">Enforcing a 30% Market-Share Cap Shifts 4.53 Bn Monthly Txns to Challengers and Cuts HHI by &gt;1,000 Points</h3>
+        <p class="action-chart-sub">UPI Ecosystem Volume Share (% of 25.47 Bn Monthly Transactions) — Pre-Cap Baseline vs. Post-30% Cap Redistribution</p>
+        <div class="action-chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--accent);"></span>Pre-Cap Actual Share</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--gold);"></span>Post-30% Cap Projected Share</span>
+        </div>
+        <div class="action-svg-wrap">
+          <svg viewBox="0 0 760 235" role="img" aria-label="Grouped horizontal bar chart showing UPI market share pre-cap versus post-30% cap">
+            <!-- Vertical Gridlines (0% to 50%, scale: x = 190 + pct * 9.6) -->
+            <line x1="190" y1="16" x2="190" y2="195" stroke="var(--border)" stroke-width="1" />
+            <line x1="286" y1="16" x2="286" y2="195" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="382" y1="16" x2="382" y2="195" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="478" y1="16" x2="478" y2="195" stroke="var(--excel)" stroke-dasharray="5,4" stroke-width="1.5" />
+            <line x1="574" y1="16" x2="574" y2="195" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+            <line x1="670" y1="16" x2="670" y2="195" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1" />
+
+            <!-- 30% Regulatory Cap Callout -->
+            <text x="478" y="11" text-anchor="middle" fill="var(--excel)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">30% NPCI CAP</text>
+
+            <!-- Row 1: PhonePe (45.6% -> 30.0%) -->
+            <text x="178" y="44" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">PhonePe</text>
+            <text x="178" y="60" text-anchor="end" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11">11.61 Bn → 7.64 Bn</text>
+            <rect x="190" y="28" width="437.8" height="17" rx="3" fill="var(--accent)" />
+            <text x="635" y="41" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">45.6%</text>
+            <rect x="190" y="48" width="288.0" height="17" rx="3" fill="var(--gold)" />
+            <text x="486" y="61" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">30.0% (-15.6 pp)</text>
+
+            <!-- Row 2: Google Pay (32.2% -> 30.0%) -->
+            <text x="178" y="104" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Google Pay</text>
+            <text x="178" y="120" text-anchor="end" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11">8.20 Bn → 7.64 Bn</text>
+            <rect x="190" y="88" width="309.1" height="17" rx="3" fill="var(--accent)" />
+            <text x="507" y="101" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">32.2%</text>
+            <rect x="190" y="108" width="288.0" height="17" rx="3" fill="var(--gold)" />
+            <text x="486" y="121" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">30.0% (-2.2 pp)</text>
+
+            <!-- Row 3: Paytm & Challengers (22.2% -> 40.0%) -->
+            <text x="178" y="164" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Paytm &amp; Challengers</text>
+            <text x="178" y="180" text-anchor="end" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11">5.66 Bn → 10.19 Bn</text>
+            <rect x="190" y="148" width="213.1" height="17" rx="3" fill="var(--accent)" />
+            <text x="411" y="161" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">22.2%</text>
+            <rect x="190" y="168" width="384.0" height="17" rx="3" fill="var(--excel)" />
+            <text x="582" y="181" fill="var(--excel)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">40.0% (+17.8 pp)</text>
+
+            <!-- X-Axis Labels -->
+            <text x="190" y="214" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">0%</text>
+            <text x="286" y="214" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">10%</text>
+            <text x="382" y="214" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">20%</text>
+            <text x="478" y="214" text-anchor="middle" fill="var(--excel)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">30%</text>
+            <text x="574" y="214" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">40%</text>
+            <text x="670" y="214" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">50%</text>
+          </svg>
+        </div>
+        <div class="action-chart-footnote">
+          <span>Source: NPCI &amp; RBI 103-Month Payment Series (Oct–Nov 2026 Run-Rate)</span>
+          <span>HHI Impact: ~3,450 → ~2,420 (-1,030 pts) · ₹5.61 Lakh Cr/mo Redistributed</span>
+        </div>
+      </figure>
 
       <div class="excel-shell" id="workbookViewer" oncontextmenu="return false;">
         <div class="excel-titlebar">
@@ -132,6 +217,6 @@
     </div>
   </main>
 
-  <script src="../js/main.js?v=1796992612"></script>
+  <script src="../js/main.js?v=1796993277"></script>
 </body>
 </html>

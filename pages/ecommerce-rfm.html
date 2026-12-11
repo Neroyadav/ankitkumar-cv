@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=1796992612" />
+  <link rel="stylesheet" href="../css/style.css?v=1796993277" />
 </head>
 <body>
   <header>
@@ -35,6 +35,79 @@
         <a href="#workbookViewer" class="btn btn-primary">Explore Interactive Sheets Below ↓</a>
         <a href="../index.html#contact" class="btn btn-secondary">Request Live Walkthrough</a>
       </div>
+
+      <div class="exec-brief-box">
+        <div class="exec-brief-header">
+          <span class="exec-brief-title">Executive Brief · Consulting Synthesis</span>
+          <span class="exec-brief-tag">SCQA / Pyramid Summary</span>
+        </div>
+        <div class="exec-brief-grid">
+          <div class="exec-brief-cell">
+            <div class="exec-brief-label">01 · Business Problem</div>
+            <p class="exec-brief-text">Unreconciled duplicate invoices, unattributed guest orders, and concentrated SKU cancellations obscured true net revenue and churn risk across £9.75M in gross sales.</p>
+          </div>
+          <div class="exec-brief-cell">
+            <div class="exec-brief-label">02 · Dataset &amp; Methodology</div>
+            <p class="exec-brief-text">541,909 UK wholesale transactions reconciled to 4,334 active buyers and 3,659 active SKUs using PERCENTILE RFM scoring and 80/20 Pareto analysis.</p>
+          </div>
+          <div class="exec-brief-cell highlight-cell">
+            <div class="exec-brief-label">03 · Core Analytical Finding</div>
+            <p class="exec-brief-text">Just 2 mega-cancellation SKUs (0.05% of catalog) drove 52.1% (£246.0K) of all return leakage, masking a healthy 2.6% clean return rate and 335 At-Risk VIPs (£650K).</p>
+          </div>
+          <div class="exec-brief-cell highlight-cell">
+            <div class="exec-brief-label">04 · Strategic Recommendation</div>
+            <p class="exec-brief-text">Quarantine the 2 outlier SKUs for QA/supplier renegotiation and launch targeted CRM win-back offers to the 335 At-Risk VIPs (15%–25% conversion recovers £97.5K–£162.5K).</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="action-chart-card">
+        <div class="action-chart-kicker">Exhibit 1 · RFM Value Concentration &amp; Return Leakage Audit</div>
+        <h3 class="action-chart-headline">335 At-Risk VIPs Hold £650K in Prior Spend, While 2 Outlier SKUs Drive 52.1% (£246K) of Return Leakage</h3>
+        <p class="action-chart-sub">Reconciled Revenue Across 4,334 Active Wholesale Buyers (£7.74M Net) and £471.8K Total Returns Across 3,659 SKUs</p>
+        <div class="action-svg-wrap">
+          <svg viewBox="0 0 760 245" role="img" aria-label="Chart showing RFM segment revenue and 2-SKU return leakage concentration">
+            <!-- Section A Header -->
+            <text x="195" y="18" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">A. NET REVENUE BY RFM SEGMENT (4,334 BUYERS)</text>
+
+            <!-- RFM Bars (scale: £4.12M -> 360px, ~87.4px per £1M) -->
+            <text x="183" y="48" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Champions (862)</text>
+            <rect x="195" y="34" width="360.0" height="19" rx="3" fill="var(--accent)" />
+            <text x="563" y="48" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">£4.12M (53.2%)</text>
+
+            <text x="183" y="76" text-anchor="end" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Loyalists (1,740)</text>
+            <rect x="195" y="62" width="216.7" height="19" rx="3" fill="var(--accent)" opacity="0.78" />
+            <text x="420" y="76" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">£2.48M (32.0%)</text>
+
+            <text x="183" y="104" text-anchor="end" fill="var(--gold)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">At-Risk VIPs (335)</text>
+            <rect x="195" y="90" width="56.8" height="19" rx="3" fill="var(--gold)" />
+            <text x="260" y="104" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">£650.0K (8.4% — Win-Back Target)</text>
+
+            <text x="183" y="132" text-anchor="end" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Hibernating (1,397)</text>
+            <rect x="195" y="118" width="42.8" height="19" rx="3" fill="var(--muted)" />
+            <text x="246" y="132" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">£490.0K (6.3%)</text>
+
+            <!-- Divider -->
+            <line x1="20" y1="154" x2="740" y2="154" stroke="var(--border)" stroke-width="1" />
+
+            <!-- Section B Header -->
+            <text x="195" y="176" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">B. RETURN LEAKAGE CONCENTRATION (£471.8K TOTAL RETURNS)</text>
+
+            <!-- Stacked 100% Bar (x=195, total width=510px) -->
+            <rect x="195" y="188" width="265.7" height="26" rx="4" fill="var(--gold)" />
+            <text x="328" y="205" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">2 Outlier SKUs: £246.0K (52.1%)</text>
+
+            <rect x="464" y="188" width="241.0" height="26" rx="4" fill="var(--excel)" />
+            <text x="584" y="205" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Other 3,657 SKUs: £225.8K (47.9%)</text>
+
+            <text x="195" y="232" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">0.05% of SKUs drive &gt;50% of return losses · Excluding 2 anomalies reveals a 2.6% clean return rate</text>
+          </svg>
+        </div>
+        <div class="action-chart-footnote">
+          <span>Source: 541,909 UK Wholesale Records Reconciled via Data Hygiene Waterfall</span>
+          <span>80/20 Pareto: Top 732 SKUs (20%) Generate 80.4% of Net Revenue</span>
+        </div>
+      </figure>
 
       <div class="excel-shell" id="workbookViewer" oncontextmenu="return false;">
         <div class="excel-titlebar">
@@ -116,6 +189,6 @@
     </div>
   </main>
 
-  <script src="../js/main.js?v=1796992612"></script>
+  <script src="../js/main.js?v=1796993277"></script>
 </body>
 </html>

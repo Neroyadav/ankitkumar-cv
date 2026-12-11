@@ -3,139 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ankit Kumar — Marketing, Strategy & Analytics</title>
-  <meta name="description" content="Portfolio and resume of Ankit Kumar — MBA candidate at DoMS, NIT Trichy focusing on Marketing, Consulting, Strategy, and Data Analytics." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0b0f19;
-      --surface: #111827;
-      --border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --tag-bg: rgba(59, 130, 246, 0.12);
-    }
+  <title>Ankit Kumar — Marketing, Consulting & Analytics</title>
+  <meta name="description" content="Portfolio and CV of Ankit Kumar — MBA candidate at DoMS, NIT Trichy specializing in Marketing Strategy, Consulting, and Data Analytics." />
+  <link rel="canonical" href="https://ankitkumar.cv/" />
 
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --tag-bg: rgba(37, 99, 235, 0.08);
-    }
+  <!-- Custom SVG Favicon (AK) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='700' font-size='44'%3EAK%3C/text%3E%3C/svg%3E" />
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
+  <!-- Open Graph / Social Link Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ankitkumar.cv/" />
+  <meta property="og:title" content="Ankit Kumar — Marketing, Consulting & Analytics" />
+  <meta property="og:description" content="MBA candidate at DoMS, NIT Trichy. Exploring product marketing, GTM strategy, consulting, and data analytics." />
+  <meta name="twitter:card" content="summary_large_image" />
 
-    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  <!-- Person Schema (JSON-LD for Google SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ankit Kumar",
+    "url": "https://ankitkumar.cv",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Department of Management Studies, NIT Trichy"
+    },
+    "jobTitle": "MBA Candidate",
+    "knowsAbout": ["Product Marketing", "Go-To-Market Strategy", "Business Consulting", "Data Analytics", "Python"],
+    "sameAs": [
+      "https://github.com/Neroyadav",
+      "https://www.linkedin.com/in/ankit-kumar-51733b2b2"
+    ]
+  }
+  </script>
 
-    /* Nav */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px;
-    }
-    .logo { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; text-decoration: none; color: var(--text); }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links a {
-      text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .theme-btn {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
-    }
+  <!-- Google Analytics 4 (Uncomment & replace G-XXXXXXXXXX when ready) -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
 
-    /* Hero */
-    .hero { padding: 88px 0 64px; }
-    .badge {
-      display: inline-block; padding: 6px 12px; border-radius: 999px;
-      background: var(--tag-bg); color: var(--accent);
-      font-size: 0.82rem; font-weight: 600; margin-bottom: 20px;
-    }
-    h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 18px; }
-    .hero p { font-size: 1.12rem; color: var(--muted); max-width: 640px; margin-bottom: 32px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
-      text-decoration: none; transition: all 0.2s;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: var(--accent); }
-
-    /* Sections */
-    section { padding: 56px 0; border-top: 1px solid var(--border); }
-    .section-title { font-size: 1.45rem; letter-spacing: -0.02em; margin-bottom: 28px; }
-
-    /* Cards Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 24px; transition: border-color 0.2s, transform 0.2s;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card-meta { font-size: 0.8rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
-    .card h3 { font-size: 1.12rem; margin-bottom: 10px; }
-    .card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 16px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      font-size: 0.78rem; padding: 4px 10px; border-radius: 6px;
-      background: var(--tag-bg); color: var(--accent); font-weight: 500;
-    }
-
-    /* Timeline / Experience */
-    .timeline-item {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 22px 24px; margin-bottom: 16px;
-    }
-    .timeline-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-    .timeline-role { font-weight: 600; font-size: 1.05rem; }
-    .timeline-date { font-size: 0.86rem; color: var(--muted); }
-    .timeline-org { color: var(--accent); font-size: 0.92rem; font-weight: 500; margin-bottom: 10px; }
-    .timeline-item p { font-size: 0.94rem; color: var(--muted); }
-
-    /* Skills */
-    .skills-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skill-pill {
-      padding: 8px 14px; border-radius: 10px; background: var(--surface);
-      border: 1px solid var(--border); font-size: 0.9rem; font-weight: 500;
-    }
-
-    /* Footer */
-    footer { padding: 48px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.9rem; }
-    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 20px; }
-    .contact-links a { color: var(--text); text-decoration: none; font-weight: 500; }
-    .contact-links a:hover { color: var(--accent); }
-
-    @media (max-width: 640px) {
-      .nav-links a { display: none; }
-      .hero { padding: 56px 0 40px; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
@@ -156,45 +72,56 @@
 
   <main class="container">
     <!-- Hero -->
-    <section class="hero" style="border-top: none;">
+    <section class="hero">
       <span class="badge">MBA Candidate · DoMS, NIT Trichy</span>
       <h1>Ankit Kumar</h1>
       <p>
         Bridging marketing strategy, consulting problem-solving, and data analytics to turn insights into measurable business growth.
       </p>
       <div class="cta-row">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        <a href="assets/Ankit_Kumar_Resume.pdf" class="btn btn-primary" download>Download Resume (PDF)</a>
+        <a href="#projects" class="btn btn-secondary">View Projects</a>
+        <a href="#contact" class="btn btn-secondary">Contact Me</a>
       </div>
     </section>
 
-    <!-- Projects -->
+    <!-- Filterable Projects -->
     <section id="projects">
-      <h2 class="section-title">Featured Projects</h2>
-      <div class="grid">
-        <article class="card">
+      <div class="section-header">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="analytics">Analytics</button>
+          <button class="filter-btn" data-filter="automation">Automation</button>
+          <button class="filter-btn" data-filter="strategy">Strategy</button>
+        </div>
+      </div>
+
+      <div class="grid" id="projectGrid">
+        <article class="card" data-category="analytics">
           <div class="card-meta">Data Analytics · Finance</div>
           <h3>Indian Stocks Analysis Dashboard</h3>
           <p>Interactive equity analysis dashboard evaluating 100 Indian stocks across valuation, growth metrics, and sector performance.</p>
           <div class="tags">
             <span class="tag">Equity Analysis</span>
-            <span class="tag">Data Visualization</span>
-            <span class="tag">Excel / Dashboards</span>
+            <span class="tag">Dashboards</span>
           </div>
+          <a href="pages/indian-stocks.html" class="card-link">Read Case Study →</a>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="automation">
           <div class="card-meta">Automation · Python</div>
           <h3>Unstop Competition & Opportunity Tracker</h3>
-          <p>Automated Python pipeline scraping live registrations, parsing multi-round competition timelines, and sending scheduled Telegram deadline alerts.</p>
+          <p>Automated Python pipeline scraping live registrations, parsing multi-round timelines, and sending scheduled Telegram deadline alerts.</p>
           <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">Selenium / BS4</span>
             <span class="tag">Telegram API</span>
           </div>
+          <a href="https://github.com/Neroyadav" target="_blank" rel="noopener" class="card-link">View on GitHub →</a>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="strategy">
           <div class="card-meta">Strategy · Case Studies</div>
           <h3>Business & Marketing Case Portfolio</h3>
           <p>Go-to-market, pricing strategy, and business revival frameworks developed across national B-school case competitions.</p>
@@ -203,11 +130,12 @@
             <span class="tag">Product Marketing</span>
             <span class="tag">Consulting</span>
           </div>
+          <a href="#contact" class="card-link">Request Decks →</a>
         </article>
       </div>
     </section>
 
-    <!-- Experience & Leadership -->
+    <!-- Experience & Education -->
     <section id="experience">
       <h2 class="section-title">Leadership & Education</h2>
 
@@ -245,29 +173,38 @@
         <span class="skill-pill">Canva & Slide Decks</span>
       </div>
     </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">Open to summer internship opportunities, consulting projects, and collaborations.</p>
+
+      <form id="contactForm" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d9dda1ad-e78d-4425-b64d-2f38f78639ef" />
+        <input type="hidden" name="subject" value="New message from ankitkumar.cv" />
+
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+        </div>
+        <textarea name="message" rows="4" placeholder="Your message..." required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p id="formStatus" class="form-status"></p>
+      </form>
+    </section>
   </main>
 
-  <footer id="contact">
+  <footer>
     <div class="container">
       <div class="contact-links">
-        <a href="mailto:your-email@example.com">Email</a>
-        <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:ankityadav927588@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/ankit-kumar-51733b2b2" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/Neroyadav" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <p>© <span id="year"></span> Ankit Kumar · Built on GitHub Pages</p>
+      <p>© <span id="year"></span> Ankit Kumar · Hosted on GitHub Pages</p>
     </div>
   </footer>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const toggle = document.getElementById('themeToggle');
-    const html = document.documentElement;
-    toggle.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      toggle.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
-    });
-  </script>
+  <script src="js/main.js"></script>
 </body>
 </html>

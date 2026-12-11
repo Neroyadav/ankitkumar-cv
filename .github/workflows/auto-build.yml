@@ -1,0 +1,28 @@
+name: Auto-Rebuild Portfolio & Sitemap
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'data/portfolio.json'
+      - 'assets/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build HTML & Sitemap
+        run: python deploy.py --build-only
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html pages/ sitemap.xml robots.txt
+          git diff --staged --quiet || (git commit -m "Auto-rebuild pages and sitemap" && git push)

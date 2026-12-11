@@ -1,0 +1,301 @@
+import os
+import json
+import html
+import subprocess
+import sys
+
+def esc(text):
+    return html.escape(str(text), quote=True)
+
+def build_site():
+    with open("data/portfolio.json", "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    p = data["profile"]
+    projects = data["projects"]
+    experience = data["experience"]
+    skills = data["skills"]
+    domain = p["domain"].rstrip("/")
+
+    os.makedirs("pages", exist_ok=True)
+    os.makedirs("assets", exist_ok=True)
+    missing_assets = []
+
+    resume_path = p.get("resume_file", "assets/Ankit_Kumar_Resume.pdf")
+    if os.path.exists(resume_path):
+        resume_btn = f'<a href="{esc(resume_path)}" class="btn btn-primary" download>Download Resume (PDF)</a>'
+    else:
+        missing_assets.append(resume_path)
+        resume_btn = '<a href="#contact" class="btn btn-primary">Request Resume (PDF)</a>'
+
+    cards_html = []
+    sitemap_urls = [f"  <url>\n    <loc>{esc(domain)}/</loc>\n    <priority>1.0</priority>\n  </url>"]
+
+    for proj in projects:
+        tags_html = "\n            ".join(f'<span class="tag">{esc(t)}</span>' for t in proj.get("tags", []))
+        if proj.get("external_url"):
+            link_html = f'<a href="{esc(proj["external_url"])}" target="_blank" rel="noopener" class="card-link">{esc(proj.get("external_label", "View Project →"))}</a>'
+        else:
+            page_rel = f'pages/{proj["slug"]}.html'
+            link_html = f'<a href="{esc(page_rel)}" class="card-link">Read Case Study →</a>'
+            sitemap_urls.append(f"  <url>\n    <loc>{esc(domain)}/{esc(page_rel)}</loc>\n    <priority>0.9</priority>\n  </url>")
+
+            dl_html = ""
+            dl_file = proj.get("download_file")
+            if dl_file:
+                if os.path.exists(dl_file):
+                    dl_html = (
+                        '      <div class="cta-row" style="margin: 24px 0;">\n'
+                        f'        <a href="../{esc(dl_file)}" class="btn btn-primary" download>{esc(proj.get("download_label", "Download Model"))}</a>\n'
+                        '        <a href="../index.html#contact" class="btn btn-secondary">Request Full Case Study Doc</a>\n'
+                        '      </div>'
+                    )
+                else:
+                    missing_assets.append(dl_file)
+                    dl_html = (
+                        '      <div class="cta-row" style="margin: 24px 0;">\n'
+                        '        <a href="../index.html#contact" class="btn btn-primary">Request Excel Model &amp; Case Study Doc</a>\n'
+                        '      </div>'
+                    )
+
+            sec_blocks = []
+            for sec in proj.get("sections", []):
+                block = f'      <h2>{esc(sec["heading"])}</h2>\n'
+                if sec.get("body"):
+                    block += f'      <p>{esc(sec["body"])}</p>'
+                if sec.get("bullets"):
+                    items = "\n".join(f'        <li>{esc(b)}</li>' for b in sec["bullets"])
+                    block += f'      <ul>\n{items}\n      </ul>'
+                sec_blocks.append(block)
+
+            page_html = f"""<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(proj["title"])} — {esc(p["name"])}</title>
+  <meta name="description" content="{esc(proj["summary"])}" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="../index.html" class="logo">ankitkumar<span>.cv</span></a>
+        <div class="nav-links">
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#contact">Contact</a>
+          <button class="theme-btn" id="themeToggle">☀️ Light</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="case-content">
+      <a href="../index.html#projects" class="back-link">← Back to Projects</a>
+      <span class="badge">{esc(proj["meta"])}</span>
+      <h1>{esc(proj["title"])}</h1>
+      <p>{esc(proj["summary"])}</p>
+{dl_html}
+{chr(10).join(sec_blocks)}
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
+"""
+            with open(page_rel, "w", encoding="utf-8") as pf:
+                pf.write(page_html)
+
+        cards_html.append(f"""        <article class="card" data-category="{esc(proj["category"])}">
+          <div class="card-meta">{esc(proj["meta"])}</div>
+          <h3>{esc(proj["title"])}</h3>
+          <p>{esc(proj["summary"])}</p>
+          <div class="tags">
+            {tags_html}
+          </div>
+          {link_html}
+        </article>""")
+
+    exp_html = []
+    for item in experience:
+        exp_html.append(f"""      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">{esc(item["role"])}</span>
+          <span class="timeline-date">{esc(item["date"])}</span>
+        </div>
+        <div class="timeline-org">{esc(item["org"])}</div>
+        <p>{esc(item["description"])}</p>
+      </div>""")
+
+    skills_html = "\n        ".join(f'<span class="skill-pill">{esc(s)}</span>' for s in skills)
+
+    index_html = f"""<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(p["name"])} — Marketing, Consulting &amp; Analytics</title>
+  <meta name="description" content="{esc(p["tagline"])}" />
+  <link rel="canonical" href="{esc(domain)}/" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='700' font-size='44'%3EAK%3C/text%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{esc(domain)}/" />
+  <meta property="og:title" content="{esc(p["name"])} — Marketing, Consulting &amp; Analytics" />
+  <meta property="og:description" content="{esc(p["tagline"])}" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{esc(p["name"])}",
+    "url": "{esc(domain)}",
+    "alumniOf": {{
+      "@type": "CollegeOrUniversity",
+      "name": "{esc(p["university"])}"
+    }},
+    "jobTitle": "MBA Candidate",
+    "sameAs": [
+      "{esc(p["github"])}",
+      "{esc(p["linkedin"])}"
+    ]
+  }}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">ankitkumar<span>.cv</span></a>
+        <div class="nav-links">
+          <a href="#projects">Projects</a>
+          <a href="#experience">Leadership</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+          <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀️ Light</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">{esc(p["badge"])}</span>
+      <h1>{esc(p["name"])}</h1>
+      <p>{esc(p["tagline"])}</p>
+      <div class="cta-row">
+        {resume_btn}
+        <a href="#projects" class="btn btn-secondary">View Projects</a>
+        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="strategy">Strategy</button>
+          <button class="filter-btn" data-filter="analytics">Analytics</button>
+          <button class="filter-btn" data-filter="automation">Automation</button>
+        </div>
+      </div>
+
+      <div class="grid" id="projectGrid">
+{chr(10).join(cards_html)}
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title">Leadership &amp; Education</h2>
+{chr(10).join(exp_html)}
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Core Skills &amp; Tools</h2>
+      <div class="skills-wrap">
+        {skills_html}
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">Open to summer internship opportunities, consulting projects, and collaborations.</p>
+
+      <form id="contactForm" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="{esc(p["web3forms_key"])}" />
+        <input type="hidden" name="subject" value="New message from ankitkumar.cv" />
+
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+        </div>
+        <textarea name="message" rows="4" placeholder="Your message..." required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p id="formStatus" class="form-status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="contact-links">
+        <a href="mailto:{esc(p["email"])}">Email</a>
+        <a href="{esc(p["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="{esc(p["github"])}" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p>© <span id="year"></span> {esc(p["name"])} · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+"""
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(index_html)
+
+    sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{chr(10).join(sitemap_urls)}
+</urlset>
+"""
+    with open("sitemap.xml", "w", encoding="utf-8") as f:
+        f.write(sitemap_xml)
+
+    robots_txt = f"User-agent: *\nAllow: /\n\nSitemap: {domain}/sitemap.xml\n"
+    with open("robots.txt", "w", encoding="utf-8") as f:
+        f.write(robots_txt)
+
+    print("Rebuilt index.html, all pages/*.html, sitemap.xml, and robots.txt!")
+    if missing_assets:
+        print("\nMissing files in assets/ (buttons set to 'Request' instead of broken 404):")
+        for m in missing_assets:
+            print(f" - {m}")
+
+def git_push():
+    print("\nSyncing with GitHub...")
+    subprocess.run(["git", "pull", "origin", "main", "--rebase"], check=False)
+    subprocess.run(["git", "add", "."], check=True)
+    res = subprocess.run(["git", "commit", "-m", "Auto-build and deploy portfolio"], capture_output=True, text=True)
+    if "nothing to commit" in res.stdout.lower():
+        print("No new changes to commit.")
+    else:
+        subprocess.run(["git", "push", "origin", "main"], check=True)
+        print("Pushed live to GitHub! Refresh https://ankitkumar.cv in ~60 seconds.")
+
+if __name__ == "__main__":
+    build_site()
+    if "--build-only" not in sys.argv:
+        git_push()

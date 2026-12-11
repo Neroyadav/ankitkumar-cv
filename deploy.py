@@ -338,6 +338,7 @@ def build_site():
   <main class="container">
     <section class="hero">
       <div class="hero-top">
+        {avatar_html}
         <div class="hero-main">
           <span class="badge">{esc(p["badge"])}</span>
           <div class="role-pills">
@@ -351,7 +352,6 @@ def build_site():
             <a href="#contact" class="btn btn-secondary">Get in Touch</a>
           </div>
         </div>
-        {avatar_html}
       </div>
 
       <div class="impact-strip">

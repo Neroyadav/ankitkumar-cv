@@ -139,9 +139,9 @@ nav {
 
 .hero-top {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 32px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 36px;
 }
 
 .hero-main {
@@ -149,13 +149,15 @@ nav {
 }
 
 .hero-avatar {
-  width: 116px;
-  height: 116px;
-  border-radius: 16px;
-  object-fit: cover; object-position: center top;
+  width: 210px;
+  height: 255px;
+  border-radius: 18px;
+  object-fit: cover;
+  object-position: center top;
   border: 2px solid var(--border);
   box-shadow: var(--shadow-md);
   flex-shrink: 0;
+  background: #ffffff;
 }
 
 .badge {
@@ -534,7 +536,13 @@ section:last-of-type {
     grid-template-columns: 1fr;
   }
   .hero-top {
-    flex-direction: column-reverse;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .hero-avatar {
+    width: 165px;
+    height: 200px;
   }
 }
 

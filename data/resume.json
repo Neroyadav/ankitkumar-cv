@@ -1,0 +1,83 @@
+{
+  "header": {
+    "name": "Ankit Kumar",
+    "headline": "MBA Candidate · DoMS, NIT Trichy | Product Marketing · Strategy Consulting · Business Analytics · Strategic Finance",
+    "location": "Tiruchirappalli, Tamil Nadu",
+    "email": "ankityadav927588@gmail.com",
+    "website": "https://ankitkumar.cv",
+    "linkedin": "https://www.linkedin.com/in/ankit-kumar-51733b2b2",
+    "github": "https://github.com/Neroyadav",
+    "pdf_file": "assets/Ankit_Kumar_Resume.pdf"
+  },
+  "summary": "MBA candidate at DoMS, NIT Trichy bridging product marketing, management consulting, and formula-driven data analytics. Experienced in auditing 545,000+ real-world records across fintech, quick-commerce, and retail datasets to build executive What-If simulators, GTM strategies, and automated Python pipelines.",
+  "education": [
+    {
+      "degree": "Master of Business Administration (MBA)",
+      "institution": "Department of Management Studies (DoMS), National Institute of Technology Tiruchirappalli (NIT Trichy)",
+      "period": "2026 – 2028",
+      "details": "Core Coursework: Marketing Management, Operations Research, Cost & Management Accounting, Legal Aspects of Business, Organizational Behavior & HR."
+    }
+  ],
+  "leadership": [
+    {
+      "role": "Coordinator — Consulting Event (Nisadya)",
+      "organization": "DoMS, NIT Trichy",
+      "period": "Sep 2026 – Nov 2026",
+      "bullets": [
+        "Authored business case studies and designed multi-round strategy quizzes for a flagship management fest event engaging 300+ participants across 21+ colleges.",
+        "Managed end-to-end event operations, evaluation rubrics, and cross-functional student teams."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "India UPI 2.0: 30% Market-Share Cap Stress-Test & Zero-MDR Monetization",
+      "tag": "Fintech Strategy · 7-Tab Excel Model",
+      "slug": "india-upi-2",
+      "bullets": [
+        "Benchmarked 103 months (3,800+ records) of NPCI/RBI payment data against 25.47 Bn monthly transactions (₹31.53 Lakh Cr value) and a 975.8M single-day peak across 758 live banks.",
+        "Modeled an interactive NPCI 30% market-share cap stress-test showing PhonePe (45.6%) and Google Pay (32.2%) shedding ~4.53 Bn monthly txns (~₹5.61 Lakh Cr/mo), cutting HHI concentration by >1,000 points.",
+        "Built a Zero-MDR Unit-Economics Calculator sizing ₹2,400+ Cr in annual ancillary revenue via RuPay Credit-on-UPI, Soundbox SaaS, and embedded lending/insurance."
+      ]
+    },
+    {
+      "title": "Quick-Commerce Intelligence: Blinkit vs. Zepto vs. JioMart",
+      "tag": "Consumer Tech & Ops · 6-Tab Excel Model",
+      "slug": "quick-commerce",
+      "bullets": [
+        "Audited 4,620 real customer reviews via multi-label NLP root-cause classification and H2 date-window normalization, confirming Blinkit's ~1.0-star CX lead (2.55★ vs. 1.53★ Zepto and 1.50★ JioMart).",
+        "Demonstrated that post-order friction—Refunds & Cancellations (32.9%) and Customer Support (17.8%), totaling 50.7%—heavily outweighs Delivery Delay (7.4%) as the primary churn driver.",
+        "Engineered a Competitive Switching Matrix (99 Zepto users citing Blinkit) and an interactive What-If GMV Retention Simulator paired with a 90-day turnaround playbook."
+      ]
+    },
+    {
+      "title": "E-Commerce Revenue Intelligence & RFM Retention Model",
+      "tag": "Retail & CRM Analytics · 5-Tab Excel Model",
+      "slug": "ecommerce-rfm",
+      "bullets": [
+        "Reconciled 541,909 UK wholesale transactions (£9.75M) through a Data Hygiene Audit Waterfall, removing 5,268 duplicates and isolating £471.8K in cancellations.",
+        "Built a dynamic PERCENTILE-driven RFM segmentation engine across 4,334 active buyers and an 80/20 Pareto model across 3,659 SKUs with 1-click INDEX/MATCH lookup cards.",
+        "Isolated 2 mega-cancellation SKUs driving 52.1% (£246K) of return leakage (uncovering a 2.6% clean return rate) and flagged 335 At-Risk VIP accounts (£650K spend) for win-back."
+      ]
+    },
+    {
+      "title": "Indian Stocks Analysis Dashboard & Unstop Opportunity Tracker",
+      "tag": "Equity Analytics & Python Automation",
+      "slug": "indian-stocks",
+      "bullets": [
+        "Built an interactive equity screener evaluating 100 Indian stocks across valuation multiples, growth metrics, and sector benchmarks.",
+        "Engineered an automated Python pipeline (BeautifulSoup, Selenium, Telegram Bot API, GitHub Actions) scraping live case competitions and delivering scheduled deadline alerts."
+      ]
+    }
+  ],
+  "competitions_and_certs": [
+    "National B-School Case Competitions (Unstop): Competed in CommerceX (Masters' Union), PRoelio 12.0 (SIBM Pune), Excel at Excel (IIM Kozhikode), FinSight (IIM Rohtak), MarkWars (IMT Ghaziabad), CaseQuest (TAPMI), and Tata Crucible 2026.",
+    "Lean Six Sigma (DMAIC) Certification: Completed training and assessment in DMAIC Analyze and Improve phase process-optimization methodologies (2026).",
+    "VDart Data Analytics Track: Selected for applied business data analytics specialization track at DoMS, NIT Trichy (2026)."
+  ],
+  "skills": {
+    "Strategy & Consulting": "Product Marketing, Go-To-Market (GTM) Strategy, Management Consulting, Unit Economics, Competitive Intelligence, Six Sigma (DMAIC)",
+    "Analytics & Finance": "Advanced Excel (INDEX/MATCH, SUMIFS, PERCENTILE, What-If Simulators), RFM & 80/20 Pareto Modeling, Data Hygiene & Reconciliation, Strategic Finance",
+    "Tools & Automation": "Python (Pandas, BeautifulSoup, Selenium), NLP Root-Cause Tagging, SQL, Telegram Bot API, Git & GitHub Actions, Interactive Dashboarding"
+  }
+}

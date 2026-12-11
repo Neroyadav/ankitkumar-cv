@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'data/portfolio.json'
+      - 'data/resume.json'
       - 'assets/**'
 
 permissions:

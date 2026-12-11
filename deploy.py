@@ -121,6 +121,182 @@ def render_workbook(wb):
         </div>
       </div>"""
 
+def build_resume_page(p, domain, ver):
+    if not os.path.exists("data/resume.json"):
+        return False
+    with open("data/resume.json", "r", encoding="utf-8") as f:
+        r = json.load(f)
+
+    hdr = r.get("header", {})
+    pdf_path = hdr.get("pdf_file", "assets/Ankit_Kumar_Resume.pdf")
+    if os.path.exists(pdf_path):
+        dl_btn_top = f'<a href="../{esc(pdf_path)}" class="btn btn-primary" download>Download Resume (PDF)</a>'
+        dl_btn_bottom = f'<a href="../{esc(pdf_path)}" class="btn btn-primary" download>Download Resume (PDF)</a>'
+    else:
+        dl_btn_top = '<button type="button" class="btn btn-primary" onclick="window.print()">Download Resume (PDF)</button>'
+        dl_btn_bottom = '<button type="button" class="btn btn-primary" onclick="window.print()">Download Resume (PDF)</button>'
+
+    edu_blocks = []
+    for e in r.get("education", []):
+        det = f'<p class="resume-summary" style="margin-top:4px;font-size:0.89rem;color:var(--muted);">{esc(e["details"])}</p>' if e.get("details") else ""
+        edu_blocks.append(f"""        <div class="resume-entry">
+          <div class="resume-entry-head">
+            <span class="resume-entry-title">{esc(e["degree"])}</span>
+            <span class="resume-entry-meta">{esc(e["period"])}</span>
+          </div>
+          <div class="resume-entry-sub">{esc(e["institution"])}</div>
+          {det}
+        </div>""")
+
+    lead_blocks = []
+    for item in r.get("leadership", []):
+        bullets = "\n".join(f"            <li>{esc(b)}</li>" for b in item.get("bullets", []))
+        lead_blocks.append(f"""        <div class="resume-entry">
+          <div class="resume-entry-head">
+            <span class="resume-entry-title">{esc(item["role"])}</span>
+            <span class="resume-entry-meta">{esc(item["period"])}</span>
+          </div>
+          <div class="resume-entry-sub">{esc(item["organization"])}</div>
+          <ul class="resume-list">
+{bullets}
+          </ul>
+        </div>""")
+
+    proj_blocks = []
+    for pr in r.get("projects", []):
+        bullets = "\n".join(f"            <li>{esc(b)}</li>" for b in pr.get("bullets", []))
+        slug = pr.get("slug", "")
+        title_html = f'<a href="{esc(slug)}.html">{esc(pr["title"])} ↗</a>' if slug and os.path.exists(f"pages/{slug}.html") else esc(pr["title"])
+        proj_blocks.append(f"""        <div class="resume-entry">
+          <div class="resume-entry-head">
+            <span class="resume-entry-title">{title_html}</span>
+            <span class="resume-entry-meta">{esc(pr.get("tag", ""))}</span>
+          </div>
+          <ul class="resume-list">
+{bullets}
+          </ul>
+        </div>""")
+
+    comp_items = "\n".join(f"          <li>{esc(c)}</li>" for c in r.get("competitions_and_certs", []))
+
+    skill_rows = []
+    for cat, val in r.get("skills", {}).items():
+        skill_rows.append(f'        <div class="resume-skill-row"><strong>{esc(cat)}:</strong> {esc(val)}</div>')
+
+    resume_html = f"""<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — {esc(hdr.get("name", p["name"]))}</title>
+  <meta name="description" content="Executive Resume of {esc(hdr.get("name", p["name"]))} — DoMS, NIT Trichy." />
+{GOOGLE_FONTS}
+  <link rel="stylesheet" href="../css/style.css?v={ver}" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="../index.html" class="logo">ankitkumar<span>.cv</span></a>
+        <div class="nav-links">
+          <a href="../index.html#projects">Case Studies</a>
+          <a href="../index.html#experience">Leadership</a>
+          <a href="resume.html" style="color:var(--accent);font-weight:700;">Resume</a>
+          <a href="../index.html#contact">Contact</a>
+          <button class="theme-btn" id="themeToggle">🌙 Dark</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="resume-wrapper">
+      <div class="resume-topbar no-print">
+        <a href="../index.html" class="back-link" style="margin-bottom:0;">← Back to Portfolio</a>
+        <div class="cta-row">
+          {dl_btn_top}
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print Page</button>
+        </div>
+      </div>
+
+      <article class="resume-sheet">
+        <div class="resume-header">
+          <h1>{esc(hdr.get("name", p["name"]))}</h1>
+          <div class="resume-headline">{esc(hdr.get("headline", ""))}</div>
+          <div class="resume-contact-bar">
+            <span>📍 {esc(hdr.get("location", ""))}</span>
+            <a href="mailto:{esc(hdr.get("email", p["email"]))}">✉️ {esc(hdr.get("email", p["email"]))}</a>
+            <a href="{esc(hdr.get("website", domain))}">🌐 ankitkumar.cv</a>
+            <a href="{esc(hdr.get("linkedin", p["linkedin"]))}" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="{esc(hdr.get("github", p["github"]))}" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="resume-section">
+          <div class="resume-sec-title">Executive Profile</div>
+          <p class="resume-summary">{esc(r.get("summary", ""))}</p>
+        </div>
+
+        <div class="resume-section">
+          <div class="resume-sec-title">Education</div>
+{chr(10).join(edu_blocks)}
+        </div>
+
+        <div class="resume-section">
+          <div class="resume-sec-title">Positions of Responsibility</div>
+{chr(10).join(lead_blocks)}
+        </div>
+
+        <div class="resume-section">
+          <div class="resume-sec-title">Featured Projects &amp; Analytical Models</div>
+{chr(10).join(proj_blocks)}
+        </div>
+
+        <div class="resume-section">
+          <div class="resume-sec-title">Case Competitions &amp; Certifications</div>
+          <ul class="resume-list">
+{comp_items}
+          </ul>
+        </div>
+
+        <div class="resume-section">
+          <div class="resume-sec-title">Core Skills &amp; Analytical Toolkit</div>
+{chr(10).join(skill_rows)}
+        </div>
+      </article>
+
+      <div class="resume-bottom-bar no-print">
+        <div class="resume-bottom-text">
+          <strong>Want an offline copy of this resume?</strong>
+          Download a clean PDF version or schedule a walkthrough.
+        </div>
+        <div class="cta-row">
+          {dl_btn_bottom}
+          <a href="../index.html#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="contact-links">
+        <a href="mailto:{esc(p["email"])}">Email</a>
+        <a href="{esc(p["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="{esc(p["github"])}" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p>© <span id="year"></span> {esc(p["name"])} · DoMS, NIT Trichy</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
+"""
+    with open("pages/resume.html", "w", encoding="utf-8") as rf:
+        rf.write(resume_html)
+    return True
+
 def build_site():
     with open("data/portfolio.json", "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -135,11 +311,7 @@ def build_site():
     os.makedirs("pages", exist_ok=True)
     os.makedirs("assets", exist_ok=True)
 
-    resume_path = p.get("resume_file", "assets/Ankit_Kumar_Resume.pdf")
-    if os.path.exists(resume_path):
-        resume_btn = f'<a href="{esc(resume_path)}" class="btn btn-primary" download>Download Resume (PDF)</a>'
-    else:
-        resume_btn = '<a href="#contact" class="btn btn-primary">Request Resume (PDF)</a>'
+    resume_btn = '<a href="pages/resume.html" class="btn btn-primary">View Resume</a>'
 
     avatar_path = p.get("avatar_file", "assets/profile.jpg")
     avatar_html = f'<img src="{esc(avatar_path)}" alt="{esc(p["name"])}" class="hero-avatar" />' if os.path.exists(avatar_path) else ""
@@ -427,6 +599,9 @@ def build_site():
 """
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(index_html)
+
+    if build_resume_page(p, domain, str(int(__import__("time").time()))):
+        sitemap_urls.append(f"  <url>\n    <loc>{esc(domain)}/pages/resume.html</loc>\n    <priority>0.9</priority>\n  </url>")
 
     sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

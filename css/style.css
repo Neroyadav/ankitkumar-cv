@@ -907,3 +907,221 @@ footer {
     height: 118px !important;
   }
 }
+
+/* === Full-Page Executive Resume Viewer & Print Styles === */
+.resume-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px 0 64px;
+}
+
+.resume-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.resume-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 44px 48px;
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 680px) {
+  .resume-sheet {
+    padding: 26px 20px;
+  }
+}
+
+.resume-header {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+
+.resume-header h1 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.resume-headline {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.resume-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.resume-contact-bar a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.resume-contact-bar a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.resume-section {
+  margin-bottom: 22px;
+}
+
+.resume-section:last-child {
+  margin-bottom: 0;
+}
+
+.resume-sec-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 5px;
+  margin-bottom: 12px;
+}
+
+.resume-summary {
+  font-size: 0.94rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.resume-entry {
+  margin-bottom: 14px;
+}
+
+.resume-entry:last-child {
+  margin-bottom: 0;
+}
+
+.resume-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resume-entry-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.resume-entry-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.resume-entry-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.resume-entry-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.resume-entry-sub {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.resume-list {
+  padding-left: 18px;
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 0.91rem;
+}
+
+.resume-list li {
+  margin-bottom: 5px;
+  line-height: 1.55;
+}
+
+.resume-skill-row {
+  font-size: 0.91rem;
+  margin-bottom: 6px;
+  line-height: 1.55;
+}
+
+.resume-skill-row strong {
+  color: var(--text);
+}
+
+.resume-bottom-bar {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.resume-bottom-text {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.resume-bottom-text strong {
+  color: var(--text);
+  display: block;
+  font-size: 1rem;
+}
+
+@media print {
+  header, footer, .resume-topbar, .resume-bottom-bar, .no-print {
+    display: none !important;
+  }
+  body, html {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .container, .resume-wrapper {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .resume-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .resume-header h1, .resume-entry-title, .resume-summary, .resume-list, .resume-skill-row strong {
+    color: #111111 !important;
+  }
+  .resume-sec-title, .resume-headline {
+    color: #1E3A8A !important;
+  }
+}

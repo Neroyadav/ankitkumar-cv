@@ -200,7 +200,7 @@ def build_site():
   <title>{esc(proj["title"])} — {esc(p["name"])}</title>
   <meta name="description" content="{esc(proj["summary"])}" />
 {GOOGLE_FONTS}
-  <link rel="stylesheet" href="../css/style.css?v=1796986094" />
+  <link rel="stylesheet" href="../css/style.css?v=1796986353" />
 </head>
 <body>
   <header>
@@ -315,7 +315,7 @@ def build_site():
   </script>
 
 {GOOGLE_FONTS}
-  <link rel="stylesheet" href="css/style.css?v=1796986094" />
+  <link rel="stylesheet" href="css/style.css?v=1796986353" />
 </head>
 <body>
 
@@ -336,23 +336,24 @@ def build_site():
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="hero-top">
+        <section class="hero">
+      <div class="hero-identity">
         {avatar_html}
-        <div class="hero-main">
+        <div class="hero-identity-text">
           <span class="badge">{esc(p["badge"])}</span>
           <div class="role-pills">
             {roles_html}
           </div>
           <h1>{esc(p["name"])}</h1>
-          <p>{esc(p["tagline"])}</p>
-          <div class="cta-row">
-            {resume_btn}
-            <a href="#projects" class="btn btn-secondary">Explore Case Studies</a>
-            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-          </div>
         </div>
       </div>
+      <p class="hero-bio">{esc(p["tagline"])}</p>
+      <div class="cta-row">
+        {resume_btn}
+        <a href="#projects" class="btn btn-secondary">Explore Case Studies</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+
 
       <div class="impact-strip">
 {chr(10).join(impact_cards)}

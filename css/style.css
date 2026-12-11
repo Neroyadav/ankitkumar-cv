@@ -856,33 +856,54 @@ footer {
   border-bottom: 2px solid var(--excel);
 }
 
-/* === Left-Aligned Large Executive Portrait Override === */
-.hero-top {
+/* === Hero Identity Compact Override === */
+.hero-identity {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: 38px !important;
+  gap: 22px !important;
+  margin-bottom: 20px !important;
 }
 .hero-avatar {
-  width: 220px !important;
-  height: 265px !important;
-  border-radius: 18px !important;
+  width: 136px !important;
+  height: 148px !important;
+  border-radius: 14px !important;
   object-fit: cover !important;
   object-position: center top !important;
   border: 2px solid var(--border) !important;
-  box-shadow: var(--shadow-md) !important;
+  box-shadow: var(--shadow-sm) !important;
   flex-shrink: 0 !important;
   background: #ffffff !important;
 }
-@media (max-width: 680px) {
-  .hero-top {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 20px !important;
+.hero-identity-text {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+}
+.hero-identity-text .badge {
+  margin-bottom: 10px !important;
+}
+.hero-identity-text .role-pills {
+  margin-bottom: 10px !important;
+}
+.hero-identity-text h1 {
+  margin-bottom: 0 !important;
+  line-height: 1.04 !important;
+}
+.hero-bio {
+  font-size: 1.1rem !important;
+  color: var(--muted) !important;
+  max-width: 720px !important;
+  margin-bottom: 24px !important;
+}
+@media (max-width: 560px) {
+  .hero-identity {
+    gap: 16px !important;
   }
   .hero-avatar {
-    width: 170px !important;
-    height: 205px !important;
+    width: 108px !important;
+    height: 118px !important;
   }
 }

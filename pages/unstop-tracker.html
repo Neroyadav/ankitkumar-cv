@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unstop Competition &amp; Opportunity Tracker — Ankit Kumar</title>
+  <meta name="description" content="Automated Python pipeline scraping live B-school competitions, parsing multi-round timelines, filtering already-joined events, and delivering scheduled Telegram deadline alerts via GitHub Actions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=1796993914" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="../index.html" class="logo">ankitkumar<span>.cv</span></a>
+        <div class="nav-links">
+          <a href="../index.html#projects">Case Studies</a>
+          <a href="resume.html">Resume</a>
+          <a href="../index.html#contact">Contact</a>
+          <button class="theme-btn" id="themeToggle">Dark</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="case-content">
+      <a href="../index.html#projects" class="back-link">← Back to Executive Portfolio</a>
+      <span class="badge">Automation · Python &amp; GitHub Actions Pipeline</span>
+      <h1>Unstop Competition &amp; Opportunity Tracker</h1>
+      <p>Automated Python pipeline scraping live B-school competitions, parsing multi-round timelines, filtering already-joined events, and delivering scheduled Telegram deadline alerts via GitHub Actions.</p>
+      <div class="cta-row" style="margin: 24px 0;">
+        <a href="https://github.com/Neroyadav" target="_blank" rel="noopener" class="btn btn-primary">View Source Repository on GitHub ↗</a>
+        <a href="../index.html#contact" class="btn btn-secondary">Request Architecture Demo</a>
+      </div>
+
+      <div class="exec-brief-box">
+        <div class="exec-brief-header">
+          <span class="exec-brief-title">Executive Brief · Consulting Synthesis</span>
+          <span class="exec-brief-tag">SCQA / Pyramid Summary</span>
+        </div>
+        <div class="exec-brief-grid">
+          <div class="exec-brief-cell">
+            <div class="exec-brief-label">01 · Business Problem</div>
+            <p class="exec-brief-text">Tracking dozens of overlapping national MBA case competitions, quizzes, and multi-round submission deadlines manually across Unstop caused missed registration windows.</p>
+          </div>
+          <div class="exec-brief-cell">
+            <div class="exec-brief-label">02 · Dataset &amp; Methodology</div>
+            <p class="exec-brief-text">Live Unstop competition listings across strategy, marketing, finance, and analytics domains parsed daily via headless browser and HTML extraction.</p>
+          </div>
+          <div class="exec-brief-cell highlight-cell">
+            <div class="exec-brief-label">03 · Core Analytical Finding</div>
+            <p class="exec-brief-text">Separating multi-round submission milestones from initial registration dates and deduplicating already-joined events eliminated alert noise while surfacing high-fit opportunities.</p>
+          </div>
+          <div class="exec-brief-cell highlight-cell">
+            <div class="exec-brief-label">04 · Strategic Recommendation</div>
+            <p class="exec-brief-text">Run a stateless daily cron workflow on GitHub Actions that refreshes session auth, extracts unjoined listings, and pushes concise Telegram deadline digests every morning.</p>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="pipeline-card" id="pipelineArchitecture">
+        <div class="action-chart-kicker">System Architecture · End-to-End Automated Workflow</div>
+        <h3 class="action-chart-headline">4-Stage Stateless Cloud Pipeline Delivers Daily Competition &amp; Round-Deadline Alerts</h3>
+        <p class="action-chart-sub">Orchestrated via Python, Selenium/BeautifulSoup, Telegram Bot API, and GitHub Actions</p>
+        <div class="pipeline-grid">
+          <div class="pipeline-step">
+            <div class="pipeline-step-num">Stage 01 · Ingestion</div>
+            <div class="pipeline-step-title">Authenticated Scrape</div>
+            <p class="pipeline-step-desc">Refreshes session state and extracts live B-school case competitions across multi-page Unstop feeds.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-step-num">Stage 02 · Parsing</div>
+            <div class="pipeline-step-title">Multi-Round Timeline Parser</div>
+            <p class="pipeline-step-desc">Structures registration cutoffs, quiz windows, and case-deck submission stages into normalized timestamps.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-step-num">Stage 03 · Filtering</div>
+            <div class="pipeline-step-title">Deduplication &amp; Fit Filter</div>
+            <p class="pipeline-step-desc">Excludes already-joined competitions and prioritizes management, consulting, and finance tracks.</p>
+          </div>
+          <div class="pipeline-step final-step">
+            <div class="pipeline-step-num">Stage 04 · Delivery</div>
+            <div class="pipeline-step-title">Scheduled Telegram Digest</div>
+            <p class="pipeline-step-desc">Dispatches formatted urgency alerts via Telegram Bot API on a daily GitHub Actions cron schedule.</p>
+          </div>
+        </div>
+        <div class="pipeline-metrics">
+          <div class="screener-kpi-card">
+            <div class="screener-kpi-label">Execution Cadence</div>
+            <div class="screener-kpi-val">Daily Cron (Cloud)</div>
+          </div>
+          <div class="screener-kpi-card">
+            <div class="screener-kpi-label">Duplicate Alert Rate</div>
+            <div class="screener-kpi-val">0% (State-Filtered)</div>
+          </div>
+          <div class="screener-kpi-card">
+            <div class="screener-kpi-label">Coverage Scope</div>
+            <div class="screener-kpi-val">Multi-Round Timelines</div>
+          </div>
+          <div class="screener-kpi-card">
+            <div class="screener-kpi-label">Delivery Channel</div>
+            <div class="screener-kpi-val">Instant Telegram Bot</div>
+          </div>
+        </div>
+      </div>
+
+      <h2>1. Problem &amp; Workflow Bottleneck</h2>
+      <p>MBA case competitions on Unstop frequently feature 3 to 4 sequential rounds—online quizzes, executive summary decks, and national finals—whose deadlines do not always trigger timely email reminders. Checking listings manually across categories risked missing short registration windows.</p>
+      <h2>2. Modular Python Architecture</h2>
+      <ul>
+        <li>Session &amp; Extraction Layer: Combines Selenium and BeautifulSoup to paginate live opportunity feeds and capture competition titles, organizing B-schools, and prize/PPI tags.</li>
+        <li>Round-Level Timeline Normalization: Parses nested round schedules so upcoming quiz and deck deadlines trigger countdown alerts rather than only initial registration dates.</li>
+        <li>Cloud Automation: Deployed via GitHub Actions with encrypted repository secrets (BOT_TOKEN and chat credentials) for zero-maintenance daily execution.</li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="../js/main.js?v=1796993914"></script>
+</body>
+</html>

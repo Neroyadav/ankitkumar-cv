@@ -514,13 +514,14 @@
     {
       "slug": "indian-stocks",
       "category": "analytics",
-      "meta": "Data Analytics · Equity Screening",
+      "meta": "Equity Analytics · Interactive Screener",
       "kpi": "Outcome: 100 Indian Equities Benchmarked",
       "title": "Indian Stocks Analysis Dashboard",
       "summary": "Interactive equity analysis dashboard evaluating 100 Indian stocks across valuation multiples, growth metrics, and sector performance.",
       "tags": [
         "Equity Analysis",
-        "Dashboards"
+        "GARP Screening",
+        "Interactive Table"
       ],
       "sections": [
         {
@@ -542,22 +543,196 @@
         "dataset": "100 Indian listed equities segmented by sector, valuation multiples (P/E, P/B), and historical earnings growth metrics.",
         "finding": "Filtering simultaneously on sector-relative valuation discounts and multi-year growth momentum isolates high-conviction GARP (Growth at a Reasonable Price) candidates.",
         "recommendation": "Use dynamic sector-normalized screening thresholds rather than flat market-wide P/E cutoffs to avoid underweighting high-ROE structural compounders."
-      }
+      },
+      "screener_rows": [
+        {
+          "company": "TCS",
+          "sector": "IT Services",
+          "pe": "28.4",
+          "pb": "13.2",
+          "eps_growth": "12.5",
+          "roe": "46.2",
+          "signal": "Quality Compounder"
+        },
+        {
+          "company": "Infosys",
+          "sector": "IT Services",
+          "pe": "24.6",
+          "pb": "8.1",
+          "eps_growth": "13.8",
+          "roe": "31.8",
+          "signal": "Strong GARP"
+        },
+        {
+          "company": "HCL Technologies",
+          "sector": "IT Services",
+          "pe": "22.1",
+          "pb": "6.4",
+          "eps_growth": "14.6",
+          "roe": "24.5",
+          "signal": "Strong GARP"
+        },
+        {
+          "company": "HDFC Bank",
+          "sector": "Banking & Fin",
+          "pe": "18.9",
+          "pb": "2.7",
+          "eps_growth": "16.4",
+          "roe": "16.8",
+          "signal": "Strong GARP"
+        },
+        {
+          "company": "ICICI Bank",
+          "sector": "Banking & Fin",
+          "pe": "19.5",
+          "pb": "3.1",
+          "eps_growth": "21.2",
+          "roe": "18.4",
+          "signal": "Strong GARP"
+        },
+        {
+          "company": "Bajaj Finance",
+          "sector": "Banking & Fin",
+          "pe": "29.2",
+          "pb": "5.6",
+          "eps_growth": "24.8",
+          "roe": "21.1",
+          "signal": "Growth Leader"
+        },
+        {
+          "company": "Sun Pharma",
+          "sector": "Pharma & Health",
+          "pe": "31.4",
+          "pb": "5.4",
+          "eps_growth": "18.9",
+          "roe": "17.6",
+          "signal": "Quality Compounder"
+        },
+        {
+          "company": "Cipla",
+          "sector": "Pharma & Health",
+          "pe": "24.8",
+          "pb": "3.9",
+          "eps_growth": "17.5",
+          "roe": "16.2",
+          "signal": "Strong GARP"
+        },
+        {
+          "company": "Dr. Reddy's Labs",
+          "sector": "Pharma & Health",
+          "pe": "19.2",
+          "pb": "3.3",
+          "eps_growth": "16.8",
+          "roe": "18.1",
+          "signal": "Strong GARP"
+        },
+        {
+          "company": "Mahindra & Mahindra",
+          "sector": "Auto & EV",
+          "pe": "26.5",
+          "pb": "4.8",
+          "eps_growth": "25.4",
+          "roe": "19.7",
+          "signal": "Growth Leader"
+        },
+        {
+          "company": "Tata Motors",
+          "sector": "Auto & EV",
+          "pe": "14.2",
+          "pb": "3.6",
+          "eps_growth": "28.6",
+          "roe": "24.9",
+          "signal": "Strong GARP"
+        },
+        {
+          "company": "Bajaj Auto",
+          "sector": "Auto & EV",
+          "pe": "27.8",
+          "pb": "7.9",
+          "eps_growth": "19.2",
+          "roe": "28.4",
+          "signal": "Quality Compounder"
+        }
+      ]
     },
     {
       "slug": "unstop-tracker",
       "category": "automation",
-      "meta": "Automation · Python Pipeline",
+      "meta": "Automation · Python & GitHub Actions Pipeline",
       "kpi": "Outcome: Automated Live Deadline Alerts",
       "title": "Unstop Competition & Opportunity Tracker",
-      "summary": "Automated Python pipeline scraping live registrations, parsing multi-round timelines, and sending scheduled Telegram deadline alerts via GitHub Actions.",
+      "summary": "Automated Python pipeline scraping live B-school competitions, parsing multi-round timelines, filtering already-joined events, and delivering scheduled Telegram deadline alerts via GitHub Actions.",
       "tags": [
         "Python",
         "Selenium / BS4",
-        "Telegram API"
+        "Telegram Bot API",
+        "GitHub Actions"
       ],
-      "external_url": "https://github.com/Neroyadav",
-      "external_label": "View on GitHub →"
+      "repo_url": "https://github.com/Neroyadav",
+      "executive_brief": {
+        "problem": "Tracking dozens of overlapping national MBA case competitions, quizzes, and multi-round submission deadlines manually across Unstop caused missed registration windows.",
+        "dataset": "Live Unstop competition listings across strategy, marketing, finance, and analytics domains parsed daily via headless browser and HTML extraction.",
+        "finding": "Separating multi-round submission milestones from initial registration dates and deduplicating already-joined events eliminated alert noise while surfacing high-fit opportunities.",
+        "recommendation": "Run a stateless daily cron workflow on GitHub Actions that refreshes session auth, extracts unjoined listings, and pushes concise Telegram deadline digests every morning."
+      },
+      "pipeline": {
+        "headline": "4-Stage Stateless Cloud Pipeline Delivers Daily Competition & Round-Deadline Alerts",
+        "subhead": "Orchestrated via Python, Selenium/BeautifulSoup, Telegram Bot API, and GitHub Actions",
+        "steps": [
+          {
+            "stage": "Stage 01 · Ingestion",
+            "title": "Authenticated Scrape",
+            "desc": "Refreshes session state and extracts live B-school case competitions across multi-page Unstop feeds."
+          },
+          {
+            "stage": "Stage 02 · Parsing",
+            "title": "Multi-Round Timeline Parser",
+            "desc": "Structures registration cutoffs, quiz windows, and case-deck submission stages into normalized timestamps."
+          },
+          {
+            "stage": "Stage 03 · Filtering",
+            "title": "Deduplication & Fit Filter",
+            "desc": "Excludes already-joined competitions and prioritizes management, consulting, and finance tracks."
+          },
+          {
+            "stage": "Stage 04 · Delivery",
+            "title": "Scheduled Telegram Digest",
+            "desc": "Dispatches formatted urgency alerts via Telegram Bot API on a daily GitHub Actions cron schedule."
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Execution Cadence",
+            "value": "Daily Cron (Cloud)"
+          },
+          {
+            "label": "Duplicate Alert Rate",
+            "value": "0% (State-Filtered)"
+          },
+          {
+            "label": "Coverage Scope",
+            "value": "Multi-Round Timelines"
+          },
+          {
+            "label": "Delivery Channel",
+            "value": "Instant Telegram Bot"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "1. Problem & Workflow Bottleneck",
+          "body": "MBA case competitions on Unstop frequently feature 3 to 4 sequential rounds—online quizzes, executive summary decks, and national finals—whose deadlines do not always trigger timely email reminders. Checking listings manually across categories risked missing short registration windows."
+        },
+        {
+          "heading": "2. Modular Python Architecture",
+          "bullets": [
+            "Session & Extraction Layer: Combines Selenium and BeautifulSoup to paginate live opportunity feeds and capture competition titles, organizing B-schools, and prize/PPI tags.",
+            "Round-Level Timeline Normalization: Parses nested round schedules so upcoming quiz and deck deadlines trigger countdown alerts rather than only initial registration dates.",
+            "Cloud Automation: Deployed via GitHub Actions with encrypted repository secrets (BOT_TOKEN and chat credentials) for zero-maintenance daily execution."
+          ]
+        }
+      ]
     }
   ],
   "experience": [

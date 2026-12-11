@@ -252,3 +252,48 @@ document.querySelectorAll('[data-copy]').forEach(el => {
   });
 })();
 
+/* === Interactive Indian Stocks Sector Screener === */
+(function () {
+  const sectorBtns = document.querySelectorAll('.sector-pill');
+  const stockRows = document.querySelectorAll('#stockScreenerBody tr');
+  if (!sectorBtns.length || !stockRows.length) return;
+
+  function updateScreener(sector) {
+    let visibleCount = 0;
+    let peSum = 0;
+    let growthSum = 0;
+    let roeSum = 0;
+
+    stockRows.forEach(row => {
+      const match = (sector === 'all' || row.dataset.sector === sector);
+      row.style.display = match ? '' : 'none';
+      if (match) {
+        visibleCount++;
+        peSum += parseFloat(row.dataset.pe || '0');
+        growthSum += parseFloat(row.dataset.growth || '0');
+        roeSum += parseFloat(row.dataset.roe || '0');
+      }
+    });
+
+    const countEl = document.getElementById('scr-count');
+    const peEl = document.getElementById('scr-pe');
+    const grEl = document.getElementById('scr-growth');
+    const roeEl = document.getElementById('scr-roe');
+
+    if (countEl) countEl.textContent = visibleCount + ' Leaders';
+    if (peEl && visibleCount) peEl.textContent = (peSum / visibleCount).toFixed(1) + 'x';
+    if (grEl && visibleCount) grEl.textContent = '+' + (growthSum / visibleCount).toFixed(1) + '%';
+    if (roeEl && visibleCount) roeEl.textContent = (roeSum / visibleCount).toFixed(1) + '%';
+  }
+
+  sectorBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      sectorBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateScreener(btn.dataset.sector);
+    });
+  });
+
+  updateScreener('all');
+})();
+

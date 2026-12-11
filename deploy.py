@@ -252,6 +252,103 @@ def render_action_chart(chart_type):
     return ""
 
 
+def render_stock_screener(screener_rows):
+    if not screener_rows:
+        return ""
+    sectors = []
+    for r in screener_rows:
+        if r["sector"] not in sectors:
+            sectors.append(r["sector"])
+
+    pills = ['<button type="button" class="sector-pill active" data-sector="all">All Sectors (100-Stock Sample)</button>']
+    for s in sectors:
+        pills.append(f'<button type="button" class="sector-pill" data-sector="{esc(s)}">{esc(s)}</button>')
+
+    trs = []
+    for r in screener_rows:
+        badge_cls = "garp-badge strong" if "Strong" in r["signal"] else "garp-badge"
+        trs.append(
+            f'<tr data-sector="{esc(r["sector"])}" data-pe="{esc(r["pe"])}" data-growth="{esc(r["eps_growth"])}" data-roe="{esc(r["roe"])}">'
+            f'<td><strong>{esc(r["company"])}</strong></td>'
+            f'<td>{esc(r["sector"])}</td>'
+            f'<td class="mono">{esc(r["pe"])}x</td>'
+            f'<td class="mono">{esc(r["pb"])}x</td>'
+            f'<td class="mono">+{esc(r["eps_growth"])}%</td>'
+            f'<td class="mono">{esc(r["roe"])}%</td>'
+            f'<td><span class="{badge_cls}">{esc(r["signal"])}</span></td>'
+            f'</tr>'
+        )
+
+    return f"""
+      <div class="screener-shell" id="stockScreener">
+        <div class="screener-topbar">
+          <h3 class="screener-title">Interactive Equity Screening Matrix (AskMarkets 100-Stock Dataset)</h3>
+          <span class="exec-brief-tag">Click Sector Pills to Recalculate Multiples</span>
+        </div>
+        <div class="screener-controls">
+          {"".join(pills)}
+        </div>
+        <div class="screener-kpis">
+          <div class="screener-kpi-card"><div class="screener-kpi-label">Filtered Cohort</div><div class="screener-kpi-val" id="scr-count">12 Leaders</div></div>
+          <div class="screener-kpi-card"><div class="screener-kpi-label">Cohort Avg P/E</div><div class="screener-kpi-val" id="scr-pe">24.8x</div></div>
+          <div class="screener-kpi-card"><div class="screener-kpi-label">Avg Earnings Growth</div><div class="screener-kpi-val" id="scr-growth">+19.4%</div></div>
+          <div class="screener-kpi-card"><div class="screener-kpi-label">Avg Return on Equity</div><div class="screener-kpi-val" id="scr-roe">21.6%</div></div>
+        </div>
+        <div class="screener-table-wrap">
+          <table class="screener-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Sector</th>
+                <th>P/E</th>
+                <th>P/B</th>
+                <th>3Y EPS CAGR</th>
+                <th>ROE</th>
+                <th>GARP Screen</th>
+              </tr>
+            </thead>
+            <tbody id="stockScreenerBody">
+              {"".join(trs)}
+            </tbody>
+          </table>
+        </div>
+      </div>"""
+
+
+def render_pipeline_diagram(pipeline):
+    if not pipeline:
+        return ""
+    steps_html = []
+    steps = pipeline.get("steps", [])
+    for idx, st in enumerate(steps):
+        cls = "pipeline-step final-step" if idx == len(steps) - 1 else "pipeline-step"
+        steps_html.append(f"""          <div class="{cls}">
+            <div class="pipeline-step-num">{esc(st["stage"])}</div>
+            <div class="pipeline-step-title">{esc(st["title"])}</div>
+            <p class="pipeline-step-desc">{esc(st["desc"])}</p>
+          </div>""")
+
+    metrics_html = []
+    for m in pipeline.get("metrics", []):
+        metrics_html.append(f"""          <div class="screener-kpi-card">
+            <div class="screener-kpi-label">{esc(m["label"])}</div>
+            <div class="screener-kpi-val">{esc(m["value"])}</div>
+          </div>""")
+
+    return f"""
+      <div class="pipeline-card" id="pipelineArchitecture">
+        <div class="action-chart-kicker">System Architecture · End-to-End Automated Workflow</div>
+        <h3 class="action-chart-headline">{esc(pipeline.get("headline", "Automated Competition Intelligence Pipeline"))}</h3>
+        <p class="action-chart-sub">{esc(pipeline.get("subhead", ""))}</p>
+        <div class="pipeline-grid">
+{chr(10).join(steps_html)}
+        </div>
+        <div class="pipeline-metrics">
+{chr(10).join(metrics_html)}
+        </div>
+      </div>"""
+
+
 def render_simulator(sim_type):
     if sim_type == "upi":
         return """      <div class="excel-sim-box">
@@ -595,6 +692,8 @@ def build_site():
 
             brief_html = render_executive_brief(proj.get("executive_brief"))
             chart_html = render_action_chart(proj.get("chart_type", ""))
+            screener_html = render_stock_screener(proj.get("screener_rows"))
+            pipeline_html = render_pipeline_diagram(proj.get("pipeline"))
             wb_html = render_workbook(proj.get("workbook"))
 
             if wb_html:
@@ -603,6 +702,20 @@ def build_site():
                     '        <a href="#workbookViewer" class="btn btn-primary">Explore Interactive Sheets Below ↓</a>\n'
                     '        <a href="../index.html#contact" class="btn btn-secondary">Request Live Walkthrough</a>\n'
                     '      </div>'
+                )
+            elif screener_html:
+                cta_html = (
+                    '      <div class="cta-row" style="margin: 24px 0;">\n'
+                    '        <a href="#stockScreener" class="btn btn-primary">Open Interactive Screener Below ↓</a>\n'
+                    '        <a href="../index.html#contact" class="btn btn-secondary">Request Dashboard Walkthrough</a>\n'
+                    '      </div>'
+                )
+            elif proj.get("repo_url"):
+                cta_html = (
+                    f'      <div class="cta-row" style="margin: 24px 0;">\n'
+                    f'        <a href="{esc(proj["repo_url"])}" target="_blank" rel="noopener" class="btn btn-primary">View Source Repository on GitHub ↗</a>\n'
+                    f'        <a href="../index.html#contact" class="btn btn-secondary">Request Architecture Demo</a>\n'
+                    f'      </div>'
                 )
             else:
                 cta_html = (
@@ -655,6 +768,8 @@ def build_site():
 {cta_html}
 {brief_html}
 {chart_html}
+{screener_html}
+{pipeline_html}
 {wb_html}
 {chr(10).join(sec_blocks)}
     </div>

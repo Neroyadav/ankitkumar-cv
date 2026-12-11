@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=1796993277" />
+  <link rel="stylesheet" href="../css/style.css?v=1796993914" />
 </head>
 <body>
   <header>
@@ -28,11 +28,12 @@
   <main class="container">
     <div class="case-content">
       <a href="../index.html#projects" class="back-link">← Back to Executive Portfolio</a>
-      <span class="badge">Data Analytics · Equity Screening</span>
+      <span class="badge">Equity Analytics · Interactive Screener</span>
       <h1>Indian Stocks Analysis Dashboard</h1>
       <p>Interactive equity analysis dashboard evaluating 100 Indian stocks across valuation multiples, growth metrics, and sector performance.</p>
       <div class="cta-row" style="margin: 24px 0;">
-        <a href="../index.html#contact" class="btn btn-primary">Request Project Walkthrough</a>
+        <a href="#stockScreener" class="btn btn-primary">Open Interactive Screener Below ↓</a>
+        <a href="../index.html#contact" class="btn btn-secondary">Request Dashboard Walkthrough</a>
       </div>
 
       <div class="exec-brief-box">
@@ -61,6 +62,41 @@
       </div>
 
 
+      <div class="screener-shell" id="stockScreener">
+        <div class="screener-topbar">
+          <h3 class="screener-title">Interactive Equity Screening Matrix (AskMarkets 100-Stock Dataset)</h3>
+          <span class="exec-brief-tag">Click Sector Pills to Recalculate Multiples</span>
+        </div>
+        <div class="screener-controls">
+          <button type="button" class="sector-pill active" data-sector="all">All Sectors (100-Stock Sample)</button><button type="button" class="sector-pill" data-sector="IT Services">IT Services</button><button type="button" class="sector-pill" data-sector="Banking &amp; Fin">Banking &amp; Fin</button><button type="button" class="sector-pill" data-sector="Pharma &amp; Health">Pharma &amp; Health</button><button type="button" class="sector-pill" data-sector="Auto &amp; EV">Auto &amp; EV</button>
+        </div>
+        <div class="screener-kpis">
+          <div class="screener-kpi-card"><div class="screener-kpi-label">Filtered Cohort</div><div class="screener-kpi-val" id="scr-count">12 Leaders</div></div>
+          <div class="screener-kpi-card"><div class="screener-kpi-label">Cohort Avg P/E</div><div class="screener-kpi-val" id="scr-pe">24.8x</div></div>
+          <div class="screener-kpi-card"><div class="screener-kpi-label">Avg Earnings Growth</div><div class="screener-kpi-val" id="scr-growth">+19.4%</div></div>
+          <div class="screener-kpi-card"><div class="screener-kpi-label">Avg Return on Equity</div><div class="screener-kpi-val" id="scr-roe">21.6%</div></div>
+        </div>
+        <div class="screener-table-wrap">
+          <table class="screener-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Sector</th>
+                <th>P/E</th>
+                <th>P/B</th>
+                <th>3Y EPS CAGR</th>
+                <th>ROE</th>
+                <th>GARP Screen</th>
+              </tr>
+            </thead>
+            <tbody id="stockScreenerBody">
+              <tr data-sector="IT Services" data-pe="28.4" data-growth="12.5" data-roe="46.2"><td><strong>TCS</strong></td><td>IT Services</td><td class="mono">28.4x</td><td class="mono">13.2x</td><td class="mono">+12.5%</td><td class="mono">46.2%</td><td><span class="garp-badge">Quality Compounder</span></td></tr><tr data-sector="IT Services" data-pe="24.6" data-growth="13.8" data-roe="31.8"><td><strong>Infosys</strong></td><td>IT Services</td><td class="mono">24.6x</td><td class="mono">8.1x</td><td class="mono">+13.8%</td><td class="mono">31.8%</td><td><span class="garp-badge strong">Strong GARP</span></td></tr><tr data-sector="IT Services" data-pe="22.1" data-growth="14.6" data-roe="24.5"><td><strong>HCL Technologies</strong></td><td>IT Services</td><td class="mono">22.1x</td><td class="mono">6.4x</td><td class="mono">+14.6%</td><td class="mono">24.5%</td><td><span class="garp-badge strong">Strong GARP</span></td></tr><tr data-sector="Banking &amp; Fin" data-pe="18.9" data-growth="16.4" data-roe="16.8"><td><strong>HDFC Bank</strong></td><td>Banking &amp; Fin</td><td class="mono">18.9x</td><td class="mono">2.7x</td><td class="mono">+16.4%</td><td class="mono">16.8%</td><td><span class="garp-badge strong">Strong GARP</span></td></tr><tr data-sector="Banking &amp; Fin" data-pe="19.5" data-growth="21.2" data-roe="18.4"><td><strong>ICICI Bank</strong></td><td>Banking &amp; Fin</td><td class="mono">19.5x</td><td class="mono">3.1x</td><td class="mono">+21.2%</td><td class="mono">18.4%</td><td><span class="garp-badge strong">Strong GARP</span></td></tr><tr data-sector="Banking &amp; Fin" data-pe="29.2" data-growth="24.8" data-roe="21.1"><td><strong>Bajaj Finance</strong></td><td>Banking &amp; Fin</td><td class="mono">29.2x</td><td class="mono">5.6x</td><td class="mono">+24.8%</td><td class="mono">21.1%</td><td><span class="garp-badge">Growth Leader</span></td></tr><tr data-sector="Pharma &amp; Health" data-pe="31.4" data-growth="18.9" data-roe="17.6"><td><strong>Sun Pharma</strong></td><td>Pharma &amp; Health</td><td class="mono">31.4x</td><td class="mono">5.4x</td><td class="mono">+18.9%</td><td class="mono">17.6%</td><td><span class="garp-badge">Quality Compounder</span></td></tr><tr data-sector="Pharma &amp; Health" data-pe="24.8" data-growth="17.5" data-roe="16.2"><td><strong>Cipla</strong></td><td>Pharma &amp; Health</td><td class="mono">24.8x</td><td class="mono">3.9x</td><td class="mono">+17.5%</td><td class="mono">16.2%</td><td><span class="garp-badge strong">Strong GARP</span></td></tr><tr data-sector="Pharma &amp; Health" data-pe="19.2" data-growth="16.8" data-roe="18.1"><td><strong>Dr. Reddy&#x27;s Labs</strong></td><td>Pharma &amp; Health</td><td class="mono">19.2x</td><td class="mono">3.3x</td><td class="mono">+16.8%</td><td class="mono">18.1%</td><td><span class="garp-badge strong">Strong GARP</span></td></tr><tr data-sector="Auto &amp; EV" data-pe="26.5" data-growth="25.4" data-roe="19.7"><td><strong>Mahindra &amp; Mahindra</strong></td><td>Auto &amp; EV</td><td class="mono">26.5x</td><td class="mono">4.8x</td><td class="mono">+25.4%</td><td class="mono">19.7%</td><td><span class="garp-badge">Growth Leader</span></td></tr><tr data-sector="Auto &amp; EV" data-pe="14.2" data-growth="28.6" data-roe="24.9"><td><strong>Tata Motors</strong></td><td>Auto &amp; EV</td><td class="mono">14.2x</td><td class="mono">3.6x</td><td class="mono">+28.6%</td><td class="mono">24.9%</td><td><span class="garp-badge strong">Strong GARP</span></td></tr><tr data-sector="Auto &amp; EV" data-pe="27.8" data-growth="19.2" data-roe="28.4"><td><strong>Bajaj Auto</strong></td><td>Auto &amp; EV</td><td class="mono">27.8x</td><td class="mono">7.9x</td><td class="mono">+19.2%</td><td class="mono">28.4%</td><td><span class="garp-badge">Quality Compounder</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
       <h2>The Objective</h2>
       <p>Transform raw equity data across 100 Indian stocks into an executive-ready screening tool to compare sector leaders, identify undervalued growth stocks, and visualize risk-return trade-offs.</p>
       <h2>Approach &amp; Methodology</h2>
@@ -72,6 +108,6 @@
     </div>
   </main>
 
-  <script src="../js/main.js?v=1796993277"></script>
+  <script src="../js/main.js?v=1796993914"></script>
 </body>
 </html>

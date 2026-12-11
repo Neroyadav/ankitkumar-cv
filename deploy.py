@@ -698,14 +698,16 @@ def build_site():
 def git_push():
     print("\nSyncing with GitHub...")
     subprocess.run(["git", "add", "."], check=True)
-    res = subprocess.run(["git", "commit", "-m", "Update portfolio with tap-to-copy contact pills & resume viewer"], capture_output=True, text=True)
-    subprocess.run(["git", "pull", "origin", "main", "--rebase"], check=False)
-    if "nothing to commit" in res.stdout.lower():
-        print("No new changes to commit.")
-    else:
-        subprocess.run(["git", "push", "origin", "main"], check=True)
-        print("Pushed live to GitHub! Refresh https://ankitkumar.cv in ~60 seconds.")
-
+    subprocess.run(["git", "commit", "-m", "Update portfolio with tap-to-copy contact pills & resume viewer"], capture_output=True, text=True)
+    pull_res = subprocess.run(["git", "pull", "origin", "main", "--rebase"], capture_output=True, text=True)
+    if pull_res.returncode != 0:
+        subprocess.run(["git", "rebase", "--abort"], check=False)
+        subprocess.run(["git", "pull", "origin", "main", "-X", "ours", "--no-edit"], check=False)
+        build_site()
+        subprocess.run(["git", "add", "."], check=True)
+        subprocess.run(["git", "commit", "--amend", "--no-edit"], check=False)
+    subprocess.run(["git", "push", "origin", "main"], check=True)
+    print("Pushed live to GitHub! Refresh https://ankitkumar.cv in ~60 seconds.")
 
 if __name__ == "__main__":
     build_site()

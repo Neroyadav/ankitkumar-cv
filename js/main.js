@@ -183,3 +183,72 @@ document.querySelectorAll('[data-copy]').forEach(el => {
     copyTextValue(el.dataset.copy, el, el.dataset.label || 'Contact');
   });
 });
+
+/* === Tap-to-Copy Contact Handler === */
+(function () {
+  let toastEl = document.getElementById('copyToast');
+  if (!toastEl) {
+    toastEl = document.createElement('div');
+    toastEl.id = 'copyToast';
+    toastEl.className = 'copy-toast';
+    toastEl.setAttribute('role', 'status');
+    toastEl.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toastEl);
+  }
+
+  let toastTimer = null;
+  function showToast(label, value) {
+    toastEl.textContent = '✓ Copied ' + label + ': ' + value;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, 99999);
+    try {
+      document.execCommand('copy');
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (e) {}
+    }
+    fallbackCopy(text);
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    el.addEventListener('click', async (e) => {
+      if (e.target.closest('a.copy-open-link')) return;
+      const val = el.getAttribute('data-copy');
+      const label = el.getAttribute('data-copy-label') || 'Contact';
+      if (!val) return;
+      await copyText(val);
+
+      el.classList.add('copied');
+      const badge = el.querySelector('.copy-status, .contact-card-badge');
+      const origText = badge ? badge.textContent : '';
+      if (badge) badge.textContent = '✓ Copied';
+      showToast(label, val);
+
+      clearTimeout(el._copyTimer);
+      el._copyTimer = setTimeout(() => {
+        el.classList.remove('copied');
+        if (badge && origText) badge.textContent = origText;
+      }, 2000);
+    });
+  });
+})();
+

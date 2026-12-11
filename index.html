@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1796987877" />
+  <link rel="stylesheet" href="css/style.css?v=1796988436" />
 </head>
 <body>
 
@@ -47,6 +47,7 @@
         <div class="nav-links">
           <a href="#projects">Case Studies</a>
           <a href="#experience">Leadership</a>
+          <a href="pages/resume.html">Resume</a>
           <a href="#credentials">Credentials</a>
           <a href="#skills">Toolkit</a>
           <a href="#contact">Contact</a>
@@ -57,16 +58,16 @@
   </header>
 
   <main class="container">
-        <section class="hero">
+    <section class="hero">
       <div class="hero-identity">
         <img src="assets/profile.jpg" alt="Ankit Kumar" class="hero-avatar" />
         <div class="hero-identity-text">
           <span class="badge">MBA Candidate · DoMS, NIT Trichy</span>
           <div class="role-pills">
             <span class="role-pill">Product Marketing</span>
-          <span class="role-pill">Strategy Consulting</span>
-          <span class="role-pill">Business Analytics</span>
-          <span class="role-pill">Strategic Finance</span>
+            <span class="role-pill">Strategy Consulting</span>
+            <span class="role-pill">Business Analytics</span>
+            <span class="role-pill">Strategic Finance</span>
           </div>
           <h1>Ankit Kumar</h1>
         </div>
@@ -78,6 +79,30 @@
         <a href="#contact" class="btn btn-secondary">Get in Touch</a>
       </div>
 
+      <div class="quick-copy-strip" aria-label="Tap to copy contact details">
+        <button type="button" class="copy-pill" data-copy="+91 6387659412" data-copy-label="Phone">
+          <span class="copy-icon">📞</span>
+          <span class="copy-val">+91 6387659412</span>
+          <span class="copy-status">Copy</span>
+        </button>
+        <button type="button" class="copy-pill" data-copy="ankityadav927588@gmail.com" data-copy-label="Gmail">
+          <span class="copy-icon">✉️</span>
+          <span class="copy-val">ankityadav927588@gmail.com</span>
+          <span class="copy-status">Copy</span>
+        </button>
+        <div class="copy-pill" role="button" tabindex="0" data-copy="https://www.linkedin.com/in/ankit-kumar-51733b2b2" data-copy-label="LinkedIn">
+          <span class="copy-icon">💼</span>
+          <span>LinkedIn</span>
+          <span class="copy-status">Copy</span>
+          <a href="https://www.linkedin.com/in/ankit-kumar-51733b2b2" target="_blank" rel="noopener" class="copy-open-link" title="Open LinkedIn">↗</a>
+        </div>
+        <div class="copy-pill" role="button" tabindex="0" data-copy="https://github.com/Neroyadav" data-copy-label="GitHub">
+          <span class="copy-icon">💻</span>
+          <span>GitHub</span>
+          <span class="copy-status">Copy</span>
+          <a href="https://github.com/Neroyadav" target="_blank" rel="noopener" class="copy-open-link" title="Open GitHub">↗</a>
+        </div>
+      </div>
 
       <div class="impact-strip">
         <div class="impact-card">
@@ -235,26 +260,42 @@
 
     <section id="contact">
       <h2 class="section-title">Get in Touch</h2>
-      <p class="section-sub">Open to summer internship opportunities, consulting projects, and live model walkthroughs.</p>
+      <p class="section-sub">Tap any card below to copy my contact details instantly, or send a direct message.</p>
 
-      <div class="copy-grid">
-        <div class="copy-card" data-copy="637659412" data-label="Phone">
-          <div class="copy-card-top"><span>📞 Phone</span><span class="copy-badge">Tap to copy</span></div>
-          <div class="copy-value">637659412</div>
+      <div class="contact-copy-grid">
+        <div class="contact-copy-card" role="button" tabindex="0" data-copy="+91 6387659412" data-copy-label="Phone">
+          <div class="contact-card-top">
+            <span class="contact-card-label">📞 Phone</span>
+            <span class="contact-card-badge">Tap to Copy</span>
+          </div>
+          <div class="contact-card-value">+91 6387659412</div>
         </div>
-        <div class="copy-card" data-copy="ankityadav927588@gmail.com" data-label="Gmail">
-          <div class="copy-card-top"><span>✉️ Gmail</span><span class="copy-badge">Tap to copy</span></div>
-          <div class="copy-value">ankityadav927588@gmail.com</div>
+        <div class="contact-copy-card" role="button" tabindex="0" data-copy="ankityadav927588@gmail.com" data-copy-label="Gmail">
+          <div class="contact-card-top">
+            <span class="contact-card-label">✉️ Gmail</span>
+            <span class="contact-card-badge">Tap to Copy</span>
+          </div>
+          <div class="contact-card-value">ankityadav927588@gmail.com</div>
         </div>
-        <div class="copy-card" data-copy="https://www.linkedin.com/in/ankit-kumar-51733b2b2" data-label="LinkedIn">
-          <div class="copy-card-top"><span>💼 LinkedIn</span><span class="copy-badge">Tap to copy</span></div>
-          <div class="copy-value">linkedin.com/in/ankit-kumar</div>
-          <a href="https://www.linkedin.com/in/ankit-kumar-51733b2b2" target="_blank" rel="noopener" class="copy-open-link">Open Profile ↗</a>
+        <div class="contact-copy-card" role="button" tabindex="0" data-copy="https://www.linkedin.com/in/ankit-kumar-51733b2b2" data-copy-label="LinkedIn">
+          <div class="contact-card-top">
+            <span class="contact-card-label">💼 LinkedIn</span>
+            <span class="contact-card-badge">Tap to Copy</span>
+          </div>
+          <div class="contact-card-actions">
+            <span class="contact-card-value">ankit-kumar-51733b2b2</span>
+            <a href="https://www.linkedin.com/in/ankit-kumar-51733b2b2" target="_blank" rel="noopener" class="copy-open-link">Open ↗</a>
+          </div>
         </div>
-        <div class="copy-card" data-copy="https://github.com/Neroyadav" data-label="GitHub">
-          <div class="copy-card-top"><span>💻 GitHub</span><span class="copy-badge">Tap to copy</span></div>
-          <div class="copy-value">github.com/Neroyadav</div>
-          <a href="https://github.com/Neroyadav" target="_blank" rel="noopener" class="copy-open-link">Open GitHub ↗</a>
+        <div class="contact-copy-card" role="button" tabindex="0" data-copy="https://github.com/Neroyadav" data-copy-label="GitHub">
+          <div class="contact-card-top">
+            <span class="contact-card-label">💻 GitHub</span>
+            <span class="contact-card-badge">Tap to Copy</span>
+          </div>
+          <div class="contact-card-actions">
+            <span class="contact-card-value">github.com/Neroyadav</span>
+            <a href="https://github.com/Neroyadav" target="_blank" rel="noopener" class="copy-open-link">Open ↗</a>
+          </div>
         </div>
       </div>
 
@@ -284,6 +325,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=1796987877"></script>
+  <script src="js/main.js?v=1796988436"></script>
 </body>
 </html>

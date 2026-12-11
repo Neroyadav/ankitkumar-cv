@@ -1,15 +1,19 @@
 import os
 import json
 import html
+import time
 import subprocess
 import sys
+
 
 def esc(text):
     return html.escape(str(text), quote=True)
 
+
 GOOGLE_FONTS = """  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />"""
+
 
 def render_simulator(sim_type):
     if sim_type == "upi":
@@ -52,6 +56,7 @@ def render_simulator(sim_type):
         </div>
       </div>"""
     return ""
+
 
 def render_workbook(wb):
     if not wb:
@@ -121,6 +126,7 @@ def render_workbook(wb):
         </div>
       </div>"""
 
+
 def build_resume_page(p, domain, ver):
     if not os.path.exists("data/resume.json"):
         return False
@@ -128,7 +134,12 @@ def build_resume_page(p, domain, ver):
         r = json.load(f)
 
     hdr = r.get("header", {})
+    phone_val = hdr.get("phone", p.get("phone", "+91 6387659412"))
+    email_val = hdr.get("email", p["email"])
+    linkedin_val = hdr.get("linkedin", p["linkedin"])
+    github_val = hdr.get("github", p["github"])
     pdf_path = hdr.get("pdf_file", "assets/Ankit_Kumar_Resume.pdf")
+
     if os.path.exists(pdf_path):
         dl_btn_top = f'<a href="../{esc(pdf_path)}" class="btn btn-primary" download>Download Resume (PDF)</a>'
         dl_btn_bottom = f'<a href="../{esc(pdf_path)}" class="btn btn-primary" download>Download Resume (PDF)</a>'
@@ -225,10 +236,10 @@ def build_resume_page(p, domain, ver):
           <div class="resume-headline">{esc(hdr.get("headline", ""))}</div>
           <div class="resume-contact-bar">
             <span>📍 {esc(hdr.get("location", ""))}</span>
-            <a href="mailto:{esc(hdr.get("email", p["email"]))}">✉️ {esc(hdr.get("email", p["email"]))}</a>
-            <a href="{esc(hdr.get("website", domain))}">🌐 ankitkumar.cv</a>
-            <a href="{esc(hdr.get("linkedin", p["linkedin"]))}" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="{esc(hdr.get("github", p["github"]))}" target="_blank" rel="noopener">GitHub ↗</a>
+            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(phone_val)}" data-copy-label="Phone">📞 {esc(phone_val)} <span class="copy-status">Copy</span></span>
+            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(email_val)}" data-copy-label="Gmail">✉️ {esc(email_val)} <span class="copy-status">Copy</span></span>
+            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(linkedin_val)}" data-copy-label="LinkedIn">💼 LinkedIn <span class="copy-status">Copy</span> <a href="{esc(linkedin_val)}" target="_blank" rel="noopener" class="copy-open-link">↗</a></span>
+            <span class="copy-pill" style="padding:3px 10px;font-size:0.78rem;" data-copy="{esc(github_val)}" data-copy-label="GitHub">💻 GitHub <span class="copy-status">Copy</span> <a href="{esc(github_val)}" target="_blank" rel="noopener" class="copy-open-link">↗</a></span>
           </div>
         </div>
 
@@ -281,21 +292,22 @@ def build_resume_page(p, domain, ver):
   <footer>
     <div class="container">
       <div class="contact-links">
-        <a href="mailto:{esc(p["email"])}">Email</a>
-        <a href="{esc(p["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="{esc(p["github"])}" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:{esc(email_val)}">Email</a>
+        <a href="{esc(linkedin_val)}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="{esc(github_val)}" target="_blank" rel="noopener">GitHub</a>
       </div>
       <p>© <span id="year"></span> {esc(p["name"])} · DoMS, NIT Trichy</p>
     </div>
   </footer>
 
-  <script src="../js/main.js?v=1796987877"></script>
+  <script src="../js/main.js?v={ver}"></script>
 </body>
 </html>
 """
     with open("pages/resume.html", "w", encoding="utf-8") as rf:
         rf.write(resume_html)
     return True
+
 
 def build_site():
     with open("data/portfolio.json", "r", encoding="utf-8") as f:
@@ -307,6 +319,8 @@ def build_site():
     highlights = data.get("highlights", [])
     skills = data["skills"]
     domain = p["domain"].rstrip("/")
+    phone = p.get("phone", "+91 6387659412")
+    ver = str(int(time.time()))
 
     os.makedirs("pages", exist_ok=True)
     os.makedirs("assets", exist_ok=True)
@@ -316,7 +330,7 @@ def build_site():
     avatar_path = p.get("avatar_file", "assets/profile.jpg")
     avatar_html = f'<img src="{esc(avatar_path)}" alt="{esc(p["name"])}" class="hero-avatar" />' if os.path.exists(avatar_path) else ""
 
-    roles_html = "\n          ".join(f'<span class="role-pill">{esc(r)}</span>' for r in p.get("roles", []))
+    roles_html = "\n            ".join(f'<span class="role-pill">{esc(r)}</span>' for r in p.get("roles", []))
 
     impact_cards = []
     for m in p.get("impact_metrics", []):
@@ -372,7 +386,7 @@ def build_site():
   <title>{esc(proj["title"])} — {esc(p["name"])}</title>
   <meta name="description" content="{esc(proj["summary"])}" />
 {GOOGLE_FONTS}
-  <link rel="stylesheet" href="../css/style.css?v=1796987877" />
+  <link rel="stylesheet" href="../css/style.css?v={ver}" />
 </head>
 <body>
   <header>
@@ -381,6 +395,7 @@ def build_site():
         <a href="../index.html" class="logo">ankitkumar<span>.cv</span></a>
         <div class="nav-links">
           <a href="../index.html#projects">Case Studies</a>
+          <a href="resume.html">Resume</a>
           <a href="../index.html#contact">Contact</a>
           <button class="theme-btn" id="themeToggle">🌙 Dark</button>
         </div>
@@ -400,7 +415,7 @@ def build_site():
     </div>
   </main>
 
-  <script src="../js/main.js?v=1796987877"></script>
+  <script src="../js/main.js?v={ver}"></script>
 </body>
 </html>
 """
@@ -487,7 +502,7 @@ def build_site():
   </script>
 
 {GOOGLE_FONTS}
-  <link rel="stylesheet" href="css/style.css?v=1796987877" />
+  <link rel="stylesheet" href="css/style.css?v={ver}" />
 </head>
 <body>
 
@@ -498,6 +513,7 @@ def build_site():
         <div class="nav-links">
           <a href="#projects">Case Studies</a>
           <a href="#experience">Leadership</a>
+          <a href="pages/resume.html">Resume</a>
           <a href="#credentials">Credentials</a>
           <a href="#skills">Toolkit</a>
           <a href="#contact">Contact</a>
@@ -508,7 +524,7 @@ def build_site():
   </header>
 
   <main class="container">
-        <section class="hero">
+    <section class="hero">
       <div class="hero-identity">
         {avatar_html}
         <div class="hero-identity-text">
@@ -526,6 +542,30 @@ def build_site():
         <a href="#contact" class="btn btn-secondary">Get in Touch</a>
       </div>
 
+      <div class="quick-copy-strip" aria-label="Tap to copy contact details">
+        <button type="button" class="copy-pill" data-copy="{esc(phone)}" data-copy-label="Phone">
+          <span class="copy-icon">📞</span>
+          <span class="copy-val">{esc(phone)}</span>
+          <span class="copy-status">Copy</span>
+        </button>
+        <button type="button" class="copy-pill" data-copy="{esc(p["email"])}" data-copy-label="Gmail">
+          <span class="copy-icon">✉️</span>
+          <span class="copy-val">{esc(p["email"])}</span>
+          <span class="copy-status">Copy</span>
+        </button>
+        <div class="copy-pill" role="button" tabindex="0" data-copy="{esc(p["linkedin"])}" data-copy-label="LinkedIn">
+          <span class="copy-icon">💼</span>
+          <span>LinkedIn</span>
+          <span class="copy-status">Copy</span>
+          <a href="{esc(p["linkedin"])}" target="_blank" rel="noopener" class="copy-open-link" title="Open LinkedIn">↗</a>
+        </div>
+        <div class="copy-pill" role="button" tabindex="0" data-copy="{esc(p["github"])}" data-copy-label="GitHub">
+          <span class="copy-icon">💻</span>
+          <span>GitHub</span>
+          <span class="copy-status">Copy</span>
+          <a href="{esc(p["github"])}" target="_blank" rel="noopener" class="copy-open-link" title="Open GitHub">↗</a>
+        </div>
+      </div>
 
       <div class="impact-strip">
 {chr(10).join(impact_cards)}
@@ -565,26 +605,42 @@ def build_site():
 
     <section id="contact">
       <h2 class="section-title">Get in Touch</h2>
-      <p class="section-sub">Open to summer internship opportunities, consulting projects, and live model walkthroughs.</p>
+      <p class="section-sub">Tap any card below to copy my contact details instantly, or send a direct message.</p>
 
-      <div class="copy-grid">
-        <div class="copy-card" data-copy="{esc(p.get('phone', '637659412'))}" data-label="Phone">
-          <div class="copy-card-top"><span>📞 Phone</span><span class="copy-badge">Tap to copy</span></div>
-          <div class="copy-value">{esc(p.get('phone', '637659412'))}</div>
+      <div class="contact-copy-grid">
+        <div class="contact-copy-card" role="button" tabindex="0" data-copy="{esc(phone)}" data-copy-label="Phone">
+          <div class="contact-card-top">
+            <span class="contact-card-label">📞 Phone</span>
+            <span class="contact-card-badge">Tap to Copy</span>
+          </div>
+          <div class="contact-card-value">{esc(phone)}</div>
         </div>
-        <div class="copy-card" data-copy="{esc(p['email'])}" data-label="Gmail">
-          <div class="copy-card-top"><span>✉️ Gmail</span><span class="copy-badge">Tap to copy</span></div>
-          <div class="copy-value">{esc(p['email'])}</div>
+        <div class="contact-copy-card" role="button" tabindex="0" data-copy="{esc(p["email"])}" data-copy-label="Gmail">
+          <div class="contact-card-top">
+            <span class="contact-card-label">✉️ Gmail</span>
+            <span class="contact-card-badge">Tap to Copy</span>
+          </div>
+          <div class="contact-card-value">{esc(p["email"])}</div>
         </div>
-        <div class="copy-card" data-copy="{esc(p['linkedin'])}" data-label="LinkedIn">
-          <div class="copy-card-top"><span>💼 LinkedIn</span><span class="copy-badge">Tap to copy</span></div>
-          <div class="copy-value">linkedin.com/in/ankit-kumar</div>
-          <a href="{esc(p['linkedin'])}" target="_blank" rel="noopener" class="copy-open-link">Open Profile ↗</a>
+        <div class="contact-copy-card" role="button" tabindex="0" data-copy="{esc(p["linkedin"])}" data-copy-label="LinkedIn">
+          <div class="contact-card-top">
+            <span class="contact-card-label">💼 LinkedIn</span>
+            <span class="contact-card-badge">Tap to Copy</span>
+          </div>
+          <div class="contact-card-actions">
+            <span class="contact-card-value">ankit-kumar-51733b2b2</span>
+            <a href="{esc(p["linkedin"])}" target="_blank" rel="noopener" class="copy-open-link">Open ↗</a>
+          </div>
         </div>
-        <div class="copy-card" data-copy="{esc(p['github'])}" data-label="GitHub">
-          <div class="copy-card-top"><span>💻 GitHub</span><span class="copy-badge">Tap to copy</span></div>
-          <div class="copy-value">github.com/Neroyadav</div>
-          <a href="{esc(p['github'])}" target="_blank" rel="noopener" class="copy-open-link">Open GitHub ↗</a>
+        <div class="contact-copy-card" role="button" tabindex="0" data-copy="{esc(p["github"])}" data-copy-label="GitHub">
+          <div class="contact-card-top">
+            <span class="contact-card-label">💻 GitHub</span>
+            <span class="contact-card-badge">Tap to Copy</span>
+          </div>
+          <div class="contact-card-actions">
+            <span class="contact-card-value">github.com/Neroyadav</span>
+            <a href="{esc(p["github"])}" target="_blank" rel="noopener" class="copy-open-link">Open ↗</a>
+          </div>
         </div>
       </div>
 
@@ -614,14 +670,14 @@ def build_site():
     </div>
   </footer>
 
-  <script src="js/main.js?v=1796987877"></script>
+  <script src="js/main.js?v={ver}"></script>
 </body>
 </html>
 """
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(index_html)
 
-    if build_resume_page(p, domain, str(int(__import__("time").time()))):
+    if build_resume_page(p, domain, ver):
         sitemap_urls.append(f"  <url>\n    <loc>{esc(domain)}/pages/resume.html</loc>\n    <priority>0.9</priority>\n  </url>")
 
     sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -636,12 +692,13 @@ def build_site():
     with open("robots.txt", "w", encoding="utf-8") as f:
         f.write(robots_txt)
 
-    print("Rebuilt MBB Executive Brief portfolio, interactive Excel pages, sitemap.xml, and robots.txt!")
+    print("Rebuilt MBB Executive Brief portfolio, Resume viewer, interactive Excel pages, and sitemap!")
+
 
 def git_push():
     print("\nSyncing with GitHub...")
     subprocess.run(["git", "add", "."], check=True)
-    res = subprocess.run(["git", "commit", "-m", "Apply MBB Executive Brief theme & layout"], capture_output=True, text=True)
+    res = subprocess.run(["git", "commit", "-m", "Update portfolio with tap-to-copy contact pills & resume viewer"], capture_output=True, text=True)
     subprocess.run(["git", "pull", "origin", "main", "--rebase"], check=False)
     if "nothing to commit" in res.stdout.lower():
         print("No new changes to commit.")
@@ -649,79 +706,6 @@ def git_push():
         subprocess.run(["git", "push", "origin", "main"], check=True)
         print("Pushed live to GitHub! Refresh https://ankitkumar.cv in ~60 seconds.")
 
-
-# === Executive Resume Page Generator ===
-def build_resume_page(*args):
-    if not os.path.exists("data/resume.json"):
-        return
-    with open("data/portfolio.json", "r", encoding="utf-8") as f:
-        p = json.load(f)["profile"]
-    domain = p["domain"].rstrip("/")
-    with open("data/resume.json", "r", encoding="utf-8") as f:
-        r = json.load(f)
-    hdr = r.get("header", {})
-    pdf_path = hdr.get("pdf_file", "assets/Ankit_Kumar_Resume.pdf")
-    dl_btn = '<a href="../' + esc(pdf_path) + '" class="btn btn-primary" download>Download Resume (PDF)</a>' if os.path.exists(pdf_path) else '<button type="button" class="btn btn-primary" onclick="window.print()">Download Resume (PDF)</button>'
-
-    edu_blocks = ['<div class="resume-entry"><div class="resume-entry-head"><span class="resume-entry-title">' + esc(e["degree"]) + '</span><span class="resume-entry-meta">' + esc(e["period"]) + '</span></div><div class="resume-entry-sub">' + esc(e["institution"]) + '</div><p class="resume-summary" style="margin-top:4px;font-size:0.89rem;color:var(--muted);">' + esc(e.get("details", "")) + '</p></div>' for e in r.get("education", [])]
-    lead_blocks = ['<div class="resume-entry"><div class="resume-entry-head"><span class="resume-entry-title">' + esc(it["role"]) + '</span><span class="resume-entry-meta">' + esc(it["period"]) + '</span></div><div class="resume-entry-sub">' + esc(it["organization"]) + '</div><ul class="resume-list">' + "".join(["<li>" + esc(b) + "</li>" for b in it.get("bullets", [])]) + '</ul></div>' for it in r.get("leadership", [])]
-    proj_blocks = []
-    for pr in r.get("projects", []):
-        slug = pr.get("slug", "")
-        t_html = '<a href="' + esc(slug) + '.html">' + esc(pr["title"]) + ' ↗</a>' if slug and os.path.exists("pages/" + slug + ".html") else esc(pr["title"])
-        proj_blocks.append('<div class="resume-entry"><div class="resume-entry-head"><span class="resume-entry-title">' + t_html + '</span><span class="resume-entry-meta">' + esc(pr.get("tag", "")) + '</span></div><ul class="resume-list">' + "".join(["<li>" + esc(b) + "</li>" for b in pr.get("bullets", [])]) + '</ul></div>')
-
-    comp_items = "".join(["<li>" + esc(c) + "</li>" for c in r.get("competitions_and_certs", [])])
-    skill_rows = "".join(['<div class="resume-skill-row"><strong>' + esc(cat) + ':</strong> ' + esc(val) + '</div>' for cat, val in r.get("skills", {}).items()])
-    v = str(int(__import__("time").time()))
-    phone_val = hdr.get("phone", p.get("phone", "637659412"))
-    email_val = hdr.get("email", p["email"])
-    li_val = hdr.get("linkedin", p["linkedin"])
-    gh_val = hdr.get("github", p["github"])
-
-    resume_html = (
-        '<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />'
-        '<title>Resume — ' + esc(hdr.get("name", p["name"])) + '</title>' + GOOGLE_FONTS + '<link rel="stylesheet" href="../css/style.css?v=' + v + '" /></head><body>'
-        '<header><div class="container"><nav><a href="../index.html" class="logo">ankitkumar<span>.cv</span></a>'
-        '<div class="nav-links"><a href="../index.html#projects">Case Studies</a><a href="../index.html#experience">Leadership</a>'
-        '<a href="resume.html" style="color:var(--accent);font-weight:700;">Resume</a><a href="../index.html#contact">Contact</a>'
-        '<button class="theme-btn" id="themeToggle">🌙 Dark</button></div></nav></div></header>'
-        '<main class="container"><div class="resume-wrapper">'
-        '<div class="resume-topbar no-print"><a href="../index.html" class="back-link" style="margin-bottom:0;">← Back to Portfolio</a>'
-        '<div class="cta-row">' + dl_btn + '<button type="button" class="btn btn-secondary" onclick="window.print()">Print Page</button></div></div>'
-        '<article class="resume-sheet"><div class="resume-header">'
-        '<h1>' + esc(hdr.get("name", p["name"])) + '</h1><div class="resume-headline">' + esc(hdr.get("headline", "")) + '</div>'
-        '<div class="resume-contact-bar">'
-        '<button type="button" class="resume-copy-pill" data-copy="' + esc(phone_val) + '" data-label="Phone">📞 ' + esc(phone_val) + ' · Tap to copy</button>'
-        '<button type="button" class="resume-copy-pill" data-copy="' + esc(email_val) + '" data-label="Gmail">✉️ ' + esc(email_val) + ' · Tap to copy</button>'
-        '<button type="button" class="resume-copy-pill" data-copy="' + esc(li_val) + '" data-label="LinkedIn">💼 LinkedIn · Tap to copy</button>'
-        '<button type="button" class="resume-copy-pill" data-copy="' + esc(gh_val) + '" data-label="GitHub">💻 GitHub · Tap to copy</button>'
-        '</div></div>'
-        '<div class="resume-section"><div class="resume-sec-title">Executive Profile</div><p class="resume-summary">' + esc(r.get("summary", "")) + '</p></div>'
-        '<div class="resume-section"><div class="resume-sec-title">Education</div>' + "".join(edu_blocks) + '</div>'
-        '<div class="resume-section"><div class="resume-sec-title">Positions of Responsibility</div>' + "".join(lead_blocks) + '</div>'
-        '<div class="resume-section"><div class="resume-sec-title">Featured Projects &amp; Analytical Models</div>' + "".join(proj_blocks) + '</div>'
-        '<div class="resume-section"><div class="resume-sec-title">Case Competitions &amp; Certifications</div><ul class="resume-list">' + comp_items + '</ul></div>'
-        '<div class="resume-section"><div class="resume-sec-title">Core Skills &amp; Analytical Toolkit</div>' + skill_rows + '</div>'
-        '</article>'
-        '<div class="resume-bottom-bar no-print"><div class="resume-bottom-text"><strong>Want an offline copy of this resume?</strong>Download a clean PDF version or schedule a walkthrough.</div>'
-        '<div class="cta-row">' + dl_btn + '<a href="../index.html#contact" class="btn btn-secondary">Get in Touch</a></div></div>'
-        '</div></main>'
-        '<footer><div class="container"><div class="contact-links">'
-        '<a href="mailto:' + esc(email_val) + '">Email</a><a href="' + esc(li_val) + '" target="_blank" rel="noopener">LinkedIn</a><a href="' + esc(gh_val) + '" target="_blank" rel="noopener">GitHub</a>'
-        '</div><p>© <span id="year"></span> ' + esc(p["name"]) + ' · DoMS, NIT Trichy</p></div></footer>'
-        '<script src="../js/main.js?v=' + v + '"></script></body></html>'
-    )
-    with open("pages/resume.html", "w", encoding="utf-8") as rf:
-        rf.write(resume_html)
-    if os.path.exists("sitemap.xml"):
-        sm = open("sitemap.xml", "r", encoding="utf-8").read()
-        if "pages/resume.html" not in sm:
-            nl = chr(10)
-            sm = sm.replace("</urlset>", "  <url>" + nl + "    <loc>" + esc(domain) + "/pages/resume.html</loc>" + nl + "    <priority>0.9</priority>" + nl + "  </url>" + nl + "</urlset>")
-            open("sitemap.xml", "w", encoding="utf-8").write(sm)
-    print("Built pages/resume.html successfully!")
-    return True
 
 if __name__ == "__main__":
     build_site()

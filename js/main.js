@@ -1,56 +1,57 @@
-// Dynamic Footer Year
-const yearEl = document.getElementById('year');
-if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-// Theme Toggle with localStorage Persistence
-const toggle = document.getElementById('themeToggle');
-const html = document.documentElement;
-const savedTheme = localStorage.getItem('theme') || 'dark';
-html.setAttribute('data-theme', savedTheme);
-if (toggle) {
-  toggle.textContent = savedTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
-  toggle.addEventListener('click', () => {
-    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    html.setAttribute('data-theme', next);
+// === Theme Toggle (Defaults to MBB Executive Light Mode) ===
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+if (themeToggle) {
+  themeToggle.textContent = savedTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
-    toggle.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+    themeToggle.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
   });
 }
 
-// Project Category Filter
+// === Footer Year ===
+const yearSpan = document.getElementById('year');
+if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+// === Project Category Filter ===
 const filterBtns = document.querySelectorAll('.filter-btn');
-const cards = document.querySelectorAll('#projectGrid .card');
+const projectCards = document.querySelectorAll('#projectGrid .card');
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     filterBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     const filter = btn.dataset.filter;
-    cards.forEach(card => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('hidden', !match);
+    projectCards.forEach(card => {
+      card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
     });
   });
 });
 
-// Web3Forms AJAX Submission
-const form = document.getElementById('contactForm');
-const statusEl = document.getElementById('formStatus');
-if (form) {
-  form.addEventListener('submit', async (e) => {
+// === Contact Form (Web3Forms) ===
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    statusEl.textContent = 'Sending...';
-    const data = new FormData(form);
+    if (formStatus) formStatus.textContent = 'Sending...';
     try {
-      const res = await fetch(form.action, { method: 'POST', body: data });
-      const json = await res.json();
-      if (json.success) {
-        statusEl.textContent = 'Message sent! I will get back to you soon.';
-        form.reset();
+      const res = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        if (formStatus) formStatus.textContent = 'Thank you! Your message has been sent.';
+        contactForm.reset();
       } else {
-        statusEl.textContent = 'Could not send message. Please email me directly.';
+        if (formStatus) formStatus.textContent = 'Something went wrong. Please email ankityadav927588@gmail.com directly.';
       }
     } catch {
-      statusEl.textContent = 'Network error. Please try again later.';
+      if (formStatus) formStatus.textContent = 'Network error. Please email ankityadav927588@gmail.com directly.';
     }
   });
 }
@@ -69,7 +70,7 @@ document.querySelectorAll('.excel-shell').forEach(shell => {
       tab.classList.add('active');
       if (panels[idx]) panels[idx].classList.add('active');
       if (refBox) refBox.textContent = 'A1';
-      if (fxBox) fxBox.textContent = 'Select any cell below to inspect its underlying Excel formula or value';
+      if (fxBox) fxBox.textContent = 'Click any cell below to inspect its underlying Excel formula or value';
     });
   });
 

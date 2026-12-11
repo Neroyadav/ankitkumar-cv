@@ -7,6 +7,10 @@ import sys
 def esc(text):
     return html.escape(str(text), quote=True)
 
+GOOGLE_FONTS = """  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />"""
+
 def render_simulator(sim_type):
     if sim_type == "upi":
         return """      <div class="excel-sim-box">
@@ -124,6 +128,7 @@ def build_site():
     p = data["profile"]
     projects = data["projects"]
     experience = data["experience"]
+    highlights = data.get("highlights", [])
     skills = data["skills"]
     domain = p["domain"].rstrip("/")
 
@@ -136,16 +141,30 @@ def build_site():
     else:
         resume_btn = '<a href="#contact" class="btn btn-primary">Request Resume (PDF)</a>'
 
+    avatar_path = p.get("avatar_file", "assets/profile.jpg")
+    avatar_html = f'<img src="{esc(avatar_path)}" alt="{esc(p["name"])}" class="hero-avatar" />' if os.path.exists(avatar_path) else ""
+
+    roles_html = "\n          ".join(f'<span class="role-pill">{esc(r)}</span>' for r in p.get("roles", []))
+
+    impact_cards = []
+    for m in p.get("impact_metrics", []):
+        impact_cards.append(f"""        <div class="impact-card">
+          <div class="impact-num">{esc(m["value"])}</div>
+          <div class="impact-label">{esc(m["label"])}</div>
+        </div>""")
+
     cards_html = []
     sitemap_urls = [f"  <url>\n    <loc>{esc(domain)}/</loc>\n    <priority>1.0</priority>\n  </url>"]
 
     for proj in projects:
         tags_html = "\n            ".join(f'<span class="tag">{esc(t)}</span>' for t in proj.get("tags", []))
+        kpi_html = f'          <div class="card-kpi">{esc(proj["kpi"])}</div>\n' if proj.get("kpi") else ""
+
         if proj.get("external_url"):
             link_html = f'<a href="{esc(proj["external_url"])}" target="_blank" rel="noopener" class="card-link">{esc(proj.get("external_label", "View Project →"))}</a>'
         else:
             page_rel = f'pages/{proj["slug"]}.html'
-            link_html = f'<a href="{esc(page_rel)}" class="card-link">Explore Interactive Model →</a>'
+            link_html = f'<a href="{esc(page_rel)}" class="card-link">Explore Interactive Brief →</a>'
             sitemap_urls.append(f"  <url>\n    <loc>{esc(domain)}/{esc(page_rel)}</loc>\n    <priority>0.9</priority>\n  </url>")
 
             wb_html = render_workbook(proj.get("workbook"))
@@ -174,12 +193,13 @@ def build_site():
                 sec_blocks.append(block)
 
             page_html = f"""<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(proj["title"])} — {esc(p["name"])}</title>
   <meta name="description" content="{esc(proj["summary"])}" />
+{GOOGLE_FONTS}
   <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
@@ -188,17 +208,17 @@ def build_site():
       <nav>
         <a href="../index.html" class="logo">ankitkumar<span>.cv</span></a>
         <div class="nav-links">
-          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#projects">Case Studies</a>
           <a href="../index.html#contact">Contact</a>
-          <button class="theme-btn" id="themeToggle">☀️ Light</button>
+          <button class="theme-btn" id="themeToggle">🌙 Dark</button>
         </div>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <div class="case-content" style="max-width: 900px;">
-      <a href="../index.html#projects" class="back-link">← Back to Projects</a>
+    <div class="case-content">
+      <a href="../index.html#projects" class="back-link">← Back to Executive Portfolio</a>
       <span class="badge">{esc(proj["meta"])}</span>
       <h1>{esc(proj["title"])}</h1>
       <p>{esc(proj["summary"])}</p>
@@ -218,7 +238,7 @@ def build_site():
         cards_html.append(f"""        <article class="card" data-category="{esc(proj["category"])}">
           <div class="card-meta">{esc(proj["meta"])}</div>
           <h3>{esc(proj["title"])}</h3>
-          <p>{esc(proj["summary"])}</p>
+{kpi_html}          <p>{esc(proj["summary"])}</p>
           <div class="tags">
             {tags_html}
           </div>
@@ -236,22 +256,43 @@ def build_site():
         <p>{esc(item["description"])}</p>
       </div>""")
 
+    highlights_html = ""
+    if highlights:
+        hl_cards = []
+        for h in highlights:
+            hl_cards.append(f"""        <div class="timeline-item">
+          <div class="timeline-header">
+            <span class="timeline-role">{esc(h["title"])}</span>
+            <span class="timeline-date">{esc(h["date"])}</span>
+          </div>
+          <div class="timeline-org">{esc(h["org"])}</div>
+          <p>{esc(h["description"])}</p>
+        </div>""")
+        highlights_html = f"""
+    <section id="credentials">
+      <h2 class="section-title">Case Competitions &amp; Credentials</h2>
+      <p class="section-sub">National B-school strategy engagements and process excellence certifications.</p>
+      <div class="two-col-grid">
+{chr(10).join(hl_cards)}
+      </div>
+    </section>"""
+
     skills_html = "\n        ".join(f'<span class="skill-pill">{esc(s)}</span>' for s in skills)
 
     index_html = f"""<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(p["name"])} — Marketing, Consulting &amp; Analytics</title>
+  <title>{esc(p["name"])} — Strategy, Marketing &amp; Analytics</title>
   <meta name="description" content="{esc(p["tagline"])}" />
   <link rel="canonical" href="{esc(domain)}/" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='700' font-size='44'%3EAK%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231E3A8A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='700' font-size='44'%3EAK%3C/text%3E%3C/svg%3E" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{esc(domain)}/" />
-  <meta property="og:title" content="{esc(p["name"])} — Marketing, Consulting &amp; Analytics" />
+  <meta property="og:title" content="{esc(p["name"])} — Strategy, Marketing &amp; Analytics" />
   <meta property="og:description" content="{esc(p["tagline"])}" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -273,9 +314,7 @@ def build_site():
   }}
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+{GOOGLE_FONTS}
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -285,11 +324,12 @@ def build_site():
       <nav>
         <a href="#" class="logo">ankitkumar<span>.cv</span></a>
         <div class="nav-links">
-          <a href="#projects">Projects</a>
+          <a href="#projects">Case Studies</a>
           <a href="#experience">Leadership</a>
-          <a href="#skills">Skills</a>
+          <a href="#credentials">Credentials</a>
+          <a href="#skills">Toolkit</a>
           <a href="#contact">Contact</a>
-          <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀️ Light</button>
+          <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
         </div>
       </nav>
     </div>
@@ -297,19 +337,34 @@ def build_site():
 
   <main class="container">
     <section class="hero">
-      <span class="badge">{esc(p["badge"])}</span>
-      <h1>{esc(p["name"])}</h1>
-      <p>{esc(p["tagline"])}</p>
-      <div class="cta-row">
-        {resume_btn}
-        <a href="#projects" class="btn btn-secondary">View Projects</a>
-        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+      <div class="hero-top">
+        <div class="hero-main">
+          <span class="badge">{esc(p["badge"])}</span>
+          <div class="role-pills">
+            {roles_html}
+          </div>
+          <h1>{esc(p["name"])}</h1>
+          <p>{esc(p["tagline"])}</p>
+          <div class="cta-row">
+            {resume_btn}
+            <a href="#projects" class="btn btn-secondary">Explore Case Studies</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+        {avatar_html}
+      </div>
+
+      <div class="impact-strip">
+{chr(10).join(impact_cards)}
       </div>
     </section>
 
     <section id="projects">
       <div class="section-header">
-        <h2 class="section-title">Featured Projects</h2>
+        <div>
+          <h2 class="section-title">Featured Case Studies &amp; Models</h2>
+          <p class="section-sub" style="margin-bottom: 0;">Interactive view-only financial &amp; operational models with live formula inspection.</p>
+        </div>
         <div class="filter-bar" role="group" aria-label="Filter projects">
           <button class="filter-btn active" data-filter="all">All</button>
           <button class="filter-btn" data-filter="strategy">Strategy</button>
@@ -327,9 +382,9 @@ def build_site():
       <h2 class="section-title">Leadership &amp; Education</h2>
 {chr(10).join(exp_html)}
     </section>
-
+{highlights_html}
     <section id="skills">
-      <h2 class="section-title">Core Skills &amp; Tools</h2>
+      <h2 class="section-title">Analytical &amp; Strategic Toolkit</h2>
       <div class="skills-wrap">
         {skills_html}
       </div>
@@ -337,7 +392,7 @@ def build_site():
 
     <section id="contact">
       <h2 class="section-title">Get in Touch</h2>
-      <p class="section-sub">Open to summer internship opportunities, consulting projects, and collaborations.</p>
+      <p class="section-sub">Open to summer internship opportunities, consulting projects, and live model walkthroughs.</p>
 
       <form id="contactForm" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="{esc(p["web3forms_key"])}" />
@@ -361,7 +416,7 @@ def build_site():
         <a href="{esc(p["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a>
         <a href="{esc(p["github"])}" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <p>© <span id="year"></span> {esc(p["name"])} · Hosted on GitHub Pages</p>
+      <p>© <span id="year"></span> {esc(p["name"])} · DoMS, NIT Trichy</p>
     </div>
   </footer>
 
@@ -384,12 +439,12 @@ def build_site():
     with open("robots.txt", "w", encoding="utf-8") as f:
         f.write(robots_txt)
 
-    print("Rebuilt index.html, interactive Excel pages/*.html, sitemap.xml, and robots.txt!")
+    print("Rebuilt MBB Executive Brief portfolio, interactive Excel pages, sitemap.xml, and robots.txt!")
 
 def git_push():
     print("\nSyncing with GitHub...")
     subprocess.run(["git", "add", "."], check=True)
-    res = subprocess.run(["git", "commit", "-m", "Add view-only interactive Excel workbook previews"], capture_output=True, text=True)
+    res = subprocess.run(["git", "commit", "-m", "Apply MBB Executive Brief theme & layout"], capture_output=True, text=True)
     subprocess.run(["git", "pull", "origin", "main", "--rebase"], check=False)
     if "nothing to commit" in res.stdout.lower():
         print("No new changes to commit.")

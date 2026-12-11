@@ -3,42 +3,50 @@
     "name": "Ankit Kumar",
     "domain": "https://ankitkumar.cv",
     "badge": "MBA Candidate · DoMS, NIT Trichy",
+    "roles": [
+      "Product Marketing",
+      "Strategy Consulting",
+      "Business Analytics"
+    ],
     "tagline": "Bridging marketing strategy, consulting problem-solving, and formula-driven data analytics to turn messy real-world datasets into measurable business growth.",
     "email": "ankityadav927588@gmail.com",
     "linkedin": "https://www.linkedin.com/in/ankit-kumar-51733b2b2",
     "github": "https://github.com/Neroyadav",
     "web3forms_key": "d9dda1ad-e78d-4425-b64d-2f38f78639ef",
     "resume_file": "assets/Ankit_Kumar_Resume.pdf",
-    "university": "Department of Management Studies, NIT Trichy"
+    "avatar_file": "assets/profile.jpg",
+    "university": "Department of Management Studies, NIT Trichy",
+    "impact_metrics": [
+      {
+        "value": "DoMS, NIT Trichy",
+        "label": "MBA Candidate (2026–28)"
+      },
+      {
+        "value": "545,000+",
+        "label": "Real-World Records Audited"
+      },
+      {
+        "value": "3 Interactive",
+        "label": "Formula-Driven Excel Models"
+      },
+      {
+        "value": "300+ Participants",
+        "label": "Consulting Case Event Led"
+      }
+    ]
   },
   "projects": [
     {
       "slug": "india-upi-2",
       "category": "strategy",
       "meta": "Fintech Strategy · 7-Tab Excel Model",
+      "kpi": "Outcome: -1,000+ HHI pts · ₹2,400+ Cr Sized",
       "title": "India UPI 2.0: 30% Cap Stress-Test & Zero-MDR Monetization",
       "summary": "Benchmarked 3,800+ NPCI/RBI records (25.47 Bn monthly txns), modeled a 30% market-share cap cutting HHI by >1,000 points, and sized ₹2,400+ Cr in ancillary fintech revenue.",
       "tags": [
         "Unit Economics",
         "HHI Stress-Test",
         "Excel Simulator"
-      ],
-      "sections": [
-        {
-          "heading": "1. Historical Benchmarking",
-          "body": "Benchmarked 103 months of NPCI and RBI historical payment data against Oct–Nov 2026 milestones: 25.47 Bn monthly transactions, ₹31.53 Lakh Cr in monthly value, and a 975.8M Diwali Eve single-day peak across 758 live banks."
-        },
-        {
-          "heading": "2. 30% Market-Share Cap Stress-Test",
-          "body": "Engineered an interactive NPCI 30% Market-Share Cap Stress-Test demonstrating that incumbents PhonePe (45.6%) and Google Pay (32.2%) would shed ~4.53 Bn monthly transactions (~₹5.61 Lakh Cr/month) to challenger apps, reducing market concentration (HHI) by over 1,000 points."
-        },
-        {
-          "heading": "3. Zero-MDR Monetization & Global Expansion",
-          "bullets": [
-            "Built a Zero-MDR Monetization Unit-Economics Calculator modeling ₹2,400+ Cr in annual ancillary fintech revenue via RuPay Credit-on-UPI, Soundbox SaaS, and lending/insurance cross-sell.",
-            "Developed a 2027 1-Billion-Daily Transaction Forecast alongside an 11-country Global UPI Export Matrix."
-          ]
-        }
       ],
       "workbook": {
         "filename": "India_UPI_2.0_Fintech_Strategy_&_Monetization_Model.xlsx",
@@ -184,35 +192,36 @@
             ]
           }
         ]
-      }
+      },
+      "sections": [
+        {
+          "heading": "1. Historical Benchmarking",
+          "body": "Benchmarked 103 months of NPCI and RBI historical payment data against Oct–Nov 2026 milestones: 25.47 Bn monthly transactions, ₹31.53 Lakh Cr in monthly value, and a 975.8M Diwali Eve single-day peak across 758 live banks."
+        },
+        {
+          "heading": "2. 30% Market-Share Cap Stress-Test",
+          "body": "Engineered an interactive NPCI 30% Market-Share Cap Stress-Test demonstrating that incumbents PhonePe (45.6%) and Google Pay (32.2%) would shed ~4.53 Bn monthly transactions (~₹5.61 Lakh Cr/month) to challenger apps, reducing market concentration (HHI) by over 1,000 points."
+        },
+        {
+          "heading": "3. Zero-MDR Monetization & Global Expansion",
+          "bullets": [
+            "Built a Zero-MDR Monetization Unit-Economics Calculator modeling ₹2,400+ Cr in annual ancillary fintech revenue via RuPay Credit-on-UPI, Soundbox SaaS, and lending/insurance cross-sell.",
+            "Developed a 2027 1-Billion-Daily Transaction Forecast alongside an 11-country Global UPI Export Matrix."
+          ]
+        }
+      ]
     },
     {
       "slug": "quick-commerce",
       "category": "strategy",
       "meta": "Consumer Tech & Ops · 6-Tab Excel Model",
+      "kpi": "Outcome: 50.7% Post-Order Friction Isolated",
       "title": "Quick-Commerce Intelligence: Blinkit vs. Zepto vs. JioMart",
       "summary": "Audited 4,620 customer reviews via NLP root-cause tagging, revealing post-order friction (50.7%) outweighs delivery delay (7.4%), paired with a What-If GMV Retention Simulator.",
       "tags": [
         "NLP Root-Cause",
         "GMV Simulator",
         "Competitive Intel"
-      ],
-      "sections": [
-        {
-          "heading": "1. NLP Customer Sentiment Audit",
-          "body": "Audited 4,620 real customer reviews using multi-label NLP root-cause classification and apples-to-apples H2 2024 date-window validation, confirming Blinkit's ~1.0-star customer experience lead (2.55★ vs. 1.53★ for Zepto and 1.50★ for JioMart)."
-        },
-        {
-          "heading": "2. Root-Cause Friction Discovery",
-          "body": "Uncovered that post-order friction—Refunds & Cancellations (32.9%) plus Customer Support (17.8%), totaling 50.7%—heavily outweighs Delivery Delay (7.4%) as the #1 driver of customer churn and negative sentiment."
-        },
-        {
-          "heading": "3. Competitive Switching & GMV Simulator",
-          "bullets": [
-            "Built a 3-color Platform Vulnerability Heatmap and a Competitive Switching Matrix (identifying 99 Zepto reviewers explicitly citing Blinkit).",
-            "Engineered an interactive What-If GMV Retention Simulator paired with a 90-day operational turnaround playbook."
-          ]
-        }
       ],
       "workbook": {
         "filename": "India_Quick_Commerce_Competitive_Intelligence_Blinkit_Zepto_JioMart.xlsx",
@@ -319,35 +328,36 @@
             ]
           }
         ]
-      }
+      },
+      "sections": [
+        {
+          "heading": "1. NLP Customer Sentiment Audit",
+          "body": "Audited 4,620 real customer reviews using multi-label NLP root-cause classification and apples-to-apples H2 2024 date-window validation, confirming Blinkit's ~1.0-star customer experience lead (2.55★ vs. 1.53★ for Zepto and 1.50★ for JioMart)."
+        },
+        {
+          "heading": "2. Root-Cause Friction Discovery",
+          "body": "Uncovered that post-order friction—Refunds & Cancellations (32.9%) plus Customer Support (17.8%), totaling 50.7%—heavily outweighs Delivery Delay (7.4%) as the #1 driver of customer churn and negative sentiment."
+        },
+        {
+          "heading": "3. Competitive Switching & GMV Simulator",
+          "bullets": [
+            "Built a 3-color Platform Vulnerability Heatmap and a Competitive Switching Matrix (identifying 99 Zepto reviewers explicitly citing Blinkit).",
+            "Engineered an interactive What-If GMV Retention Simulator paired with a 90-day operational turnaround playbook."
+          ]
+        }
+      ]
     },
     {
       "slug": "ecommerce-rfm",
       "category": "analytics",
       "meta": "Retail & CRM Analytics · 5-Tab Excel Model",
+      "kpi": "Outcome: £246K Leakage Isolated · 335 VIPs Flagged",
       "title": "E-Commerce Revenue Intelligence & RFM Retention Model",
       "summary": "Reconciled 541,909 UK wholesale transactions (£9.75M), isolated 2 SKUs driving 52.1% (£246K) of return leakage, and flagged 335 At-Risk accounts (£650K spend) for win-back.",
       "tags": [
         "RFM & Pareto",
         "Data Hygiene Audit",
         "INDEX/MATCH"
-      ],
-      "sections": [
-        {
-          "heading": "1. Data Hygiene Audit Waterfall",
-          "body": "Audited and reconciled 541,909 raw wholesale transactions via a transparent Data Hygiene Waterfall—removing 5,268 duplicate records, isolating 131.6K unidentified orders, and tracking £471.8K in cancellations."
-        },
-        {
-          "heading": "2. RFM & 80/20 Pareto Segmentation",
-          "body": "Built a dynamic PERCENTILE-driven RFM Customer Segmentation engine across 4,334 active buyers and an 80/20 Pareto model across 3,659 SKUs, complete with 1-click INDEX/MATCH Customer & SKU lookup cards."
-        },
-        {
-          "heading": "3. Revenue Leakage & Win-Back Targeting",
-          "bullets": [
-            "Isolated 2 mega-cancellation SKUs driving 52.1% (£246K) of all return leakage—revealing a clean 2.6% underlying return rate.",
-            "Identified 335 At-Risk high-value accounts representing £650K in historical spend for targeted CRM win-back campaigns."
-          ]
-        }
       ],
       "workbook": {
         "filename": "Online_Retail_RFM_&_Revenue_Intelligence.xlsx",
@@ -459,12 +469,30 @@
             ]
           }
         ]
-      }
+      },
+      "sections": [
+        {
+          "heading": "1. Data Hygiene Audit Waterfall",
+          "body": "Audited and reconciled 541,909 raw wholesale transactions via a transparent Data Hygiene Waterfall—removing 5,268 duplicate records, isolating 131.6K unidentified orders, and tracking £471.8K in cancellations."
+        },
+        {
+          "heading": "2. RFM & 80/20 Pareto Segmentation",
+          "body": "Built a dynamic PERCENTILE-driven RFM Customer Segmentation engine across 4,334 active buyers and an 80/20 Pareto model across 3,659 SKUs, complete with 1-click INDEX/MATCH Customer & SKU lookup cards."
+        },
+        {
+          "heading": "3. Revenue Leakage & Win-Back Targeting",
+          "bullets": [
+            "Isolated 2 mega-cancellation SKUs driving 52.1% (£246K) of all return leakage—revealing a clean 2.6% underlying return rate.",
+            "Identified 335 At-Risk high-value accounts representing £650K in historical spend for targeted CRM win-back campaigns."
+          ]
+        }
+      ]
     },
     {
       "slug": "indian-stocks",
       "category": "analytics",
-      "meta": "Data Analytics · Finance",
+      "meta": "Data Analytics · Equity Screening",
+      "kpi": "Outcome: 100 Indian Equities Benchmarked",
       "title": "Indian Stocks Analysis Dashboard",
       "summary": "Interactive equity analysis dashboard evaluating 100 Indian stocks across valuation multiples, growth metrics, and sector performance.",
       "tags": [
@@ -489,7 +517,8 @@
     {
       "slug": "unstop-tracker",
       "category": "automation",
-      "meta": "Automation · Python",
+      "meta": "Automation · Python Pipeline",
+      "kpi": "Outcome: Automated Live Deadline Alerts",
       "title": "Unstop Competition & Opportunity Tracker",
       "summary": "Automated Python pipeline scraping live registrations, parsing multi-round timelines, and sending scheduled Telegram deadline alerts via GitHub Actions.",
       "tags": [
@@ -513,6 +542,20 @@
       "date": "2026 – 2028",
       "org": "Department of Management Studies, NIT Trichy",
       "description": "Focus areas: Marketing Management, Product Marketing, Consulting, Business Development, and Data Analytics."
+    }
+  ],
+  "highlights": [
+    {
+      "title": "National B-School Strategy & Case Competitions",
+      "date": "2026",
+      "org": "Unstop · Strategy, Marketing & Finance Tracks",
+      "description": "Competed in CommerceX (Masters' Union), PRoelio 12.0 (SIBM Pune), Excel at Excel (IIM Kozhikode), FinSight (IIM Rohtak), MarkWars (IMT Ghaziabad), and CaseQuest (TAPMI)."
+    },
+    {
+      "title": "Lean Six Sigma (DMAIC) & Data Analytics Track",
+      "date": "2026",
+      "org": "Six Sigma Certification · VDart Specialization",
+      "description": "Certified in DMAIC Analyze & Improve methodologies alongside applied Data Analytics training for business problem-solving."
     }
   ],
   "skills": [
